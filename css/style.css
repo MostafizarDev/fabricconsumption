@@ -9382,3 +9382,11 @@ header .logo-title{color:#fff;font-size:17px;font-weight:800;letter-spacing:-.55
 header .logo-title strong{color:#60a5fa;font-weight:800}
 header .logo-tagline{margin-top:5px;color:#94a3b8;font-size:8px;font-weight:700;letter-spacing:1.7px;line-height:1.2}
 @media(max-width:600px){header .logo-wordmark{width:220px}header .logo-title{font-size:14px}header .logo-tagline{font-size:7px;letter-spacing:1.35px}}
+
+
+/* Brand lockup refinement: natural title spacing, full-width tagline */
+header .logo-wordmark{display:block;width:220px;min-width:0;white-space:normal}
+header .logo-title{display:block;width:100%;color:#fff;font-size:17px;font-weight:800;letter-spacing:-.45px;line-height:1.1;white-space:nowrap}
+header .logo-title strong{color:#60a5fa;font-weight:800}
+header .logo-tagline{display:block;width:100%;margin-top:5px;color:#94a3b8;font-size:8px;font-weight:700;letter-spacing:1.6px;line-height:1.2;text-align:justify;text-align-last:justify;white-space:nowrap}
+@media(max-width:600px){header .logo-wordmark{width:205px}header .logo-title{font-size:15px}header .logo-tagline{font-size:7px;letter-spacing:1.25px}}
