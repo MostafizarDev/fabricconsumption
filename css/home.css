@@ -2409,3 +2409,11 @@
 .home-page .home-brand-title strong{color:#60a5fa}
 .home-page .home-brand-tagline{margin-top:5px;color:#94a3b8;font-size:8px;font-weight:700;letter-spacing:1.7px;line-height:1.2}
 @media(max-width:420px){.home-page .home-brand-copy{width:220px}.home-page .home-brand-title{font-size:14px}.home-page .home-brand-tagline{font-size:7px;letter-spacing:1.35px}}
+
+
+/* Brand lockup refinement: natural title spacing, full-width tagline */
+.home-page .home-brand-copy{display:block;width:220px;min-width:0}
+.home-page .home-brand-title{display:block;width:100%;font-size:17px;font-weight:800;letter-spacing:-.45px;line-height:1.1;white-space:nowrap}
+.home-page .home-brand-title strong{color:#60a5fa}
+.home-page .home-brand-tagline{display:block;width:100%;margin-top:5px;color:#94a3b8;font-size:8px;font-weight:700;letter-spacing:1.6px;line-height:1.2;text-align:justify;text-align-last:justify;white-space:nowrap}
+@media(max-width:420px){.home-page .home-brand-copy{width:205px}.home-page .home-brand-title{font-size:15px}.home-page .home-brand-tagline{font-size:7px;letter-spacing:1.25px}}
