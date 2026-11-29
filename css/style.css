@@ -9373,3 +9373,12 @@ body.dark-mode #page-contact .contact-round-socials .contact-round-social.telegr
   #page-contact .contact-person-bio{margin-bottom:11px}
   #page-contact .contact-round-socials{gap:9px;margin-top:10px;padding-top:10px}
 }
+
+
+/* Brand lockup: align the title and tagline to equal widths */
+header .logo-wordmark{display:block;width:260px;min-width:0;white-space:normal}
+header .logo-title,header .logo-tagline{display:flex;align-items:center;justify-content:space-between;width:100%;white-space:nowrap}
+header .logo-title{color:#fff;font-size:17px;font-weight:800;letter-spacing:-.55px;line-height:1.1}
+header .logo-title strong{color:#60a5fa;font-weight:800}
+header .logo-tagline{margin-top:5px;color:#94a3b8;font-size:8px;font-weight:700;letter-spacing:1.7px;line-height:1.2}
+@media(max-width:600px){header .logo-wordmark{width:220px}header .logo-title{font-size:14px}header .logo-tagline{font-size:7px;letter-spacing:1.35px}}
