@@ -2005,3 +2005,87 @@
   }
   .home-page .audience-card-grid .audience-card p{max-width:340px}
 }
+
+
+/* Audience heading readability and optical icon centering */
+.home-page .audience-heading h2{
+  display:block;
+  max-width:850px;
+  margin:14px auto 15px;
+  padding:0 8px;
+  font-family:'Inter',sans-serif;
+  font-size:clamp(30px,3.1vw,39px);
+  font-weight:800;
+  line-height:1.24;
+  letter-spacing:-.35px;
+  word-spacing:.035em;
+  text-wrap:balance;
+}
+.home-page .audience-heading p{
+  max-width:720px;
+  margin:0 auto;
+  line-height:1.8;
+}
+.home-page .audience-card-grid .audience-card{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+}
+.home-page .audience-card-icon{
+  display:flex;
+  flex:0 0 45px;
+  width:45px;
+  height:45px;
+  align-items:center;
+  justify-content:center;
+  align-self:center;
+  padding:0;
+  margin:0 auto 17px;
+  box-sizing:border-box;
+  line-height:0;
+}
+.home-page .audience-card-icon svg{
+  display:block;
+  flex:0 0 22px;
+  width:22px;
+  height:22px;
+  margin:0;
+  padding:0;
+  overflow:visible;
+  transform:none;
+  fill:none!important;
+  stroke:currentColor!important;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.home-page .audience-card-grid .audience-card h3{
+  width:100%;
+  margin:0 0 9px;
+  text-align:center;
+}
+.home-page .audience-card-grid .audience-card p{
+  width:100%;
+  max-width:310px;
+  margin:0 auto 18px;
+  text-align:center;
+}
+.home-page .audience-card-tag{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  align-self:center;
+  margin:auto auto 0;
+  text-align:center;
+}
+@media(max-width:560px){
+  .home-page .audience-heading h2{
+    max-width:100%;
+    font-size:29px;
+    line-height:1.25;
+    letter-spacing:-.25px;
+    word-spacing:.025em;
+  }
+  .home-page .audience-card-grid .audience-card p{max-width:340px}
+}
