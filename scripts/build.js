@@ -426,7 +426,7 @@ for (const folder of folders) {
       }
     }
 
-    html = html.replace(/\/css\/style\.css\?v=[^"' ]+/g, "/css/style.css?v=20261127-shared-layout-v1");
+    html = html.replace(/\/css\/style\.css\?v=[^"' ]+/g, "/css/style.css?v=20261129-brand-logo-v1");
     html = injectPageTransition(html);
     if (folder === "pages" && expectedWorkspacePages[name]) html = injectEmbeddedWorkspace(html);
     fs.writeFileSync(outputFile, html, "utf8");
