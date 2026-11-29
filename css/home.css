@@ -2279,3 +2279,124 @@
 @media(max-width:480px){
   .home-page .home-final-cta.final-calculation-cta{padding:23px 0}
 }
+
+/* Homepage footer: restore the shared full-size footer system to match the supplied reference.
+   Keeps the same markup, links, social actions and responsive grid. */
+.home-page .site-footer{
+  margin-top:54px;
+  padding-top:0;
+  background:#0b1729;
+  color:#cbd5e1;
+  border-top:1px solid #20334b;
+}
+.home-page .site-footer .footer-main{
+  max-width:1440px;
+  grid-template-columns:minmax(240px,1.7fr) repeat(3,minmax(145px,1fr));
+  gap:38px;
+  padding:48px 34px 38px;
+}
+.home-page .site-footer .footer-brand-name{
+  font-size:22px;
+  font-weight:900;
+  letter-spacing:-.7px;
+  gap:9px;
+}
+.home-page .site-footer .footer-brand-logo{
+  width:30px;
+  height:30px;
+  flex:0 0 30px;
+}
+.home-page .site-footer .footer-brand-subtitle{
+  margin:5px 0 0;
+  color:#a9b9cb;
+  font-size:10px;
+  font-weight:800;
+  line-height:1.4;
+  letter-spacing:2.6px;
+}
+.home-page .site-footer .footer-tagline{
+  max-width:300px;
+  margin:17px 0 7px;
+  color:#94a3b8;
+  font-size:13px;
+  line-height:1.75;
+}
+.home-page .site-footer .footer-contact-cta{
+  margin-top:15px;
+  padding:10px 15px;
+  font-size:12px;
+}
+.home-page .site-footer .footer-social-share{
+  gap:11px;
+  margin-top:22px;
+}
+.home-page .site-footer .footer-social-label{font-size:11px}
+.home-page .site-footer .footer-social-links{gap:8px}
+.home-page .site-footer .footer-social-btn{
+  width:34px;
+  height:34px;
+}
+.home-page .site-footer .footer-social-btn svg{width:16px;height:16px}
+.home-page .site-footer .footer-column{gap:12px}
+.home-page .site-footer .footer-column h3{
+  margin:4px 0 8px;
+  color:#f8fafc;
+  font-size:11px;
+  letter-spacing:1.2px;
+}
+.home-page .site-footer .footer-column a{
+  margin-bottom:0;
+  color:#a9b9cb;
+  font-size:12px;
+  line-height:normal;
+}
+.home-page .site-footer .footer-column a:hover{color:#38bdf8}
+.home-page .site-footer .footer-bottom{
+  max-width:1440px;
+  min-height:0;
+  margin:0 auto;
+  padding:18px 34px;
+  border-top:1px solid #26384d;
+  color:#94a3b8;
+  font-size:11px;
+}
+.home-page .site-footer .footer-bottom a{color:#a9b9cb;font-size:12px}
+.home-page .site-footer .footer-bottom-links{gap:18px}
+.home-page .site-footer .footer-top-btn{
+  padding:7px 10px;
+  border:1px solid #38516b;
+  border-radius:7px;
+  color:#dbeafe;
+  font-size:11px;
+}
+.home-page .site-footer .footer-top-btn:hover{
+  background:#18314a;
+  border-color:#38bdf8;
+}
+@media(max-width:850px){
+  .home-page .site-footer .footer-main{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:30px;
+    padding:38px 24px;
+  }
+  .home-page .site-footer .footer-brand{grid-column:1/-1}
+  .home-page .site-footer .footer-bottom{padding:17px 24px;flex-wrap:wrap}
+}
+@media(max-width:520px){
+  .home-page .site-footer{margin-top:36px}
+  .home-page .site-footer .footer-main{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:26px 18px;
+    padding:32px 18px;
+  }
+  .home-page .site-footer .footer-column{gap:11px}
+  .home-page .site-footer .footer-column h3{font-size:10px}
+  .home-page .site-footer .footer-column a{font-size:11px}
+  .home-page .site-footer .footer-bottom{
+    align-items:flex-start;
+    flex-direction:column;
+    padding:16px 18px;
+  }
+  .home-page .site-footer .footer-bottom-links{gap:15px}
+  .home-page .site-footer .footer-brand-subtitle{font-size:9px;letter-spacing:2px}
+}
