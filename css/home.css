@@ -1347,3 +1347,22 @@
   .home-page .reference-tool-card,
   .home-page .reference-tool-card .tool-icon{transition:none!important}
 }
+
+
+/* Give the tool icon tile a gentle full spin when its card is hovered. */
+.home-page .reference-tool-card .tool-icon{
+  transition:
+    transform .65s cubic-bezier(.22,1,.36,1),
+    background .3s ease,
+    color .3s ease,
+    box-shadow .3s ease;
+}
+.home-page .reference-tool-card:hover .tool-icon,
+.home-page .reference-tool-card:focus-visible .tool-icon{
+  transform:rotate(360deg) scale(1.04);
+}
+@media(prefers-reduced-motion:reduce){
+  .home-page .reference-tool-card .tool-icon{transition:none!important}
+  .home-page .reference-tool-card:hover .tool-icon,
+  .home-page .reference-tool-card:focus-visible .tool-icon{transform:none}
+}
