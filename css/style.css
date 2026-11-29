@@ -1645,7 +1645,7 @@ body.dark-mode .kg-group-totals-empty { border-color:#475569; color:#94a3b8; }
 .knit-recent-load { flex-shrink:0; border:1px solid #bae6fd; color:#0369a1; background:#f0f9ff; border-radius:7px; font:600 10px Inter,sans-serif; cursor:pointer; }
 .knit-modal { position:fixed; inset:0; z-index:1000; display:flex; align-items:center; justify-content:center; padding:18px; }
 .knit-modal-backdrop { position:absolute; inset:0; background:#0f172acc; }
-.knit-modal-card { position:relative; width:min(100%,520px); max-height:90vh; overflow:auto; padding:20px; border:1px solid #dbe3ee; border-radius:16px; background:#fff; box-shadow:0 25px 80px #0004; }
+.knit-modal-card { position:relative; width:min(100%,520px); max-height:90vh; overflow:auto; padding:20px; border:1px solid #dbe3ee; border-radius:16px; background:#fff; box-shadow:0 25px 80px #02061744; }
 .knit-modal-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:18px; }
 .knit-modal-heading h3 { font-size:17px; color:#0f172a; }
 .knit-modal-heading p { margin-top:5px; color:#64748b; font-size:11px; }
@@ -1685,7 +1685,7 @@ body.dark-mode .knit-recent-delete:hover { color:#fff; background:#dc2626; }
 #knit-recent-panel { position:absolute; z-index:80; top:calc(100% + 8px); right:0; max-height:min(420px, 65vh); overflow:auto; margin:0; border:1px solid #dbe3ee; border-radius:12px; background:#fff; box-shadow:0 14px 34px #0f172a24; }
 #knit-recent-panel[hidden] { display:none !important; }
 @media(max-width:520px) { #knit-recent-panel { right:0; max-height:60vh; } }
-body.dark-mode #knit-recent-panel { background:#111c32; border-color:#334155; box-shadow:0 14px 34px #0006; }
+body.dark-mode #knit-recent-panel { background:#111c32; border-color:#334155; box-shadow:0 14px 34px #02061766; }
 
 
 /* Compact Recent dropdown width and buyer metadata */
@@ -5451,7 +5451,7 @@ body.dark-mode #page-woven .woven-unit-toolbar{background:#111c2e;border-color:#
 #page-woven .ws-report-modal[hidden]{display:none}
 #page-woven .ws-report-modal{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:18px}
 #page-woven .ws-report-backdrop{position:absolute;inset:0;background:#0f172a99}
-#page-woven .ws-report-dialog{position:relative;width:min(460px,100%);padding:22px;border-radius:14px;background:var(--card-bg,#fff);color:var(--text,#0f172a);box-shadow:0 24px 70px #0004}
+#page-woven .ws-report-dialog{position:relative;width:min(460px,100%);padding:22px;border-radius:14px;background:var(--card-bg,#fff);color:var(--text,#0f172a);box-shadow:0 24px 70px #02061744}
 #page-woven .ws-report-dialog-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
 #page-woven .ws-report-fields{display:grid;gap:12px}
 #page-woven .ws-report-fields label{display:grid;gap:5px;font-size:12px;font-weight:600}
