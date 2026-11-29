@@ -1258,3 +1258,92 @@
   .home-page .reference-tool-card,
   .home-page .reference-tool-card .tool-icon{transition:none}
 }
+
+
+/* =========================================================
+   Tool cards — restore the reference light appearance and
+   make every tool icon visible in both color schemes.
+   ========================================================= */
+.home-page:not(.dark-mode) .reference-tool-card{
+  background:#ffffff;
+  border:1px solid #dfe7f0;
+  color:#0f172a;
+  box-shadow:0 1px 3px rgba(15,23,42,.045);
+}
+.home-page:not(.dark-mode) .reference-tool-card .tool-icon{
+  background:#eef2ff;
+  color:#514bff;
+}
+.home-page:not(.dark-mode) .reference-tool-card .tool-category{
+  background:#f1f5f9;
+  color:#64748b;
+}
+.home-page:not(.dark-mode) .reference-tool-card .tool-card-content b{color:#0f172a}
+.home-page:not(.dark-mode) .reference-tool-card .tool-card-content p{color:#334155}
+.home-page:not(.dark-mode) .reference-tool-card .tool-card-content em{color:#514bff}
+.home-page:not(.dark-mode) .reference-tool-card:hover,
+.home-page:not(.dark-mode) .reference-tool-card:focus-visible{
+  background:#ffffff;
+  border-color:#5b5cff;
+  box-shadow:0 9px 24px rgba(79,70,229,.10),0 0 0 1px rgba(91,92,255,.08);
+}
+.home-page:not(.dark-mode) .reference-tool-card:hover .tool-icon,
+.home-page:not(.dark-mode) .reference-tool-card:focus-visible .tool-icon{
+  background:linear-gradient(135deg,#6366f1 0%,#10b981 100%);
+  color:#ffffff;
+}
+.home-page.dark-mode .reference-tool-card{
+  background:#090e1a;
+  border:1px solid #252c3a;
+  color:#f8fafc;
+  box-shadow:none;
+}
+.home-page.dark-mode .reference-tool-card .tool-icon{
+  background:#171d3b;
+  color:#a5a7ff;
+}
+.home-page.dark-mode .reference-tool-card .tool-category{
+  background:#171d2b;
+  color:#94a3b8;
+}
+.home-page.dark-mode .reference-tool-card .tool-card-content b{color:#f8fafc}
+.home-page.dark-mode .reference-tool-card .tool-card-content p{color:#93a4bb}
+.home-page.dark-mode .reference-tool-card .tool-card-content em{color:#34d399}
+.home-page.dark-mode .reference-tool-card:hover,
+.home-page.dark-mode .reference-tool-card:focus-visible{
+  background:#0a101d;
+  border-color:#10b981;
+  box-shadow:0 10px 28px rgba(16,185,129,.10),0 0 0 1px rgba(16,185,129,.08);
+}
+.home-page.dark-mode .reference-tool-card:hover .tool-icon,
+.home-page.dark-mode .reference-tool-card:focus-visible .tool-icon{
+  background:linear-gradient(135deg,#6366f1 0%,#10b981 100%);
+  color:#ffffff;
+}
+/* Normalize every inline tool glyph: no inherited fills or invisible strokes. */
+.home-page .reference-tool-card .tool-icon svg{
+  display:block;
+  width:21px;
+  height:21px;
+  overflow:visible;
+  fill:none!important;
+  stroke:currentColor!important;
+  stroke-width:1.9!important;
+  stroke-linecap:round!important;
+  stroke-linejoin:round!important;
+  opacity:1!important;
+}
+.home-page .reference-tool-card .tool-icon svg *{
+  fill:none!important;
+  stroke:currentColor!important;
+  opacity:1!important;
+}
+.home-page .reference-tool-card .tool-icon svg [fill="currentColor"],
+.home-page .reference-tool-card .tool-icon svg [fill="#fff"],
+.home-page .reference-tool-card .tool-icon svg [fill="#ffffff"]{
+  fill:currentColor!important;
+}
+@media(prefers-reduced-motion:reduce){
+  .home-page .reference-tool-card,
+  .home-page .reference-tool-card .tool-icon{transition:none!important}
+}
