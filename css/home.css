@@ -1957,3 +1957,51 @@
   .home-page .audience-card-grid .audience-card{animation:none!important;transition:none!important}
   .home-page .audience-card-grid .audience-card:hover .audience-card-icon{transform:none}
 }
+
+
+/* Audience cards: centered icon, copy and category; remove step numbers. */
+.home-page .audience-card-grid .audience-card{
+  align-items:center;
+  text-align:center;
+  justify-content:flex-start;
+}
+.home-page .audience-card-icon{
+  display:grid;
+  place-items:center;
+  align-self:center;
+  margin:0 auto 17px;
+}
+.home-page .audience-card-icon svg{
+  display:block;
+  width:22px;
+  height:22px;
+  margin:auto;
+  fill:none!important;
+  stroke:currentColor!important;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.home-page .audience-card-grid .audience-card h3{
+  width:100%;
+  text-align:center;
+}
+.home-page .audience-card-grid .audience-card p{
+  width:100%;
+  max-width:310px;
+  margin:0 auto 18px;
+  text-align:center;
+}
+.home-page .audience-card-tag{
+  align-self:center;
+  margin: auto auto 0;
+  text-align:center;
+}
+.home-page .audience-card-index{display:none!important}
+@media(max-width:560px){
+  .home-page .audience-card-grid .audience-card{
+    align-items:center;
+    text-align:center;
+  }
+  .home-page .audience-card-grid .audience-card p{max-width:340px}
+}
