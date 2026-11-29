@@ -9390,3 +9390,29 @@ header .logo-title{display:block;width:100%;color:#fff;font-size:17px;font-weigh
 header .logo-title strong{color:#60a5fa;font-weight:800}
 header .logo-tagline{display:block;width:100%;margin-top:5px;color:#94a3b8;font-size:8px;font-weight:700;letter-spacing:1.6px;line-height:1.2;text-align:justify;text-align-last:justify;white-space:nowrap}
 @media(max-width:600px){header .logo-wordmark{width:205px}header .logo-title{font-size:15px}header .logo-tagline{font-size:7px;letter-spacing:1.25px}}
+
+
+/* Shared workspace header: use the full SVG brand lockup without a text tagline. */
+header .logo{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  width:268px;
+  height:44px;
+  flex:0 0 268px;
+  min-width:0;
+  gap:0;
+  overflow:visible;
+}
+header .logo .logo-image{
+  display:block;
+  width:100%;
+  height:100%;
+  flex:0 0 100%;
+  object-fit:contain;
+  object-position:left center;
+}
+@media(max-width:600px){
+  header .logo{width:220px;height:36px;flex:0 1 220px}
+  header .logo .logo-image{width:100%;height:100%;flex-basis:100%}
+}
