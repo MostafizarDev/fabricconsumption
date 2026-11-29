@@ -2400,3 +2400,12 @@
   .home-page .site-footer .footer-bottom-links{gap:15px}
   .home-page .site-footer .footer-brand-subtitle{font-size:9px;letter-spacing:2px}
 }
+
+
+/* Brand lockup: keep the title and slogan on matching left/right edges */
+.home-page .home-brand-copy{display:block;width:260px;min-width:0}
+.home-page .home-brand-title,.home-page .home-brand-tagline{display:flex;align-items:center;justify-content:space-between;width:100%;white-space:nowrap}
+.home-page .home-brand-title{font-size:17px;font-weight:800;letter-spacing:-.55px;line-height:1.1}
+.home-page .home-brand-title strong{color:#60a5fa}
+.home-page .home-brand-tagline{margin-top:5px;color:#94a3b8;font-size:8px;font-weight:700;letter-spacing:1.7px;line-height:1.2}
+@media(max-width:420px){.home-page .home-brand-copy{width:220px}.home-page .home-brand-title{font-size:14px}.home-page .home-brand-tagline{font-size:7px;letter-spacing:1.35px}}
