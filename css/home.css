@@ -2513,3 +2513,18 @@
   .home-page .site-footer .footer-brand-logo-link{width:min(100%,230px);min-height:58px}
   .home-page .site-footer .footer-brand-logo-link .footer-brand-logo{max-width:220px;max-height:50px}
 }
+
+
+/* Keep the homepage footer description closer to the enlarged brand logo. */
+.home-page .site-footer .footer-brand-logo-link{
+  min-height:48px;
+  margin-bottom:0;
+  padding:0;
+}
+.home-page .site-footer .footer-brand .footer-tagline{
+  margin-top:10px;
+}
+@media(max-width:520px){
+  .home-page .site-footer .footer-brand-logo-link{min-height:44px}
+  .home-page .site-footer .footer-brand .footer-tagline{margin-top:8px}
+}
