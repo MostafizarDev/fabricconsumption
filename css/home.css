@@ -2537,12 +2537,16 @@
 }
 
 
-/* Homepage community icons: keep button surfaces neutral; brighten only the SVG marks on hover. */
+/* Homepage community icons match the Share buttons' brand-colour hover behaviour. */
 .home-page .site-footer .footer-community-share .footer-social-btn.whatsapp:hover,
-.home-page .site-footer .footer-community-share .footer-social-btn.facebook:hover,
-.home-page .site-footer .footer-community-share .footer-social-btn.whatsapp:focus-visible,
-.home-page .site-footer .footer-community-share .footer-social-btn.facebook:focus-visible{
-  background:#12243a;
+.home-page .site-footer .footer-community-share .footer-social-btn.whatsapp:focus-visible{
+  background:#25d366;
   color:#fff;
-  border-color:#30465f;
+  border-color:#25d366;
+}
+.home-page .site-footer .footer-community-share .footer-social-btn.facebook:hover,
+.home-page .site-footer .footer-community-share .footer-social-btn.facebook:focus-visible{
+  background:#1877f2;
+  color:#fff;
+  border-color:#1877f2;
 }
