@@ -2486,3 +2486,30 @@
   }
   .home-page .home-brand img{width:160px !important;flex-basis:160px;max-height:36px}
 }
+
+
+/* Homepage footer brand: enlarged full SVG logo, no duplicate wordmark text. */
+.home-page .site-footer .footer-brand-logo-link{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  width:min(100%,280px);
+  min-height:66px;
+  margin:0 0 8px;
+  padding:4px 0;
+}
+.home-page .site-footer .footer-brand-logo-link .footer-brand-logo{
+  display:block;
+  width:100%;
+  max-width:260px;
+  height:auto;
+  max-height:58px;
+  flex:0 1 auto;
+  object-fit:contain;
+  object-position:left center;
+  border-radius:0;
+}
+@media(max-width:520px){
+  .home-page .site-footer .footer-brand-logo-link{width:min(100%,230px);min-height:58px}
+  .home-page .site-footer .footer-brand-logo-link .footer-brand-logo{max-width:220px;max-height:50px}
+}
