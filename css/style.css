@@ -9486,3 +9486,10 @@ body > header .logo-image{
   .site-footer .footer-brand-logo-link{min-height:44px}
   .site-footer .footer-brand .footer-tagline{margin-top:8px}
 }
+
+
+/* Align the community links with the share row in the footer. */
+.site-footer .footer-community-share{margin-top:0}
+@media(max-width:850px){
+  .site-footer .footer-community-share{margin-top:18px}
+}
