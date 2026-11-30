@@ -52,58 +52,6 @@
 <link rel="stylesheet" href="/css/style.css?v=20261127-logo-letterspacing-v6">
 
 <script type="application/ld+json" id="fc-static-page-schema">{"@context":"https://schema.org","@type":"WebPage","name":"Help & FAQ | Fabric Consumption","description":"Find answers and guidance for using Fabric Consumption garment calculators, entering measurements and reviewing calculation reports.","url":"https://fabricconsumption.vercel.app/faq","isPartOf":{"@type":"WebSite","name":"Fabric Consumption","url":"https://fabricconsumption.vercel.app/"}}</script>
-<style id="faq-page-enhancements">
-/* FAQ page refinements — intentionally scoped to this page. */
-#page-faq .faq-hero{padding:30px 38px;margin-bottom:18px;border-radius:16px}
-#page-faq .faq-hero-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:17px}
-#page-faq .faq-hero-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:37px;padding:8px 13px;border:1px solid transparent;border-radius:8px;text-decoration:none;font-size:12px;font-weight:750;transition:background .18s,border-color .18s,transform .18s}
-#page-faq .faq-hero-link:hover{transform:translateY(-1px)}
-#page-faq .faq-hero-link-primary{background:#38bdf8;border-color:#38bdf8;color:#082f49}
-#page-faq .faq-hero-link-primary:hover{background:#7dd3fc;border-color:#7dd3fc}
-#page-faq .faq-hero-link-secondary{background:rgba(255,255,255,.08);border-color:rgba(219,234,254,.38);color:#eaf6ff}
-#page-faq .faq-hero-link-secondary:hover{background:rgba(255,255,255,.15)}
-#page-faq .faq-hero h1{font-size:clamp(28px,3.6vw,36px);margin-bottom:9px}
-#page-faq .faq-hero p{max-width:760px;font-size:13px}
-#page-faq .faq-hero-meta{margin-top:14px;gap:7px}
-#page-faq .faq-hero-meta span{font-size:11px;padding:6px 10px}
-#page-faq .faq-start-panel{padding:24px}
-#page-faq .faq-jump-grid a{position:relative;gap:9px;min-height:44px}
-#page-faq .faq-jump-grid a:before{content:"↗";display:grid;place-items:center;flex:0 0 23px;width:23px;height:23px;border-radius:7px;background:var(--surface-color,#eff6ff);color:var(--accent-color,#2563eb);font-size:12px}
-#page-faq .faq-search-row{display:flex;align-items:center;gap:10px;margin-top:18px}
-#page-faq .faq-search-wrap{position:relative;flex:1;min-width:0}
-#page-faq .faq-search-wrap svg{position:absolute;left:14px;top:50%;width:17px;height:17px;transform:translateY(-50%);color:var(--text-secondary,#64748b);pointer-events:none}
-#page-faq .faq-search{box-sizing:border-box;width:100%;height:46px;padding:0 14px 0 42px;border:1px solid var(--border-color,#dbe3ed);border-radius:11px;background:var(--surface-color,#fff);color:var(--text-color,inherit);font:inherit;font-size:13px;outline:none;transition:border-color .18s,box-shadow .18s}
-#page-faq .faq-search:focus{border-color:var(--accent-color,#2563eb);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent-color,#2563eb) 14%,transparent)}
-#page-faq .faq-search-status{min-height:18px;margin:8px 0 0;color:var(--text-secondary,#64748b);font-size:11px}
-#page-faq .faq-section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px}
-#page-faq .faq-section-heading-copy{min-width:0}
-#page-faq .faq-guide-actions{display:flex;flex-wrap:wrap;gap:7px;flex:0 0 auto}
-#page-faq .faq-guide-actions button{min-height:34px;padding:7px 11px;border:1px solid var(--border-color,#dbe3ed);border-radius:8px;background:var(--card-bg,#fff);color:var(--text-color,inherit);font:inherit;font-size:11px;font-weight:700;cursor:pointer}
-#page-faq .faq-guide-actions button:hover{border-color:var(--accent-color,#2563eb);color:var(--accent-color,#2563eb)}
-#page-faq .faq-tool,#page-faq .faq-question{transition:border-color .18s,box-shadow .18s}
-#page-faq .faq-tool:hover,#page-faq .faq-question:hover{border-color:color-mix(in srgb,var(--accent-color,#2563eb) 42%,var(--border-color,#dbe3ed))}
-#page-faq .faq-tool[open],#page-faq .faq-question[open]{border-color:color-mix(in srgb,var(--accent-color,#2563eb) 45%,var(--border-color,#dbe3ed));box-shadow:0 5px 18px rgba(15,45,75,.045)}
-#page-faq .faq-tool>summary{min-height:62px}
-#page-faq .faq-tool-body{max-width:900px}
-#page-faq .faq-formula code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
-#page-faq .faq-question>summary{padding-right:42px;position:relative}
-#page-faq .faq-question>summary:after{position:absolute;right:16px;top:50%;transform:translateY(-50%)}
-#page-faq .faq-question>p{padding-top:1px}
-#page-faq .faq-support-note{padding:17px 20px}
-#page-faq [hidden]{display:none!important}
-@media(max-width:700px){
- #page-faq .faq-hero{padding:26px 22px;border-radius:14px}
- #page-faq .faq-section-heading{align-items:flex-start;flex-direction:column;gap:10px}
- #page-faq .faq-search-row{margin-top:14px}
- #page-faq .faq-guide-actions{width:100%}
-}
-@media(max-width:560px){
- #page-faq .faq-start-panel{padding:16px}
- #page-faq .faq-search{height:44px}
- #page-faq .faq-tool>summary{min-height:58px}
-}
-@media(prefers-reduced-motion:reduce){#page-faq *{scroll-behavior:auto!important;transition:none!important}}
-</style>
 </head>
 <body>
 
@@ -132,95 +80,43 @@
   <button class="tab-btn" data-page="myformulas"><svg class="fc-svg-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 1 4 17.5v-13Z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 6h8M8 9h8"/></svg> My Formulas</button>
 </nav>
 
-<main>
-
-
-
-
-<!-- ==================== PAGE 1: KNIT GARMENTS ==================== -->
-
-
-<!-- ==================== PAGE 2: UNIVERSAL PANT CONSUMPTION ==================== -->
-
-
-<!-- ==================== PAGE 3: WOVEN SHIRT ==================== -->
-
-
-<!-- ==================== PAGE 4: BOOKING SHEET ==================== -->
-
-
-<!-- ==================== PAGE 6: ZIPPER ==================== -->
-
-
-<!-- ==================== PAGE 7: TRIMS ==================== -->
-
-
-<!-- ==================== PAGE 9: SIZE RATIO ==================== -->
-
-
-<!-- ==================== PAGE 10: CONVERTER ==================== -->
-
-
-<!-- ==================== PAGE 11: MY FORMULAS ==================== -->
-
-
-<!-- Company and legal information pages -->
-
-
-
-
-
-
-
-
-
-
-<section class="page info-page" id="page-faq">
-  <div class="info-hero faq-hero">
-    <span class="info-eyebrow">HELP CENTER &amp; USER MANUAL</span>
-    <h1>Help &amp; FAQ</h1>
-    <p>Your complete guide to using Fabric Consumption: choose the right tool, enter accurate information, understand the calculation method and review your results.</p>
-    <div class="faq-hero-meta"><span>12 tool guides</span><span>Step-by-step instructions</span><span>Formula references</span></div>
-    <div class="faq-hero-actions">
-      <a class="faq-hero-link faq-hero-link-primary" href="#faq-tools-title">Browse User Guides <span aria-hidden="true">↓</span></a>
-      <a class="faq-hero-link faq-hero-link-secondary" href="/contact">Contact Support <span aria-hidden="true">↗</span></a>
+<main><section class="page info-page help-center" id="page-faq">
+  <section class="hc-hero" aria-labelledby="hc-title">
+    <div class="hc-hero-content">
+      <span class="hc-eyebrow hc-hero-eyebrow">FABRIC CONSUMPTION · HELP CENTER</span>
+      <h1 id="hc-title">Get more from every <span>calculation.</span></h1>
+      <p>A practical, step-by-step guide to choosing the right tool, entering accurate garment data, understanding formulas and using your results with confidence.</p>
+      <div class="hc-hero-actions"><a class="hc-btn hc-btn-primary" href="#hc-tools">Explore the user guides <span aria-hidden="true">↓</span></a><a class="hc-btn hc-btn-ghost" href="/contact">Get support <span aria-hidden="true">↗</span></a></div>
+      <div class="hc-hero-stats"><div><strong>12</strong><span>Tool guides</span></div><i></i><div><strong>5</strong><span>Guide categories</span></div><i></i><div><strong>8</strong><span>Quick answers</span></div></div>
     </div>
-  </div>
-
-  <section class="faq-start-panel" aria-labelledby="faq-start-title">
-    <div><span class="faq-kicker">START HERE</span><h2 id="faq-start-title">Find the right calculator</h2><p>Choose a guide below to learn what the tool does, which inputs it needs, how to use it and how its result is calculated.</p></div>
-    <div class="faq-search-row">
-      <label class="faq-search-wrap" for="faq-search">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
-        <input class="faq-search" id="faq-search" type="search" placeholder="Search tools, formulas, units or questions..." autocomplete="off">
-      </label>
-    </div>
-    <p class="faq-search-status" id="faq-search-status" role="status" aria-live="polite">Browse all 12 guides or search for a topic, input or formula.</p>
-    <nav class="faq-jump-grid" aria-label="Calculator user manual">
-      <a href="#faq-marker">Marker Consumption</a><a href="#faq-knit">Knit Garments</a><a href="#faq-pant">Knit Pant</a><a href="#faq-woven">Woven Shirt</a><a href="#faq-booking">Booking Sheet</a><a href="#faq-knit-price">Knit Fabric Cost</a><a href="#faq-fob">FOB Costing</a><a href="#faq-zipper">Zipper Planner</a><a href="#faq-trims">Trims Calculator</a><a href="#faq-size">Size Ratio</a><a href="#faq-converter">Unit Converter</a><a href="#faq-workspace">My Workspace</a>
-    </nav>
+    <div class="hc-hero-art" aria-hidden="true"><div class="hc-orbit hc-orbit-one"></div><div class="hc-orbit hc-orbit-two"></div><div class="hc-art-card hc-art-card-main"><span class="hc-art-icon">✓</span><small>CALCULATION WORKFLOW</small><strong>Input → Calculate → Review</strong><div class="hc-art-progress"><i></i></div><span class="hc-art-caption">Clear steps. Better decisions.</span></div><div class="hc-art-card hc-art-card-mini"><span>12</span><small>TOOLS</small></div><div class="hc-art-dot"></div></div>
   </section>
 
-  <section class="faq-manual-section" aria-labelledby="faq-how-title">
-    <div class="faq-section-heading"><span class="faq-kicker">BASIC WORKFLOW</span><h2 id="faq-how-title">How to use any calculator</h2><p>Follow this checklist before relying on a calculation.</p></div>
-    <div class="faq-step-grid">
-      <article class="faq-step"><span>01</span><h3>Choose the correct tool</h3><p>Select the calculator that matches the garment, material or costing task. Do not use a simplified estimate as a substitute for approved marker data.</p></article>
-      <article class="faq-step"><span>02</span><h3>Confirm units</h3><p>Check every visible unit label before typing. Keep measurements consistent and convert values when changing between cm, inches, metres or yards.</p></article>
-      <article class="faq-step"><span>03</span><h3>Enter verified inputs</h3><p>Use approved measurements, GSM, order quantity, component quantities, rates and wastage. Add allowances only where the calculator provides them.</p></article>
-      <article class="faq-step"><span>04</span><h3>Calculate and review</h3><p>Use the calculator's Calculate control where provided. Check warnings, per-piece, per-dozen and order totals, then compare with approved factory data.</p></article>
-      <article class="faq-step"><span>05</span><h3>Export and keep a record</h3><p>Use the available PDF or Excel export. Verify buyer, style, PO, units and inputs in the report before sharing it.</p></article>
+  <section class="hc-start" aria-labelledby="hc-start-title" data-reveal>
+    <div class="hc-section-intro"><span class="hc-eyebrow">NEW TO THE PLATFORM?</span><h2 id="hc-start-title">Start with these four steps</h2><p>Follow this simple workflow before using any calculator.</p></div>
+    <div class="hc-start-grid">
+      <article class="hc-start-card"><span class="hc-step-no">01</span><div class="hc-step-icon">⌕</div><h3>Choose your tool</h3><p>Identify the task first—fabric, marker, trims, costing or production planning.</p></article>
+      <article class="hc-start-card"><span class="hc-step-no">02</span><div class="hc-step-icon">▤</div><h3>Prepare your inputs</h3><p>Keep approved measurements, GSM, order quantity, rates and allowances ready.</p></article>
+      <article class="hc-start-card"><span class="hc-step-no">03</span><div class="hc-step-icon">∑</div><h3>Calculate &amp; review</h3><p>Check units, warnings, component results, wastage and order totals.</p></article>
+      <article class="hc-start-card"><span class="hc-step-no">04</span><div class="hc-step-icon">⇩</div><h3>Save your report</h3><p>Use available PDF or Excel exports and verify details before sharing.</p></article>
     </div>
-    <div class="faq-caution"><strong>Production reminder</strong><p>These tools support estimating and planning. Actual consumption can be affected by marker efficiency, fabric relaxation, shrinkage, cutting loss, fabric construction and factory practice. Confirm important figures against approved patterns, markers, tests and supplier information.</p></div>
+    <div class="hc-important"><span class="hc-important-icon">i</span><p><strong>Before you begin</strong> — Always use consistent units and verified inputs. These calculators support estimating and planning; confirm production-critical figures against approved patterns, CAD markers, fabric tests and factory procedures.</p></div>
   </section>
 
-  <section class="faq-manual-section" aria-labelledby="faq-tools-title">
-    <div class="faq-section-heading">
-      <div class="faq-section-heading-copy"><span class="faq-kicker">CALCULATOR MANUAL</span><h2 id="faq-tools-title">Tool-by-tool instructions and formulas</h2><p>Open a section to read its purpose, inputs, workflow and calculation reference.</p></div>
-      <div class="faq-guide-actions"><button type="button" id="faq-expand-all">Expand all guides</button><button type="button" id="faq-collapse-all">Collapse all</button></div>
-    </div>
-
-    <details class="faq-tool" id="faq-marker">
-      <summary><span class="faq-tool-number">01</span><span><strong>Marker Consumption</strong><small>Marker-based fabric consumption by length or weight</small></span></summary>
+  <section class="hc-tools-area" id="hc-tools" aria-labelledby="hc-tools-title">
+    <div class="hc-section-intro hc-tools-intro" data-reveal><span class="hc-eyebrow">INTERACTIVE USER MANUAL</span><h2 id="hc-tools-title">Find your tool. Follow the guide.</h2><p>Search by tool name, task, measurement, formula or keyword—or browse by category.</p></div>
+    <div class="hc-browser" data-reveal>
+      <aside class="hc-sidebar" aria-label="Guide categories">
+        <div class="hc-sidebar-title">BROWSE GUIDES</div>
+        <button class="hc-filter is-active" type="button" data-filter="all"><span>All guides</span><b>12</b></button>
+        <button class="hc-filter" type="button" data-filter="fabric"><span>Fabric Consumption</span><b>4</b></button><button class="hc-filter" type="button" data-filter="planning"><span>Production Planning</span><b>3</b></button><button class="hc-filter" type="button" data-filter="costing"><span>Costing & Pricing</span><b>2</b></button><button class="hc-filter" type="button" data-filter="materials"><span>Materials & Trims</span><b>2</b></button><button class="hc-filter" type="button" data-filter="conversion"><span>Unit Conversion</span><b>1</b></button>
+        <div class="hc-sidebar-help"><strong>Need a hand?</strong><p>Can't find what you need? Send us the tool name and a short description.</p><a href="/contact">Contact support ↗</a></div>
+      </aside>
+      <div class="hc-guides-main">
+        <div class="hc-search-row"><label class="hc-search-box" for="hc-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg><input id="hc-search" type="search" placeholder="Search guides, formulas, units..." autocomplete="off"></label><span class="hc-result-count" id="hc-result-count" aria-live="polite">12 guides</span></div>
+        <div class="hc-active-filter" id="hc-active-filter">Showing all guides</div>
+        <section class="hc-group" id="hc-fabric" data-reveal><header class="hc-group-head"><div><span class="hc-eyebrow">01 / TOOL COLLECTION</span><h2>Fabric Consumption</h2><p>Estimate fabric requirements for knit, woven and marker-based workflows.</p></div><span class="hc-group-count">4 GUIDES</span></header><div class="hc-guide-list"><details class="faq-tool hc-guide" data-category="fabric" id="faq-marker">
+      <summary><span class="faq-tool-number">01</span><span><strong>Marker Consumption</strong><small>Marker-based fabric consumption by length or weight</small></span><span class="hc-guide-tag">Fabric Consumption</span></summary>
       <div class="faq-tool-body">
         <h3>What it does</h3><p>Calculates per-garment, per-dozen and full-order consumption from one or more marker/fabric rows. Fabric-wise results group rows with the same fabric name.</p>
         <h3>How to use it</h3><ol><li>Enter the order quantity as a positive whole number.</li><li>Select the appropriate calculation method: length-based or weight-based.</li><li>Add a row for each marker part or fabric. Enter its part name and fabric name.</li><li>For length-based mode, enter total marker length and wastage. For weight-based mode, enter marker length, width, GSM and wastage.</li><li>Check the selected output unit, calculate, then review order, per-piece, per-dozen and fabric-wise summaries.</li><li>Download the PDF report if required.</li></ol>
@@ -228,9 +124,8 @@
         <p class="faq-note">Weight-based mode uses the tool's inch-based marker dimensions and the 1,550,000 divisor. In length-based mode, width and GSM are not used. Wastage is applied separately to each row.</p>
       </div>
     </details>
-
-    <details class="faq-tool" id="faq-knit">
-      <summary><span class="faq-tool-number">02</span><span><strong>Knit Garments</strong><small>Body, collar, cuff, pocket and half-moon fabric consumption</small></span></summary>
+<details class="faq-tool hc-guide" data-category="fabric" id="faq-knit">
+      <summary><span class="faq-tool-number">02</span><span><strong>Knit Garments</strong><small>Body, collar, cuff, pocket and half-moon fabric consumption</small></span><span class="hc-guide-tag">Fabric Consumption</span></summary>
       <div class="faq-tool-body">
         <h3>What it does</h3><p>Estimates knit garment fabric consumption from selected garment components. Each component has its own measurements, GSM and wastage setting.</p>
         <h3>How to use it</h3><ol><li>Enter the order quantity and select the measurement unit (cm or inch).</li><li>Select the components that apply to the garment.</li><li>Enter each component's actual measurement and allowance values, plus its GSM.</li><li>Enter the wastage percentage for each component.</li><li>Review the component and total results. Unselected components are not included.</li><li>Use the available PDF report control to export the calculation.</li></ol>
@@ -238,9 +133,8 @@
         <p class="faq-note">The calculator adds the entered allowance to the corresponding measurement before applying the formula. Order quantity is used to calculate the order total; each component's wastage is applied to that component.</p>
       </div>
     </details>
-
-    <details class="faq-tool" id="faq-pant">
-      <summary><span class="faq-tool-number">03</span><span><strong>Knit Pant</strong><small>Quick Estimate and component-wise panel-area calculation</small></span></summary>
+<details class="faq-tool hc-guide" data-category="fabric" id="faq-pant">
+      <summary><span class="faq-tool-number">03</span><span><strong>Knit Pant</strong><small>Quick Estimate and component-wise panel-area calculation</small></span><span class="hc-guide-tag">Fabric Consumption</span></summary>
       <div class="faq-tool-body">
         <h3>Choose a calculation method</h3><p><strong>Quick Estimate</strong> is a preliminary estimate using inseam, rise, waistband height, half-thigh and GSM. <strong>Component-wise</strong> calculates selected panels individually from length, width, quantity and GSM.</p>
         <h3>How to use it</h3><ol><li>Enter a whole-number order quantity and choose cm or inch.</li><li>Select Quick Estimate or Component-wise mode.</li><li>For Quick Estimate, enter inseam, front crotch/rise, waistband height, half-thigh and GSM, including allowances where provided.</li><li>For Component-wise, select the required panels and enter each row's length, width, quantity, GSM and wastage. Add allowances where available.</li><li>Review the validation messages and result summary. Every selected component must have valid inputs.</li><li>Use the report option when you need a calculation record.</li></ol>
@@ -248,54 +142,64 @@
         <p class="faq-note">Quick Estimate is explicitly preliminary and does not model the actual shape of every panel or marker layout. Verify it against the approved pattern, actual panel area or CAD marker before production. The tool's Component-wise result is also an area-based estimate and does not model nesting, marker efficiency, shrinkage or cutting loss.</p>
       </div>
     </details>
-
-    <details class="faq-tool" id="faq-woven">
-      <summary><span class="faq-tool-number">04</span><span><strong>Woven Shirt</strong><small>Body, sleeve and additional component consumption</small></span></summary>
+<details class="faq-tool hc-guide" data-category="fabric" id="faq-woven">
+      <summary><span class="faq-tool-number">04</span><span><strong>Woven Shirt</strong><small>Body, sleeve and additional component consumption</small></span><span class="hc-guide-tag">Fabric Consumption</span></summary>
       <div class="faq-tool-body">
         <h3>How to use it</h3><ol><li>Enter order quantity and choose cm or inch.</li><li>Enter body length, half chest, sleeve length, armhole and fabric width. Add measurement allowances where required.</li><li>Enter the main body/sleeve wastage percentage.</li><li>Add any extra components and enter each component's length, width, quantity and individual wastage.</li><li>Review total order, per-piece and per-dozen results, including the component breakdown.</li><li>Save a recent calculation or download its PDF report if those controls are available.</li></ol>
         <h3>Calculation reference</h3><div class="faq-formula"><strong>Fabric width divider</strong><code>Divider = Fabric Width × 36 × 2.54</code><strong>Main body per dozen</strong><code>Body = Body Length (cm) × Half Chest (cm) × 2 × 12 ÷ Divider</code><strong>Sleeve per dozen</strong><code>Sleeve = Sleeve Length (cm) × Armhole (cm) × 4 × 12 ÷ Divider</code><strong>Additional component per dozen</strong><code>Component = Length (cm) × Width (cm) × Component Qty × 12 ÷ Divider</code><code>Final order amount = Net order amount × (1 + Applicable Wastage % ÷ 100)</code><code>Per piece = Final order amount ÷ Order Qty</code></div>
         <p class="faq-note">The calculator converts entered measurements to centimetres internally. Main body/sleeve wastage and each additional component's wastage are applied separately.</p>
       </div>
-    </details>
-
-    <details class="faq-tool" id="faq-booking">
-      <summary><span class="faq-tool-number">05</span><span><strong>Booking Sheet</strong><small>Order details, size ratios, fabric rows and booking requirement</small></span></summary>
+    </details></div></section>
+<section class="hc-group" id="hc-planning" data-reveal><header class="hc-group-head"><div><span class="hc-eyebrow">02 / TOOL COLLECTION</span><h2>Production Planning</h2><p>Prepare booking information, size distribution and personal work references.</p></div><span class="hc-group-count">3 GUIDES</span></header><div class="hc-guide-list"><details class="faq-tool hc-guide" data-category="planning" id="faq-booking">
+      <summary><span class="faq-tool-number">05</span><span><strong>Booking Sheet</strong><small>Order details, size ratios, fabric rows and booking requirement</small></span><span class="hc-guide-tag">Production Planning</span></summary>
       <div class="faq-tool-body">
         <h3>How to use it</h3><ol><li>Enter buyer, style, PO, description, body fabric, order quantity, cut quantity and shipment information.</li><li>Set the size names and enter each size ratio. The sum of the size ratios is used as the marker PCS count.</li><li>Add a fabric row for each part/fabric and enter marker length, length allowance, marker width, width allowance, GSM and cut/wastage percentage.</li><li>Review the automatically synchronized PCS count in each fabric row.</li><li>Check net marker kg, net kg/dozen, final kg/dozen and total order requirement.</li><li>Review the fabric-wise summary and export the available PDF or Excel booking report.</li></ol>
         <h3>Calculation reference</h3><div class="faq-formula"><code>Net marker kg = ((Marker Length + Length Allowance) × (Marker Width + Width Allowance) × GSM) ÷ 1,550,000</code><code>Net kg/dozen = Net marker kg × 12 ÷ Marker PCS</code><code>Final kg/dozen = Net kg/dozen × (1 + Cut % ÷ 100)</code><code>Grand kg/dozen = Sum of all fabric-row final kg/dozen</code><code>Order requirement (kg) = Grand kg/dozen × Total Order Qty ÷ 12</code></div>
         <p class="faq-note">The booking calculator synchronizes the PCS field in every fabric row with the total of the size ratios. Check the ratio total and all fabric-row allowances before exporting.</p>
       </div>
     </details>
-
-    <details class="faq-tool" id="faq-knit-price">
-      <summary><span class="faq-tool-number">06</span><span><strong>Knit Fabric Cost</strong><small>Fabric length and price per metre from kg, GSM and width</small></span></summary>
+<details class="faq-tool hc-guide" data-category="planning" id="faq-size">
+      <summary><span class="faq-tool-number">10</span><span><strong>Size Ratio &amp; Assortment Planner</strong><small>Size distribution, colors, marker lays and carton packing</small></span><span class="hc-guide-tag">Production Planning</span></summary>
+      <div class="faq-tool-body">
+        <h3>How to use it</h3><ol><li>Enter the order quantity and create or load the required size list.</li><li>Choose Ratio or Percentage mode and enter the buyer's size distribution.</li><li>In Percentage mode, ensure the percentages total 100%. In Ratio mode, enter positive ratio weights.</li><li>Run the calculation and check that all size quantities add up to the order quantity.</li><li>Optionally configure color-wise ratios, marker pieces per lay and carton capacity/packing mode.</li><li>Review color, marker and carton summaries, then export the available report.</li></ol>
+        <h3>Calculation reference</h3><div class="faq-formula"><strong>Ratio mode</strong><code>Raw size qty = Order Qty × Size Ratio ÷ Sum of All Size Ratios</code><strong>Percentage mode</strong><code>Raw size qty = Order Qty × Size Percentage ÷ 100</code><strong>Whole-piece allocation</strong><code>Take the floor of each raw quantity, then assign remaining pieces to the largest fractional remainders.</code></div>
+        <p class="faq-note">The allocation method keeps the final size quantities equal to the entered order quantity. Duplicate size names are not allowed. The planner also includes optional color, marker-lay and carton-planning calculations.</p>
+      </div>
+    </details>
+<details class="faq-tool hc-guide" data-category="planning" id="faq-workspace">
+      <summary><span class="faq-tool-number">12</span><span><strong>My Workspace</strong><small>Save notes, formulas, useful links and screenshots</small></span><span class="hc-guide-tag">Production Planning</span></summary>
+      <div class="faq-tool-body">
+        <h3>How to use it</h3><ol><li>Choose Quick Note, Formula, Useful Link or Screenshot / Image.</li><li>Enter a title and optional label. Add the relevant text, URL or image.</li><li>Save the item. Use the search and filters to find saved items later.</li><li>Use copy/open/download actions on an item where available.</li><li>Use Export Backup to create a backup file. Use Import Backup to restore or add items from a backup.</li></ol>
+        <h3>Where your data is stored</h3><p>Notes, formulas and links are stored in this browser's local storage. Screenshot/image records are stored in this browser's IndexedDB. The current Workspace does not provide automatic cloud synchronization or an account-based cross-device library.</p>
+        <p class="faq-note">Export a backup before clearing browser data, changing browser profiles or moving to another device. Keep backup files somewhere safe.</p>
+      </div>
+    </details></div></section>
+<section class="hc-group" id="hc-costing" data-reveal><header class="hc-group-head"><div><span class="hc-eyebrow">03 / TOOL COLLECTION</span><h2>Costing & Pricing</h2><p>Calculate knit fabric price and garment export costing.</p></div><span class="hc-group-count">2 GUIDES</span></header><div class="hc-guide-list"><details class="faq-tool hc-guide" data-category="costing" id="faq-knit-price">
+      <summary><span class="faq-tool-number">06</span><span><strong>Knit Fabric Cost</strong><small>Fabric length and price per metre from kg, GSM and width</small></span><span class="hc-guide-tag">Costing & Pricing</span></summary>
       <div class="faq-tool-body">
         <h3>How to use it</h3><ol><li>Open Pricing &amp; Costing and choose Knit Fabric Cost.</li><li>Enter fabric weight in kg, GSM, fabric width in metres and price per kg.</li><li>Select the currency supported by the calculator.</li><li>Review fabric length and price per metre, then download the PDF report if required.</li></ol>
         <h3>Calculation reference</h3><div class="faq-formula"><code>Fabric Length (m) = Fabric Weight (kg) × 1,000 ÷ (GSM × Width (m))</code><code>Price per metre = Price per kg × GSM × Width (m) ÷ 1,000</code></div>
         <p class="faq-note">The calculator requires positive fabric weight, GSM and width. Price per kg may be zero but must be entered. Width must be supplied in metres.</p>
       </div>
     </details>
-
-    <details class="faq-tool" id="faq-fob">
-      <summary><span class="faq-tool-number">07</span><span><strong>FOB Costing</strong><small>Manufacturing cost, overhead, profit, C&amp;F and CIF</small></span></summary>
+<details class="faq-tool hc-guide" data-category="costing" id="faq-fob">
+      <summary><span class="faq-tool-number">07</span><span><strong>FOB Costing</strong><small>Manufacturing cost, overhead, profit, C&amp;F and CIF</small></span><span class="hc-guide-tag">Costing & Pricing</span></summary>
       <div class="faq-tool-body">
         <h3>How to use it</h3><ol><li>Open Pricing &amp; Costing and choose FOB Costing.</li><li>Enter fabric, trims, cut-and-make and accessories cost per piece.</li><li>Enter overhead percentage and profit percentage.</li><li>Enter freight per piece and insurance percentage.</li><li>Review manufacturing cost, FOB, C&amp;F and CIF. Confirm the selected currency and assumptions before exporting the PDF report.</li></ol>
         <h3>Calculation reference</h3><div class="faq-formula"><code>Total Manufacturing Cost = Fabric + Trims + Cut &amp; Make + Accessories</code><code>Cost with Overhead = Total Manufacturing Cost × (1 + Overhead % ÷ 100)</code><code>FOB = Cost with Overhead × (1 + Profit % ÷ 100)</code><code>C&amp;F = FOB + Freight per piece</code><code>CIF = C&amp;F × (1 + Insurance % ÷ 100)</code></div>
         <p class="faq-note">Enter all monetary inputs in the same selected currency and on the same per-piece basis. The calculator applies overhead and profit sequentially.</p>
       </div>
-    </details>
-
-    <details class="faq-tool" id="faq-zipper">
-      <summary><span class="faq-tool-number">08</span><span><strong>Zipper Consumption Planner</strong><small>Finished zipper length, order quantity, wastage and estimated cost</small></span></summary>
+    </details></div></section>
+<section class="hc-group" id="hc-materials" data-reveal><header class="hc-group-head"><div><span class="hc-eyebrow">04 / TOOL COLLECTION</span><h2>Materials & Trims</h2><p>Plan zipper, sewing thread, buttons and interlining requirements.</p></div><span class="hc-group-count">2 GUIDES</span></header><div class="hc-guide-list"><details class="faq-tool hc-guide" data-category="materials" id="faq-zipper">
+      <summary><span class="faq-tool-number">08</span><span><strong>Zipper Consumption Planner</strong><small>Finished zipper length, order quantity, wastage and estimated cost</small></span><span class="hc-guide-tag">Materials & Trims</span></summary>
       <div class="faq-tool-body">
         <h3>How to use it</h3><ol><li>Enter order information and total order quantity.</li><li>Choose Body / Neck Formula or Direct Measurement.</li><li>For formula mode, enter body length, front neck drop and high neck. For direct mode, enter the measured finished zipper length.</li><li>Enter shrinkage, zippers per garment and wastage. Add unit price if you want an estimated cost.</li><li>Review total zipper quantity, total length and estimated cost, then download the report if needed.</li></ol>
         <h3>Calculation reference</h3><div class="faq-formula"><strong>Body / Neck Formula method</strong><code>Base length = Body Length + High Neck − Front Neck Drop</code><strong>Direct Measurement method</strong><code>Base length = Direct measured length</code><code>Finished length (cm) = Base length (cm) × (1 − Shrinkage % ÷ 100)</code><code>Base quantity = Order Qty × Zippers per Garment</code><code>Total zipper quantity = CEILING(Base quantity × (1 + Wastage % ÷ 100))</code><code>Total length = Finished length per zipper × Total zipper quantity</code><code>Estimated cost = Total zipper quantity × Unit Price</code></div>
         <p class="faq-note">When the input unit is inches, the entered length is converted to centimetres internally. Shrinkage must be below 100%; wastage can be from 0% to 100%. Cost is estimated only when a unit price is entered.</p>
       </div>
     </details>
-
-    <details class="faq-tool" id="faq-trims">
-      <summary><span class="faq-tool-number">09</span><span><strong>Trims Calculator</strong><small>Sewing thread, buttons and interlining</small></span></summary>
+<details class="faq-tool hc-guide" data-category="materials" id="faq-trims">
+      <summary><span class="faq-tool-number">09</span><span><strong>Trims Calculator</strong><small>Sewing thread, buttons and interlining</small></span><span class="hc-guide-tag">Materials & Trims</span></summary>
       <div class="faq-tool-body">
         <h3>Choose a trims calculator</h3><p>Enter the order quantity, then select Thread, Button or Interlining. Each calculator has its own inputs and results.</p>
         <h3>Thread: how to use it</h3><p>Add sewing operations and enter the operation length, rows and the applicable ratio, or use the Actual method with sample and measured thread values. If using component split, enter the relevant component ratios. Enter wastage and review per-piece, per-dozen and order totals.</p>
@@ -306,54 +210,35 @@
         <div class="faq-formula"><code>Net area/pc (m²) = Length × Width × Pieces ÷ 10,000</code><code>Final area/pc = Net area/pc × (1 + Wastage % ÷ 100)</code><code>Per dozen = Final area/pc × 12</code><code>Order area = Final area/pc × Order Qty</code></div>
         <p class="faq-note">Check the measurement units shown by each trims input before entering values. Thread output can be displayed in metres or yards. Button quantities are whole pieces; interlining results are area-based.</p>
       </div>
-    </details>
-
-    <details class="faq-tool" id="faq-size">
-      <summary><span class="faq-tool-number">10</span><span><strong>Size Ratio &amp; Assortment Planner</strong><small>Size distribution, colors, marker lays and carton packing</small></span></summary>
-      <div class="faq-tool-body">
-        <h3>How to use it</h3><ol><li>Enter the order quantity and create or load the required size list.</li><li>Choose Ratio or Percentage mode and enter the buyer's size distribution.</li><li>In Percentage mode, ensure the percentages total 100%. In Ratio mode, enter positive ratio weights.</li><li>Run the calculation and check that all size quantities add up to the order quantity.</li><li>Optionally configure color-wise ratios, marker pieces per lay and carton capacity/packing mode.</li><li>Review color, marker and carton summaries, then export the available report.</li></ol>
-        <h3>Calculation reference</h3><div class="faq-formula"><strong>Ratio mode</strong><code>Raw size qty = Order Qty × Size Ratio ÷ Sum of All Size Ratios</code><strong>Percentage mode</strong><code>Raw size qty = Order Qty × Size Percentage ÷ 100</code><strong>Whole-piece allocation</strong><code>Take the floor of each raw quantity, then assign remaining pieces to the largest fractional remainders.</code></div>
-        <p class="faq-note">The allocation method keeps the final size quantities equal to the entered order quantity. Duplicate size names are not allowed. The planner also includes optional color, marker-lay and carton-planning calculations.</p>
-      </div>
-    </details>
-
-    <details class="faq-tool" id="faq-converter">
-      <summary><span class="faq-tool-number">11</span><span><strong>Measurement &amp; Consumption Converter</strong><small>Length, weight, fabric, GSM, yarn count and other unit conversions</small></span></summary>
+    </details></div></section>
+<section class="hc-group" id="hc-conversion" data-reveal><header class="hc-group-head"><div><span class="hc-eyebrow">05 / TOOL COLLECTION</span><h2>Unit Conversion</h2><p>Convert common textile and measurement units accurately.</p></div><span class="hc-group-count">1 GUIDE</span></header><div class="hc-guide-list"><details class="faq-tool hc-guide" data-category="conversion" id="faq-converter">
+      <summary><span class="faq-tool-number">11</span><span><strong>Measurement &amp; Consumption Converter</strong><small>Length, weight, fabric, GSM, yarn count and other unit conversions</small></span><span class="hc-guide-tag">Unit Conversion</span></summary>
       <div class="faq-tool-body">
         <h3>How to use it</h3><ol><li>Choose a conversion category in the quick converter.</li><li>Choose the From and To units.</li><li>Enter a value. The quick converter updates the result and displays the conversion equation.</li><li>For dedicated garment/fabric converters, enter the requested values such as kg, GSM, width or length.</li><li>Check the output unit beside every result before using it in another calculator.</li></ol>
         <h3>Selected calculation references</h3><div class="faq-formula"><code>Kg to metres = kg × 1,000 ÷ (GSM × Width in metres)</code><code>Metres to kg = Metres × GSM × Width in metres ÷ 1,000</code><code>Yards to kg = Yards × 0.9144 × GSM × Width in metres ÷ 1,000</code><code>Kg/dozen = Kg/pc × 12</code><code>Yards/dozen = Yards/pc × 12</code><code>Order base = Consumption per piece × Order Qty</code><code>Order total = Order base × (1 + Wastage % ÷ 100)</code></div>
         <p class="faq-note">The quick converter supports multiple categories, including area, length, mass, temperature, time, volume, speed and others. The displayed equation is the best reference for the selected quick conversion.</p>
       </div>
-    </details>
-
-    <details class="faq-tool" id="faq-workspace">
-      <summary><span class="faq-tool-number">12</span><span><strong>My Workspace</strong><small>Save notes, formulas, useful links and screenshots</small></span></summary>
-      <div class="faq-tool-body">
-        <h3>How to use it</h3><ol><li>Choose Quick Note, Formula, Useful Link or Screenshot / Image.</li><li>Enter a title and optional label. Add the relevant text, URL or image.</li><li>Save the item. Use the search and filters to find saved items later.</li><li>Use copy/open/download actions on an item where available.</li><li>Use Export Backup to create a backup file. Use Import Backup to restore or add items from a backup.</li></ol>
-        <h3>Where your data is stored</h3><p>Notes, formulas and links are stored in this browser's local storage. Screenshot/image records are stored in this browser's IndexedDB. The current Workspace does not provide automatic cloud synchronization or an account-based cross-device library.</p>
-        <p class="faq-note">Export a backup before clearing browser data, changing browser profiles or moving to another device. Keep backup files somewhere safe.</p>
+    </details></div></section>
+        <div class="hc-empty" id="hc-empty" hidden><strong>No matching guides found</strong><p>Try another keyword or select a different category.</p><button type="button" id="hc-reset">Show all guides</button></div>
       </div>
-    </details>
+    </div>
   </section>
 
-  <section class="faq-manual-section" aria-labelledby="faq-faq-title">
-    <div class="faq-section-heading"><span class="faq-kicker">QUICK ANSWERS</span><h2 id="faq-faq-title">Frequently asked questions</h2></div>
-    <details class="faq-question"><summary>Why is my result different from a manual calculation?</summary><p>Check the selected method, units, measurement allowances, order quantity, GSM, wastage, ratios and rounding. Make sure both calculations use the same inputs and assumptions. Some tools intentionally provide a preliminary or area-based estimate rather than a CAD marker result.</p></details>
-    <details class="faq-question"><summary>Why does a result show a dash or validation warning?</summary><p>A required field may be blank, zero or outside the permitted range. Read the message shown by the calculator, complete the highlighted inputs and calculate again. Some calculators require a whole-number order quantity or a percentage total of exactly 100%.</p></details>
-    <details class="faq-question"><summary>When should I include wastage?</summary><p>Enter the wastage allowance required by your approved factory or buyer method. Do not add wastage twice if your source consumption already includes it. Some tools apply wastage separately by component or fabric row.</p></details>
-    <details class="faq-question"><summary>Can I change units after entering measurements?</summary><p>Use the unit controls provided by the calculator and check the displayed labels after changing units. Some calculators convert entered values internally or when the unit is changed. Always verify the values and labels before calculating.</p></details>
-    <details class="faq-question"><summary>Are calculations saved automatically?</summary><p>Saving behaviour differs by tool. Some calculators provide recent-calculation controls; My Workspace stores its own notes, formulas, links and images locally in the current browser. Do not assume that every calculator is automatically saved or synchronized online.</p></details>
-    <details class="faq-question"><summary>Will My Workspace sync to another computer?</summary><p>No. The current Workspace uses browser storage on the device where the items were created. Export a backup and import it on the other device if you need to transfer your items.</p></details>
-    <details class="faq-question"><summary>Can I use the results as final production approval?</summary><p>No. Treat results as planning or estimation support. Confirm fabric consumption, costing and trims against approved patterns, markers, samples, supplier information and factory procedures before production or purchasing.</p></details>
-    <details class="faq-question"><summary>How do I report a calculation issue or request help?</summary><p>Open Contact Us and include the calculator name, steps, units, input values and a screenshot. Do not send passwords, payment details or confidential buyer, supplier or factory information.</p><a class="info-action" href="/contact" data-footer-page="contact">Go to Contact Us →</a></details>
+  <section class="hc-faq-section" aria-labelledby="hc-faq-title" data-reveal>
+    <div class="hc-section-intro"><span class="hc-eyebrow">TROUBLESHOOTING &amp; SUPPORT</span><h2 id="hc-faq-title">Common questions, clear answers.</h2><p>Quick help for common calculation and workspace issues.</p></div>
+    <div class="hc-faq-list"><details class="faq-question hc-question"><summary>Why is my result different from a manual calculation?</summary><p>Check the selected method, units, measurement allowances, order quantity, GSM, wastage, ratios and rounding. Make sure both calculations use the same inputs and assumptions. Some tools intentionally provide a preliminary or area-based estimate rather than a CAD marker result.</p></details>
+<details class="faq-question hc-question"><summary>Why does a result show a dash or validation warning?</summary><p>A required field may be blank, zero or outside the permitted range. Read the message shown by the calculator, complete the highlighted inputs and calculate again. Some calculators require a whole-number order quantity or a percentage total of exactly 100%.</p></details>
+<details class="faq-question hc-question"><summary>When should I include wastage?</summary><p>Enter the wastage allowance required by your approved factory or buyer method. Do not add wastage twice if your source consumption already includes it. Some tools apply wastage separately by component or fabric row.</p></details>
+<details class="faq-question hc-question"><summary>Can I change units after entering measurements?</summary><p>Use the unit controls provided by the calculator and check the displayed labels after changing units. Some calculators convert entered values internally or when the unit is changed. Always verify the values and labels before calculating.</p></details>
+<details class="faq-question hc-question"><summary>Are calculations saved automatically?</summary><p>Saving behaviour differs by tool. Some calculators provide recent-calculation controls; My Workspace stores its own notes, formulas, links and images locally in the current browser. Do not assume that every calculator is automatically saved or synchronized online.</p></details>
+<details class="faq-question hc-question"><summary>Will My Workspace sync to another computer?</summary><p>No. The current Workspace uses browser storage on the device where the items were created. Export a backup and import it on the other device if you need to transfer your items.</p></details>
+<details class="faq-question hc-question"><summary>Can I use the results as final production approval?</summary><p>No. Treat results as planning or estimation support. Confirm fabric consumption, costing and trims against approved patterns, markers, samples, supplier information and factory procedures before production or purchasing.</p></details>
+<details class="faq-question hc-question"><summary>How do I report a calculation issue or request help?</summary><p>Open Contact Us and include the calculator name, steps, units, input values and a screenshot. Do not send passwords, payment details or confidential buyer, supplier or factory information.</p><a class="info-action" href="/contact" data-footer-page="contact">Go to Contact Us →</a></details></div>
   </section>
-  <div class="info-note faq-support-note"><strong>Need more help?</strong> Send a clear description of the issue through Contact Us. Include only the information needed to reproduce the problem.</div>
-</section>
 
-
-
-
-</main>
+  <section class="hc-contact-cta" data-reveal><div><span class="hc-eyebrow">STILL NEED HELP?</span><h2>We're here to help you move forward.</h2><p>Tell us which calculator you're using, what you entered and what result or issue you encountered.</p></div><a class="hc-btn hc-btn-primary" href="/contact">Contact &amp; Support <span aria-hidden="true">↗</span></a></section>
+  <p class="hc-footnote">A helpful reminder: Results depend on the accuracy of the information entered and the calculation method used. Review all important figures before production, purchasing or buyer submission.</p>
+</section></main>
 
 <div class="site-footer">
   <div class="footer-main">
@@ -491,35 +376,42 @@ function copyFooterShareLink(button){
 })();
 </script>
 
-<script id="faq-page-interactions">
+<script id="help-center-interactions">
 (function(){
-  const root=document.getElementById('page-faq');
-  if(!root)return;
-  const search=root.querySelector('#faq-search');
-  const status=root.querySelector('#faq-search-status');
-  const tools=Array.from(root.querySelectorAll('.faq-tool'));
-  const questions=Array.from(root.querySelectorAll('.faq-question'));
-  const links=Array.from(root.querySelectorAll('.faq-jump-grid a'));
-  const expand=root.querySelector('#faq-expand-all');
-  const collapse=root.querySelector('#faq-collapse-all');
-  function applyFilter(){
-    const term=(search.value||'').trim().toLocaleLowerCase();
-    let visible=0;
-    tools.concat(questions).forEach(function(item){
-      const match=!term||item.textContent.toLocaleLowerCase().includes(term);
-      item.hidden=!match;
-      if(match){visible++;if(term)item.open=true;}
-    });
-    links.forEach(function(link){
-      const target=root.querySelector(link.getAttribute('href'));
-      link.hidden=!!term&&(!target||!target.textContent.toLocaleLowerCase().includes(term));
-    });
-    status.textContent=term?(visible+' matching section'+(visible===1?'':'s')+' found. Clear the search to browse every guide and answer.'):'Browse all 12 guides or search for a topic, input or formula.';
-    if(expand)expand.disabled=!!term;
-  }
-  if(search)search.addEventListener('input',applyFilter);
-  if(expand)expand.addEventListener('click',function(){tools.forEach(item=>{if(!item.hidden)item.open=true;});});
-  if(collapse)collapse.addEventListener('click',function(){tools.forEach(item=>item.open=false);questions.forEach(item=>item.open=false);});
+ const root=document.getElementById('page-faq');if(!root)return;
+ const search=root.querySelector('#hc-search'),filters=Array.from(root.querySelectorAll('.hc-filter'));
+ const guides=Array.from(root.querySelectorAll('.hc-guide')),groups=Array.from(root.querySelectorAll('.hc-group'));
+ const questions=Array.from(root.querySelectorAll('.hc-question')),count=root.querySelector('#hc-result-count');
+ const active=root.querySelector('#hc-active-filter'),empty=root.querySelector('#hc-empty');
+ let category='all';
+ function update(){
+  const term=(search.value||'').trim().toLocaleLowerCase();let visible=0;
+  guides.forEach(item=>{
+   const categoryMatch=category==='all'||item.dataset.category===category;
+   const textMatch=!term||item.textContent.toLocaleLowerCase().includes(term);
+   const show=categoryMatch&&textMatch;item.hidden=!show;if(show)visible++;
+  });
+  groups.forEach(group=>{group.hidden=!Array.from(group.querySelectorAll('.hc-guide')).some(item=>!item.hidden);});
+  questions.forEach(item=>{const show=!term||item.textContent.toLocaleLowerCase().includes(term);item.hidden=!show;});
+  const faqVisible=questions.filter(item=>!item.hidden).length;
+  count.textContent=visible+' '+(visible===1?'guide':'guides')+(term?' · '+faqVisible+' answers':'');
+  const activeButton=filters.find(button=>button.dataset.filter===category);
+  active.textContent=(activeButton?activeButton.querySelector('span').textContent:'All guides')+(term?' · Search: “'+term+'”':'');
+  empty.hidden=visible>0||faqVisible>0;
+ }
+ filters.forEach(button=>button.addEventListener('click',()=>{
+  category=button.dataset.filter;filters.forEach(item=>item.classList.toggle('is-active',item===button));update();
+ }));
+ search.addEventListener('input',update);
+ root.querySelector('#hc-reset').addEventListener('click',()=>{category='all';search.value='';filters.forEach(item=>item.classList.toggle('is-active',item.dataset.filter==='all'));update();});
+ const motionReduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const revealItems=root.querySelectorAll('[data-reveal]');
+ if(!motionReduced&&'IntersectionObserver'in window){
+  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}}),{threshold:.08});
+  revealItems.forEach(item=>observer.observe(item));
+ }else revealItems.forEach(item=>item.classList.add('is-visible'));
+ root.querySelectorAll('.hc-guide,.hc-question').forEach(item=>item.addEventListener('toggle',()=>{}));
+ update();
 })();
 </script>
 </body>
