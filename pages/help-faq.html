@@ -55,6 +55,13 @@
 <style id="faq-page-enhancements">
 /* FAQ page refinements — intentionally scoped to this page. */
 #page-faq .faq-hero{padding:30px 38px;margin-bottom:18px;border-radius:16px}
+#page-faq .faq-hero-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:17px}
+#page-faq .faq-hero-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:37px;padding:8px 13px;border:1px solid transparent;border-radius:8px;text-decoration:none;font-size:12px;font-weight:750;transition:background .18s,border-color .18s,transform .18s}
+#page-faq .faq-hero-link:hover{transform:translateY(-1px)}
+#page-faq .faq-hero-link-primary{background:#38bdf8;border-color:#38bdf8;color:#082f49}
+#page-faq .faq-hero-link-primary:hover{background:#7dd3fc;border-color:#7dd3fc}
+#page-faq .faq-hero-link-secondary{background:rgba(255,255,255,.08);border-color:rgba(219,234,254,.38);color:#eaf6ff}
+#page-faq .faq-hero-link-secondary:hover{background:rgba(255,255,255,.15)}
 #page-faq .faq-hero h1{font-size:clamp(28px,3.6vw,36px);margin-bottom:9px}
 #page-faq .faq-hero p{max-width:760px;font-size:13px}
 #page-faq .faq-hero-meta{margin-top:14px;gap:7px}
@@ -174,9 +181,9 @@
     <h1>Help &amp; FAQ</h1>
     <p>Your complete guide to using Fabric Consumption: choose the right tool, enter accurate information, understand the calculation method and review your results.</p>
     <div class="faq-hero-meta"><span>12 tool guides</span><span>Step-by-step instructions</span><span>Formula references</span></div>
-    <div class="about-hero-actions" style="margin-top:17px">
-      <a class="about-btn about-btn-primary" href="#faq-tools-title">Browse User Guides <span aria-hidden="true">↓</span></a>
-      <a class="about-btn about-btn-secondary" href="/contact">Contact Support <span aria-hidden="true">↗</span></a>
+    <div class="faq-hero-actions">
+      <a class="faq-hero-link faq-hero-link-primary" href="#faq-tools-title">Browse User Guides <span aria-hidden="true">↓</span></a>
+      <a class="faq-hero-link faq-hero-link-secondary" href="/contact">Contact Support <span aria-hidden="true">↗</span></a>
     </div>
   </div>
 
