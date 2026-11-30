@@ -521,10 +521,17 @@ function initPremiumIcons() {
         '🔍': 'search',
         '🔎': 'search',
         '💡': 'lightbulb',
-        '🚀': 'rocket'
+        '🚀': 'rocket',
+        '✓': 'check',
+        '↗': 'arrow-up-right',
+        '▱': 'layers',
+        '⚠': 'triangle-alert',
+        '✦': 'sparkles',
+        '⚙': 'settings',
+        '＋': 'plus'
     };
 
-    const emojiPattern = /🧵|👕|👔|👖|🧣|🧤|🪡|🌙|📋|💰|💵|🔱|📐|🔄|📚|📏|📊|⚖️|🌡️|📦|🔘|⚙️|⚠️|🟡|📄|🎯|✅|❌|➕|📈|📝|📖|🔧|🛠️|📎|🔍|🔎|💡|🚀/gu;
+    const emojiPattern = /🧵|👕|👔|👖|🧣|🧤|🪡|🌙|📋|💰|💵|🔱|📐|🔄|📚|📏|📊|⚖️|🌡️|📦|🔘|⚙️|⚙|⚠️|⚠|🟡|📄|🎯|✅|❌|➕|📈|📝|📖|🔧|🛠️|📎|🔍|🔎|💡|🚀|✓|↗|▱|✦|＋/gu;
 
     const walker = document.createTreeWalker(
         document.body,
