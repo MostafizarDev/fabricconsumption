@@ -2687,3 +2687,19 @@
 .home-page .workspace-preview-wrap .workspace-preview:after{display:none!important;content:none!important}
 .home-page .workspace-preview-wrap:hover .workspace-preview{translate:0 -2px}
 
+/* Category card hover: blue icon tile and highlighted title */
+.home-page .workspace-preview-card:hover{
+  background:#ffffff;
+  border-color:#3b82f6;
+  box-shadow:0 12px 26px rgba(37,99,235,.13),0 0 0 1px rgba(59,130,246,.08);
+}
+.home-page .workspace-preview-card:hover .preview-icon{
+  background:#2563eb;
+  color:#ffffff;
+  box-shadow:0 5px 14px rgba(37,99,235,.22);
+  transform:translateY(-2px) scale(1.06);
+}
+.home-page .workspace-preview-card:hover .preview-icon svg{stroke:currentColor}
+.home-page .workspace-preview-card:hover b{color:#1d4ed8}
+.home-page .workspace-preview-card:hover small{color:#526985}
+
