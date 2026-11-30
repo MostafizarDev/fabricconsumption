@@ -388,10 +388,10 @@ function validateDedicatedPage(html, expectedId, file) {
 // cannot accidentally ship with a stale or missing favicon reference.
 function ensureSiteFavicon(html) {
   const faviconTag = '<link rel="icon" type="image/svg+xml" sizes="any" href="/image/favicon.svg?v=20261130-site-favicon-v9">';
-  html = html.replace(/<link\\b(?=[^>]*\\brel=["'](?:shortcut )?icon["'])[^>]*>/gi, "");
-  const headMatch = html.match(/<head\\b[^>]*>/i);
+  html = html.replace(/<link\b(?=[^>]*\brel=["'](?:shortcut )?icon["'])[^>]*>/gi, "");
+  const headMatch = html.match(/<head\b[^>]*>/i);
   if (!headMatch) throw new Error("Head opening tag not found while applying the site favicon");
-  return html.replace(headMatch[0], headMatch[0] + "\\n  " + faviconTag);
+  return html.replace(headMatch[0], headMatch[0] + "\n  " + faviconTag);
 }
 
 const folders = ["pages", "information"];
