@@ -2682,4 +2682,8 @@
   .home-page .workspace-preview-wrap .angled-outline-box,
   .home-page .workspace-preview-wrap .workspace-preview{transition:none!important}
 }
+/* The moving beam belongs to the angled frame, not the white card edge. */
+.home-page .workspace-preview-wrap .workspace-preview:before,
+.home-page .workspace-preview-wrap .workspace-preview:after{display:none!important;content:none!important}
+.home-page .workspace-preview-wrap:hover .workspace-preview{translate:0 -2px}
 
