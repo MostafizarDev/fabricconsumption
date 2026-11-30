@@ -107,6 +107,17 @@ body.dark-mode #page-about .about-note strong{color:#e0efff}
 @media(max-width:850px){#page-about .about-hero{grid-template-columns:1fr}#page-about .about-hero-art{display:none}#page-about .about-tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#page-about .about-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){#page-about{margin:18px auto 34px;padding:0 14px}#page-about .about-hero{padding:28px 22px;border-radius:16px}#page-about .about-hero h1{font-size:34px;letter-spacing:-1px}#page-about .about-hero-copy>p{font-size:13px}#page-about .about-proof-row{gap:8px;margin-bottom:26px}#page-about .about-proof{padding:13px 11px}#page-about .about-proof strong{font-size:15px}#page-about .about-proof span{font-size:9px}#page-about .about-intro-grid,#page-about .about-tool-grid,#page-about .about-audience-grid,#page-about .about-people-grid{grid-template-columns:1fr}#page-about .about-panel{padding:19px}#page-about .about-tool{min-height:0}#page-about .about-step{padding:14px}#page-about .about-cta{align-items:flex-start;flex-direction:column;padding:21px}#page-about .about-hero-actions{flex-direction:column;align-items:stretch}#page-about .about-btn{width:100%}}
 @media(prefers-reduced-motion:reduce){#page-about .about-btn,#page-about .about-tool{transition:none}#page-about .about-btn:hover,#page-about .about-tool:hover{transform:none}}
+
+/* Compact About hero — aligned with the site's earlier information-page headers. */
+#page-about .about-hero{display:block;padding:34px 40px;margin-bottom:20px;border-radius:18px;box-shadow:0 12px 32px rgba(15,45,75,.12)}
+#page-about .about-hero-copy{max-width:790px}
+#page-about .about-kicker{margin-bottom:10px}
+#page-about .about-hero h1{font-size:clamp(28px,4vw,38px);line-height:1.15;letter-spacing:-.8px;margin-bottom:10px}
+#page-about .about-hero-copy>p{font-size:14px;line-height:1.75}
+#page-about .about-hero-actions{margin-top:18px}
+#page-about .about-hero-art{display:none}
+@media(max-width:600px){#page-about .about-hero{padding:27px 22px;border-radius:14px}#page-about .about-hero h1{font-size:30px}}
+
 </style>
 </head>
 <body>
@@ -129,12 +140,7 @@ body.dark-mode #page-about .about-note strong{color:#e0efff}
         <a class="about-btn about-btn-secondary" href="/faq">How to Use the Platform <span aria-hidden="true">↗</span></a>
       </div>
     </div>
-    <div class="about-hero-art" aria-hidden="true">
-      <div class="about-orbit">
-        <span class="about-orbit-chip one">尺</span><span class="about-orbit-chip two">%</span><span class="about-orbit-chip three">＋</span><span class="about-orbit-chip four">✓</span>
-        <div class="about-orbit-core"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 15.5 24 7l16 8.5v17L24 41 8 32.5v-17Z"/><path d="m8.5 15.8 15.5 8.5 15.5-8.5M24 24.3V41M16 11.3l16 8.6"/></svg></div>
-      </div>
-    </div>
+
   </section>
 
   <div class="about-proof-row" aria-label="Platform highlights">
@@ -208,24 +214,6 @@ body.dark-mode #page-about .about-note strong{color:#e0efff}
       <article class="about-step"><span>STEP 02</span><h3>Enter your details</h3><p>Provide the required measurements, quantities, units and settings.</p></article>
       <article class="about-step"><span>STEP 03</span><h3>Review the result</h3><p>Check the output, assumptions, allowances and calculation details.</p></article>
       <article class="about-step"><span>STEP 04</span><h3>Use or export</h3><p>Use available report and export options to support your workflow.</p></article>
-    </div>
-  </section>
-
-  <section class="about-section">
-    <div class="about-section-head">
-      <span class="about-section-kicker">THE PEOPLE BEHIND THE PROJECT</span>
-      <h2>Created with practical industry insight</h2>
-      <p>The platform is shaped by a focus on making useful garment calculations easier to access and work with.</p>
-    </div>
-    <div class="about-people-grid">
-      <article class="about-person">
-        <div class="about-person-mark" aria-hidden="true">MR</div>
-        <div><h3>Md. Mostafizar Rahman</h3><span class="role">Founder &amp; Creator</span><p>Fabric Consumption was created to make everyday garment-related calculations more organized, accessible and practical. The project brings together useful digital tools shaped around apparel workflows and the needs of garment professionals.</p></div>
-      </article>
-      <article class="about-person">
-        <div class="about-person-mark" aria-hidden="true">SM</div>
-        <div><h3>Md. Shamim Al Mamun</h3><span class="role">Pattern Master &amp; Technical Contributor</span><p>Practical pattern-making knowledge, technical guidance and shared industry insights contribute to the platform's direction and help keep its tools connected to real garment work.</p></div>
-      </article>
     </div>
   </section>
 
