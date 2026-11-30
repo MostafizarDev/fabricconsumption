@@ -9448,3 +9448,26 @@ body > header .logo-image{
   body > header .logo{width:155px;min-width:155px;flex-basis:155px}
   body > header .logo-image{width:155px !important;flex-basis:155px;max-height:34px}
 }
+
+
+/* Footer brand: use the complete SVG wordmark without duplicate text. */
+.site-footer .footer-brand-logo-link{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  width:min(100%,280px);
+  min-height:66px;
+  margin:0 0 8px;
+  padding:4px 0;
+}
+.site-footer .footer-brand-logo-link .footer-brand-logo{
+  display:block;
+  width:100%;
+  max-width:260px;
+  height:auto;
+  max-height:58px;
+  flex:0 1 auto;
+  object-fit:contain;
+  object-position:left center;
+  border-radius:0;
+}
