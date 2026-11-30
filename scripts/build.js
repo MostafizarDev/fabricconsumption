@@ -383,6 +383,17 @@ function validateDedicatedPage(html, expectedId, file) {
   }
 }
 
+// Ensure every generated page uses the same versioned site favicon.
+// This runs after source HTML is loaded, so calculator and information pages
+// cannot accidentally ship with a stale or missing favicon reference.
+function ensureSiteFavicon(html) {
+  const faviconTag = '<link rel="icon" type="image/svg+xml" sizes="any" href="/image/favicon.svg?v=20261130-site-favicon-v9">';
+  html = html.replace(/<link\\b(?=[^>]*\\brel=["'](?:shortcut )?icon["'])[^>]*>/gi, "");
+  const headMatch = html.match(/<head\\b[^>]*>/i);
+  if (!headMatch) throw new Error("Head opening tag not found while applying the site favicon");
+  return html.replace(headMatch[0], headMatch[0] + "\\n  " + faviconTag);
+}
+
 const folders = ["pages", "information"];
 let processed = 0;
 for (const folder of folders) {
@@ -427,7 +438,7 @@ for (const folder of folders) {
     }
 
     html = html.replace(/\/css\/style\.css\?v=[^"' ]+/g, "/css/style.css?v=20261130-booking-svg-visible-v8");
-    html = injectPageTransition(html);
+    html = ensureSiteFavicon(html);\n    html = injectPageTransition(html);
     if (folder === "pages" && expectedWorkspacePages[name]) html = injectEmbeddedWorkspace(html);
     fs.writeFileSync(outputFile, html, "utf8");
     processed++;
@@ -435,7 +446,7 @@ for (const folder of folders) {
 }
 const homeFile = path.join(output, "home.html");
 if (fs.existsSync(homeFile)) {
-  const homeHtml = injectPageTransition(fs.readFileSync(homeFile, "utf8"));
+  const homeHtml = injectPageTransition(ensureSiteFavicon(fs.readFileSync(homeFile, "utf8")));
   fs.writeFileSync(homeFile, homeHtml, "utf8");
 }
 
