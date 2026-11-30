@@ -9471,3 +9471,18 @@ body > header .logo-image{
   object-position:left center;
   border-radius:0;
 }
+
+
+/* Tighten the footer logo-to-description spacing slightly. */
+.site-footer .footer-brand-logo-link{
+  min-height:48px;
+  margin-bottom:0;
+  padding:0;
+}
+.site-footer .footer-brand .footer-tagline{
+  margin-top:10px;
+}
+@media(max-width:520px){
+  .site-footer .footer-brand-logo-link{min-height:44px}
+  .site-footer .footer-brand .footer-tagline{margin-top:8px}
+}
