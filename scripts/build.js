@@ -426,7 +426,7 @@ for (const folder of folders) {
       }
     }
 
-    html = html.replace(/\/css\/style\.css\?v=[^"' ]+/g, "/css/style.css?v=20261130-footer-gap-v4");
+    html = html.replace(/\/css\/style\.css\?v=[^"' ]+/g, "/css/style.css?v=20261130-footer-community-align-v5");
     html = injectPageTransition(html);
     if (folder === "pages" && expectedWorkspacePages[name]) html = injectEmbeddedWorkspace(html);
     fs.writeFileSync(outputFile, html, "utf8");
