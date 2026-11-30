@@ -185,6 +185,27 @@ body.dark-mode #page-faq.help-center{--hc-ink:#e5edf7;--hc-muted:#9aabc0;--hc-li
 @media(max-width:390px){#page-faq .hc-start-grid{grid-template-columns:1fr}#page-faq .hc-start-card{min-height:0}#page-faq .hc-hero h1{font-size:27px}#page-faq .hc-result-count{display:none}}
 @media(prefers-reduced-motion:reduce){#page-faq *,#page-faq *:before,#page-faq *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}#page-faq [data-reveal]{opacity:1;transform:none}}
 
+
+/* Help Center hero aligned with the About page hero; shared site header remains untouched. */
+#page-faq.help-center{max-width:1180px;margin:34px auto 58px;padding:0 22px}
+#page-faq .hc-hero{display:block;min-height:0;padding:34px 40px;margin-bottom:20px;border:1px solid #244b70;border-radius:18px;background:linear-gradient(125deg,#0f172a 0%,#123858 58%,#075985 100%);color:#fff;box-shadow:0 12px 32px rgba(15,45,75,.12)}
+#page-faq .hc-hero:before{inset:0 auto 0 0;width:3px;background:#38bdf8}
+#page-faq .hc-hero-content{max-width:790px}
+#page-faq .hc-hero-eyebrow{margin-bottom:10px;color:#7dd3fc}
+#page-faq .hc-hero h1{margin:0 0 10px;color:#fff;font-size:clamp(28px,4vw,38px);line-height:1.15;letter-spacing:-.8px}
+#page-faq .hc-hero h1 span{color:#7dd3fc}
+#page-faq .hc-hero p{max-width:760px;color:#d3e4f3;font-size:14px;line-height:1.75}
+#page-faq .hc-hero-actions{margin-top:18px}
+#page-faq .hc-btn-primary{background:#38bdf8;border-color:#38bdf8;color:#082f49}
+#page-faq .hc-btn-primary:hover{background:#7dd3fc;border-color:#7dd3fc}
+#page-faq .hc-btn-ghost{border-color:rgba(219,234,254,.3);background:rgba(255,255,255,.07);color:#eff6ff}
+#page-faq .hc-btn-ghost:hover{border-color:#7dd3fc;background:rgba(255,255,255,.13);color:#fff}
+#page-faq .hc-hero-stats{margin-top:20px}
+#page-faq .hc-hero-stats strong{color:#fff}
+#page-faq .hc-hero-stats span{color:#d3e4f3}
+#page-faq .hc-hero-stats>i{background:rgba(219,234,254,.3)}
+#page-faq .hc-hero-art{display:none}
+@media(max-width:600px){#page-faq.help-center{margin:18px auto 34px;padding:0 14px}#page-faq .hc-hero{padding:27px 22px;border-radius:14px}#page-faq .hc-hero h1{font-size:30px}#page-faq .hc-hero-actions{flex-direction:column;align-items:stretch}#page-faq .hc-btn{width:100%}#page-faq .hc-hero-stats{gap:11px;flex-wrap:wrap}}
 </style>
 </head>
 <body>
