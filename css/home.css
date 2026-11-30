@@ -2617,3 +2617,69 @@
   .home-page .workspace-preview,.home-page .workspace-preview-card{transition:none!important}
 }
 
+/* Reference-matched angled border beam around the homepage showcase card */
+.home-page .workspace-preview-wrap{
+  position:relative;
+  isolation:isolate;
+  z-index:1;
+  width:min(100%,500px);
+  margin:0 auto;
+}
+.home-page .workspace-preview-wrap .angled-outline-box{
+  position:absolute;
+  top:-13px;
+  left:-15px;
+  right:15px;
+  bottom:13px;
+  z-index:-1;
+  overflow:hidden;
+  pointer-events:none;
+  border:1.5px solid rgba(56,189,248,.28);
+  border-radius:22px;
+  background:linear-gradient(135deg,rgba(56,189,248,.10),rgba(37,99,235,.02) 65%);
+  transform:rotate(-3deg);
+  transform-origin:bottom right;
+  box-shadow:-6px -6px 24px rgba(56,189,248,.13);
+  transition:transform .45s cubic-bezier(.22,1,.36,1),border-color .4s ease,box-shadow .4s ease;
+}
+.home-page .workspace-preview-wrap .outline-beam{
+  position:absolute;
+  inset:-65%;
+  display:block;
+  background:conic-gradient(from 0deg,transparent 0%,transparent 72%,rgba(45,212,191,.75) 83%,#38bdf8 90%,rgba(96,165,250,.85) 95%,transparent 100%);
+  animation:home-outline-beam-spin 4.4s linear infinite;
+}
+.home-page .workspace-preview-wrap .angled-outline-box:after{
+  content:"";
+  position:absolute;
+  inset:2px;
+  border-radius:20px;
+  background:#0d2440;
+}
+.home-page .workspace-preview-wrap:hover .angled-outline-box{
+  transform:rotate(-1.5deg) translate(-3px,-3px);
+  border-color:rgba(56,189,248,.62);
+  box-shadow:-8px -8px 34px rgba(56,189,248,.28);
+}
+.home-page .workspace-preview-wrap:hover .outline-beam{animation-duration:2.6s}
+.home-page .workspace-preview-wrap .workspace-preview{
+  position:relative;
+  z-index:1;
+  width:100%;
+  transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s ease;
+}
+.home-page .workspace-preview-wrap:hover .workspace-preview{
+  box-shadow:0 30px 68px rgba(2,6,23,.48),0 0 26px rgba(56,189,248,.12);
+}
+@keyframes home-outline-beam-spin{to{transform:rotate(360deg)}}
+@media(max-width:520px){
+  .home-page .workspace-preview-wrap .angled-outline-box{
+    top:-8px;left:-8px;right:8px;bottom:8px;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .home-page .workspace-preview-wrap .outline-beam{animation:none!important}
+  .home-page .workspace-preview-wrap .angled-outline-box,
+  .home-page .workspace-preview-wrap .workspace-preview{transition:none!important}
+}
+
