@@ -6,20 +6,108 @@
 <link rel="icon" type="image/svg+xml" href="/image/favicon.svg">
 <link rel="shortcut icon" href="/image/favicon.svg">
 <title>About Fabric Consumption | Garment Calculator Suite</title>
-<meta name="description" content="Learn about Fabric Consumption, a browser-based toolkit for garment fabric consumption, production planning, booking sheets and costing.">
+<meta name="description" content="Discover Fabric Consumption, a practical garment calculator suite for fabric consumption, marker planning, booking sheets, trims, costing and apparel workflows.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://fabricconsumption.vercel.app/about">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fabric Consumption">
 <meta property="og:title" content="About Fabric Consumption | Garment Calculator Suite">
-<meta property="og:description" content="Learn about Fabric Consumption, a browser-based toolkit for garment fabric consumption, production planning, booking sheets and costing.">
+<meta property="og:description" content="Discover practical garment calculators for fabric consumption, marker planning, booking sheets, trims, costing and apparel workflows.">
 <meta property="og:url" content="https://fabricconsumption.vercel.app/about">
 <meta property="og:image" content="https://fabricconsumption.vercel.app/image/favicon.svg">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="About Fabric Consumption | Garment Calculator Suite">
-<meta name="twitter:description" content="Learn about Fabric Consumption, a browser-based toolkit for garment fabric consumption, production planning, booking sheets and costing.">
+<meta name="twitter:description" content="Discover practical garment calculators for fabric consumption, marker planning, booking sheets, trims, costing and apparel workflows.">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Inter:wght@100..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/style.css?v=20261122-all-calculate-blue-v1">
+
+<style>
+/* About page refresh — intentionally scoped to this page only. */
+#page-about{max-width:1120px;margin:34px auto 58px;padding:0 22px}
+#page-about .about-hero{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(250px,.65fr);gap:30px;align-items:center;padding:clamp(30px,5vw,58px);margin-bottom:25px;border:1px solid #244b70;border-radius:22px;background:linear-gradient(125deg,#0f172a 0%,#123858 58%,#075985 100%);color:#fff;box-shadow:0 18px 42px rgba(15,45,75,.14)}
+#page-about .about-hero:before,#page-about .about-hero:after{content:"";position:absolute;z-index:-1;border:1px solid rgba(186,230,253,.17);border-radius:50%;pointer-events:none}
+#page-about .about-hero:before{width:330px;height:330px;right:-95px;top:-185px;box-shadow:0 0 0 30px rgba(186,230,253,.035),0 0 0 65px rgba(186,230,253,.025)}
+#page-about .about-hero:after{width:180px;height:180px;right:18%;bottom:-145px}
+#page-about .about-hero-copy,#page-about .about-hero-art{position:relative;z-index:1}
+#page-about .about-kicker{display:inline-flex;align-items:center;gap:8px;margin-bottom:15px;color:#7dd3fc;font-size:10px;font-weight:850;letter-spacing:1.7px;text-transform:uppercase}
+#page-about .about-kicker:before{content:"";width:23px;height:2px;border-radius:2px;background:#38bdf8}
+#page-about .about-hero h1{max-width:650px;margin:0 0 15px;color:#fff;font-size:clamp(32px,5vw,52px);line-height:1.08;letter-spacing:-1.5px}
+#page-about .about-hero h1 span{color:#7dd3fc}
+#page-about .about-hero-copy>p{max-width:650px;margin:0;color:#d3e4f3;font-size:15px;line-height:1.8}
+#page-about .about-hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}
+#page-about .about-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:43px;padding:0 16px;border:1px solid transparent;border-radius:9px;text-decoration:none;font-size:12px;font-weight:800;transition:transform .2s,background .2s,border-color .2s}
+#page-about .about-btn:hover{transform:translateY(-2px)}
+#page-about .about-btn-primary{background:#38bdf8;color:#082f49}
+#page-about .about-btn-primary:hover{background:#7dd3fc}
+#page-about .about-btn-secondary{border-color:rgba(219,234,254,.3);background:rgba(255,255,255,.07);color:#eff6ff}
+#page-about .about-btn-secondary:hover{background:rgba(255,255,255,.13);border-color:#7dd3fc}
+#page-about .about-hero-art{display:grid;place-items:center;min-height:230px}
+#page-about .about-orbit{position:relative;display:grid;place-items:center;width:205px;height:205px;border:1px solid rgba(186,230,253,.27);border-radius:50%;background:radial-gradient(circle,rgba(56,189,248,.17),rgba(255,255,255,.025) 62%,transparent 63%)}
+#page-about .about-orbit:before,#page-about .about-orbit:after{content:"";position:absolute;border:1px dashed rgba(186,230,253,.28);border-radius:50%}
+#page-about .about-orbit:before{inset:17px}
+#page-about .about-orbit:after{inset:-15px;border-color:rgba(186,230,253,.15)}
+#page-about .about-orbit-core{display:grid;place-items:center;width:88px;height:88px;border:1px solid rgba(186,230,253,.35);border-radius:24px;background:linear-gradient(145deg,#164e75,#0c2a45);color:#7dd3fc;box-shadow:0 12px 32px rgba(0,0,0,.2)}
+#page-about .about-orbit-core svg{width:43px;height:43px}
+#page-about .about-orbit-chip{position:absolute;display:grid;place-items:center;width:43px;height:43px;border:1px solid rgba(186,230,253,.28);border-radius:13px;background:#123b5b;color:#bae6fd;font-size:17px;font-weight:800;box-shadow:0 8px 20px rgba(0,0,0,.15)}
+#page-about .about-orbit-chip.one{top:5px;left:78px}
+#page-about .about-orbit-chip.two{right:-4px;top:82px}
+#page-about .about-orbit-chip.three{bottom:5px;left:78px}
+#page-about .about-orbit-chip.four{left:-4px;top:82px}
+#page-about .about-proof-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 35px}
+#page-about .about-proof{padding:17px 19px;border:1px solid #dbe6f0;border-radius:13px;background:#fff}
+#page-about .about-proof strong{display:block;margin-bottom:4px;color:#123858;font-size:18px;font-weight:850;letter-spacing:-.4px}
+#page-about .about-proof span{color:#64748b;font-size:11px;line-height:1.55}
+#page-about .about-section{margin:35px 0}
+#page-about .about-section-head{max-width:720px;margin-bottom:18px}
+#page-about .about-section-kicker{display:block;margin-bottom:7px;color:#0284c7;font-size:10px;font-weight:850;letter-spacing:1.45px}
+#page-about .about-section h2{margin:0 0 9px;color:#17365d;font-size:clamp(22px,3vw,29px);letter-spacing:-.65px;line-height:1.2}
+#page-about .about-section-head p{margin:0;color:#64748b;font-size:13px;line-height:1.75}
+#page-about .about-intro-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}
+#page-about .about-panel{padding:24px;border:1px solid #e2e8f0;border-radius:15px;background:#fff;box-shadow:0 6px 20px rgba(15,23,42,.035)}
+#page-about .about-panel h3{margin:0 0 9px;color:#17365d;font-size:16px}
+#page-about .about-panel p{margin:0;color:#526174;font-size:12px;line-height:1.8}
+#page-about .about-principles{display:grid;gap:11px}
+#page-about .about-principle{display:flex;align-items:flex-start;gap:11px}
+#page-about .about-principle-icon{display:grid;place-items:center;flex:0 0 31px;height:31px;border-radius:9px;background:#e0f2fe;color:#0369a1;font-size:14px;font-weight:900}
+#page-about .about-principle strong{display:block;margin:1px 0 3px;color:#17365d;font-size:12px}
+#page-about .about-principle small{display:block;color:#64748b;font-size:11px;line-height:1.55}
+#page-about .about-tool-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+#page-about .about-tool{display:flex;gap:12px;align-items:flex-start;min-height:100px;padding:16px;border:1px solid #e2e8f0;border-radius:13px;background:#fff;transition:transform .2s,border-color .2s,box-shadow .2s}
+#page-about .about-tool:hover{transform:translateY(-3px);border-color:#7dd3fc;box-shadow:0 9px 22px rgba(2,132,199,.08)}
+#page-about .about-tool-icon{display:grid;place-items:center;flex:0 0 35px;height:35px;border-radius:10px;background:#eff8ff;color:#0369a1}
+#page-about .about-tool-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#page-about .about-tool h3{margin:1px 0 5px;color:#17365d;font-size:12px}
+#page-about .about-tool p{margin:0;color:#64748b;font-size:10.5px;line-height:1.55}
+#page-about .about-audience-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#page-about .about-audience{display:flex;align-items:center;gap:11px;padding:14px;border:1px solid #e2e8f0;border-radius:12px;background:#fff;color:#334155;font-size:12px;font-weight:700}
+#page-about .about-audience span{display:grid;place-items:center;width:30px;height:30px;flex:0 0 30px;border-radius:9px;background:#eff8ff;color:#0369a1;font-size:14px}
+#page-about .about-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#page-about .about-step{padding:17px;border:1px solid #e2e8f0;border-radius:13px;background:#fff}
+#page-about .about-step>span{display:block;margin-bottom:10px;color:#0284c7;font-size:10px;font-weight:900;letter-spacing:1px}
+#page-about .about-step h3{margin:0 0 6px;color:#17365d;font-size:13px}
+#page-about .about-step p{margin:0;color:#64748b;font-size:11px;line-height:1.65}
+#page-about .about-people-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#page-about .about-person{display:flex;gap:15px;padding:21px;border:1px solid #e2e8f0;border-radius:15px;background:#fff}
+#page-about .about-person-mark{display:grid;place-items:center;flex:0 0 48px;height:48px;border-radius:14px;background:#e0f2fe;color:#0369a1;font-size:16px;font-weight:900}
+#page-about .about-person h3{margin:1px 0 4px;color:#17365d;font-size:14px}
+#page-about .about-person .role{display:block;margin-bottom:9px;color:#0284c7;font-size:10px;font-weight:800}
+#page-about .about-person p{margin:0;color:#64748b;font-size:11px;line-height:1.7}
+#page-about .about-cta{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:34px 0 20px;padding:25px 27px;border-radius:16px;background:linear-gradient(115deg,#123858,#075985);color:#fff}
+#page-about .about-cta h2{margin:0 0 6px;color:#fff;font-size:20px}
+#page-about .about-cta p{margin:0;color:#d3e4f3;font-size:12px;line-height:1.6}
+#page-about .about-note{margin-top:18px;padding:15px 18px;border-left:3px solid #0ea5e9;border-radius:9px;background:#eff8ff;color:#456078;font-size:11px;line-height:1.75}
+#page-about .about-note strong{color:#17365d}
+body.dark-mode #page-about .about-proof,body.dark-mode #page-about .about-panel,body.dark-mode #page-about .about-tool,body.dark-mode #page-about .about-audience,body.dark-mode #page-about .about-step,body.dark-mode #page-about .about-person{background:#111f31;border-color:#2b4057}
+body.dark-mode #page-about .about-proof strong,body.dark-mode #page-about .about-section h2,body.dark-mode #page-about .about-panel h3,body.dark-mode #page-about .about-principle strong,body.dark-mode #page-about .about-tool h3,body.dark-mode #page-about .about-step h3,body.dark-mode #page-about .about-person h3{color:#e0efff}
+body.dark-mode #page-about .about-proof span,body.dark-mode #page-about .about-section-head p,body.dark-mode #page-about .about-panel p,body.dark-mode #page-about .about-principle small,body.dark-mode #page-about .about-tool p,body.dark-mode #page-about .about-step p,body.dark-mode #page-about .about-person p{color:#b2c2d4}
+body.dark-mode #page-about .about-audience{color:#d7e5f2}
+body.dark-mode #page-about .about-tool-icon,body.dark-mode #page-about .about-audience span,body.dark-mode #page-about .about-principle-icon,body.dark-mode #page-about .about-person-mark{background:#17334b;color:#7dd3fc}
+body.dark-mode #page-about .about-note{background:#102b42;color:#b7d6e9}
+body.dark-mode #page-about .about-note strong{color:#e0efff}
+@media(max-width:850px){#page-about .about-hero{grid-template-columns:1fr}#page-about .about-hero-art{display:none}#page-about .about-tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#page-about .about-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#page-about{margin:18px auto 34px;padding:0 14px}#page-about .about-hero{padding:28px 22px;border-radius:16px}#page-about .about-hero h1{font-size:34px;letter-spacing:-1px}#page-about .about-hero-copy>p{font-size:13px}#page-about .about-proof-row{gap:8px;margin-bottom:26px}#page-about .about-proof{padding:13px 11px}#page-about .about-proof strong{font-size:15px}#page-about .about-proof span{font-size:9px}#page-about .about-intro-grid,#page-about .about-tool-grid,#page-about .about-audience-grid,#page-about .about-people-grid{grid-template-columns:1fr}#page-about .about-panel{padding:19px}#page-about .about-tool{min-height:0}#page-about .about-step{padding:14px}#page-about .about-cta{align-items:flex-start;flex-direction:column;padding:21px}#page-about .about-hero-actions{flex-direction:column;align-items:stretch}#page-about .about-btn{width:100%}}
+@media(prefers-reduced-motion:reduce){#page-about .about-btn,#page-about .about-tool{transition:none}#page-about .about-btn:hover,#page-about .about-tool:hover{transform:none}}
+</style>
 </head>
 <body>
 <header>
@@ -29,25 +117,124 @@
     <i data-lucide="moon" aria-hidden="true"></i>
   </button>
 </header>
+
 <main><section class="info-page" id="page-about">
-  <div class="info-hero"><span class="info-eyebrow">ABOUT THE PLATFORM</span><h1>About Fabric Consumption</h1><p>A practical toolkit for garment professionals to calculate fabric consumption, plan materials, prepare booking reports and review costing in one place.</p></div>
-  <div class="info-card"><h2>What is Fabric Consumption?</h2><p>Fabric Consumption is a browser-based garment calculation suite designed to bring commonly used apparel calculations into one convenient workspace. It helps users organize inputs, calculate estimates and prepare reports without moving between multiple separate tools.</p></div>
-  <div class="info-card"><h2>Explore the calculators</h2><ul>
-    <li><strong>Marker Consumption:</strong> Work with marker-based fabric consumption and review calculated results.</li>
-    <li><strong>Knit Garments:</strong> Calculate knit garment consumption using garment measurements and selected calculation settings.</li>
-    <li><strong>Knit Pant:</strong> Estimate pant consumption using quick calculation or component-based measurements.</li>
-    <li><strong>Woven Shirt:</strong> Work through woven garment component measurements and consumption calculations.</li>
-    <li><strong>Booking Sheet:</strong> Organize order information, fabric rows, marker details and size ratios, then export booking reports.</li>
-    <li><strong>Pricing &amp; Costing:</strong> Review knit price and FOB costing calculations.</li>
-    <li><strong>Zipper Consumption Planner:</strong> Calculate zipper requirements using the available calculation method and inputs.</li>
-    <li><strong>Trims Calculator:</strong> Work with thread, button and interlining calculations.</li>
-    <li><strong>Size Ratio:</strong> Calculate and distribute quantities using size ratios, with additional planning modes.</li>
-    <li><strong>Unit Converter:</strong> Convert common length, weight, fabric, GSM, area, yarn-count, temperature and production-related units.</li>
-    <li><strong>My Workspace:</strong> Save notes, formulas, links and screenshots in your browser, and export a backup.</li>
-  </ul></div>
-  <div class="info-card"><h2>Who can use it?</h2><p>The tools may be useful for garment merchandisers, fabric and production teams, print and technical teams, students, and anyone who regularly works with apparel measurements, consumption or costing. The right result always depends on accurate inputs and the user's production method.</p></div>
-  <div class="info-card"><h2>How to get the best result</h2><ul><li>Choose the calculator that matches the garment or task.</li><li>Confirm the unit system and enter measurements carefully.</li><li>Check allowances, wastage, size ratios and other assumptions before calculating.</li><li>Review the result and report before using it in a real order or production decision.</li><li>Keep your own backup of important reports and Workspace items.</li></ul></div>
-  <div class="info-note"><strong>Our purpose:</strong> Make everyday garment calculations more organized and accessible. Fabric Consumption is a support tool; it does not replace approved patterns, markers, fabric testing, supplier confirmation or your company's production procedures.</div>
+  <section class="about-hero" aria-labelledby="about-title">
+    <div class="about-hero-copy">
+      <span class="about-kicker">GARMENT CALCULATOR SUITE</span>
+      <h1 id="about-title">Everyday garment work, <span>made more practical.</span></h1>
+      <p>Fabric Consumption brings essential garment calculations and planning tools together in one browser-based workspace — helping apparel professionals work through fabric consumption, material planning, costing and everyday tasks with greater clarity.</p>
+      <div class="about-hero-actions">
+        <a class="about-btn about-btn-primary" href="/#tools">Explore All Tools <span aria-hidden="true">→</span></a>
+        <a class="about-btn about-btn-secondary" href="/faq">How to Use the Platform <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="about-hero-art" aria-hidden="true">
+      <div class="about-orbit">
+        <span class="about-orbit-chip one">尺</span><span class="about-orbit-chip two">%</span><span class="about-orbit-chip three">＋</span><span class="about-orbit-chip four">✓</span>
+        <div class="about-orbit-core"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 15.5 24 7l16 8.5v17L24 41 8 32.5v-17Z"/><path d="m8.5 15.8 15.5 8.5 15.5-8.5M24 24.3V41M16 11.3l16 8.6"/></svg></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="about-proof-row" aria-label="Platform highlights">
+    <div class="about-proof"><strong>12 practical tools</strong><span>For common garment and apparel workflows</span></div>
+    <div class="about-proof"><strong>One workspace</strong><span>Useful calculations gathered in one place</span></div>
+    <div class="about-proof"><strong>Browser-based</strong><span>Access tools without installing desktop software</span></div>
+  </div>
+
+  <section class="about-section">
+    <div class="about-section-head">
+      <span class="about-section-kicker">THE PLATFORM</span>
+      <h2>What is Fabric Consumption?</h2>
+      <p>A practical digital toolkit created around the calculations and planning tasks that come up throughout garment development and production.</p>
+    </div>
+    <div class="about-intro-grid">
+      <article class="about-panel">
+        <h3>Built around real garment workflows</h3>
+        <p>From estimating fabric requirements to preparing booking information and reviewing costing, the platform brings related tools together in a clear, accessible interface. Choose a tool, enter the relevant details, review the calculation and use the available report or export options to support your work.</p>
+      </article>
+      <article class="about-panel">
+        <h3>What guides the platform</h3>
+        <div class="about-principles">
+          <div class="about-principle"><span class="about-principle-icon">01</span><div><strong>Practical by design</strong><small>Focused on everyday apparel tasks and useful workflows.</small></div></div>
+          <div class="about-principle"><span class="about-principle-icon">02</span><div><strong>Clear and accessible</strong><small>Organized tools that are easy to find and work with.</small></div></div>
+          <div class="about-principle"><span class="about-principle-icon">03</span><div><strong>Always improving</strong><small>Developed with a focus on usability and relevant industry needs.</small></div></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="about-section">
+    <div class="about-section-head">
+      <span class="about-section-kicker">WHAT YOU CAN DO</span>
+      <h2>Tools for the work behind every garment</h2>
+      <p>Explore a range of calculators and utilities covering fabric, materials, production planning and costing.</p>
+    </div>
+    <div class="about-tool-grid">
+      <article class="about-tool"><span class="about-tool-icon"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16M7 4v16M17 4v16"/></svg></span><div><h3>Fabric Consumption</h3><p>Knit garments, knit pants and woven shirt consumption calculations.</p></div></article>
+      <article class="about-tool"><span class="about-tool-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 5v14M16 5v14M4 10h16"/></svg></span><div><h3>Marker Consumption</h3><p>Work with marker details and review fabric consumption results.</p></div></article>
+      <article class="about-tool"><span class="about-tool-icon"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg></span><div><h3>Booking Sheet</h3><p>Organize order, fabric, marker and size-ratio information.</p></div></article>
+      <article class="about-tool"><span class="about-tool-icon"><svg viewBox="0 0 24 24"><path d="M4 18 9 6l3 8 2-5 6 9H4Z"/></svg></span><div><h3>Trims &amp; Zipper</h3><p>Estimate common trims, thread, button, interlining and zipper requirements.</p></div></article>
+      <article class="about-tool"><span class="about-tool-icon"><svg viewBox="0 0 24 24"><path d="M4 19h16M6 16V8m6 8V4m6 12v-5"/></svg></span><div><h3>Size Ratio &amp; Planning</h3><p>Distribute order quantities across sizes and review assortment totals.</p></div></article>
+      <article class="about-tool"><span class="about-tool-icon"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7H14a3.5 3.5 0 0 1 0 7H6"/></svg></span><div><h3>Costing &amp; Utilities</h3><p>Review knit fabric price, FOB costing and useful unit conversions.</p></div></article>
+    </div>
+  </section>
+
+  <section class="about-section">
+    <div class="about-section-head">
+      <span class="about-section-kicker">WHO IT IS FOR</span>
+      <h2>Made for the people behind apparel</h2>
+      <p>Whether you work in an apparel factory, support product development or are learning garment technology, the tools can support a variety of day-to-day tasks.</p>
+    </div>
+    <div class="about-audience-grid">
+      <div class="about-audience"><span>↗</span>Merchandisers</div>
+      <div class="about-audience"><span>▦</span>Fabric &amp; Production Teams</div>
+      <div class="about-audience"><span>⌁</span>Pattern &amp; Technical Teams</div>
+      <div class="about-audience"><span>◈</span>Garment Professionals</div>
+      <div class="about-audience"><span>⌂</span>Textile &amp; Fashion Students</div>
+      <div class="about-audience"><span>＋</span>Apparel Costing Teams</div>
+    </div>
+  </section>
+
+  <section class="about-section">
+    <div class="about-section-head">
+      <span class="about-section-kicker">GETTING STARTED</span>
+      <h2>Four simple steps to get going</h2>
+      <p>Use the platform as a practical support tool in your existing workflow.</p>
+    </div>
+    <div class="about-steps">
+      <article class="about-step"><span>STEP 01</span><h3>Choose a tool</h3><p>Start with the calculator that matches your garment or task.</p></article>
+      <article class="about-step"><span>STEP 02</span><h3>Enter your details</h3><p>Provide the required measurements, quantities, units and settings.</p></article>
+      <article class="about-step"><span>STEP 03</span><h3>Review the result</h3><p>Check the output, assumptions, allowances and calculation details.</p></article>
+      <article class="about-step"><span>STEP 04</span><h3>Use or export</h3><p>Use available report and export options to support your workflow.</p></article>
+    </div>
+  </section>
+
+  <section class="about-section">
+    <div class="about-section-head">
+      <span class="about-section-kicker">THE PEOPLE BEHIND THE PROJECT</span>
+      <h2>Created with practical industry insight</h2>
+      <p>The platform is shaped by a focus on making useful garment calculations easier to access and work with.</p>
+    </div>
+    <div class="about-people-grid">
+      <article class="about-person">
+        <div class="about-person-mark" aria-hidden="true">MR</div>
+        <div><h3>Md. Mostafizar Rahman</h3><span class="role">Founder &amp; Creator</span><p>Fabric Consumption was created to make everyday garment-related calculations more organized, accessible and practical. The project brings together useful digital tools shaped around apparel workflows and the needs of garment professionals.</p></div>
+      </article>
+      <article class="about-person">
+        <div class="about-person-mark" aria-hidden="true">SM</div>
+        <div><h3>Md. Shamim Al Mamun</h3><span class="role">Pattern Master &amp; Technical Contributor</span><p>Practical pattern-making knowledge, technical guidance and shared industry insights contribute to the platform's direction and help keep its tools connected to real garment work.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="about-cta">
+    <div><h2>Ready to make your next calculation?</h2><p>Explore the tools or visit the Help Center to learn how to get started.</p></div>
+    <a class="about-btn about-btn-primary" href="/#tools">Explore the Tools <span aria-hidden="true">→</span></a>
+  </section>
+
+  <div class="about-note"><strong>A helpful reminder:</strong> Fabric Consumption is a calculation support platform. Results depend on the accuracy of the information entered and the method used. Always review calculations against approved patterns, markers, fabric specifications, supplier confirmations and your company's production procedures before making final production decisions.</div>
 </section></main>
 <div class="site-footer">
   <div class="footer-main">
