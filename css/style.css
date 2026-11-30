@@ -9493,3 +9493,21 @@ body > header .logo-image{
 @media(max-width:850px){
   .site-footer .footer-community-share{margin-top:18px}
 }
+
+
+/* Community icons: reveal the white brand marks on hover without filling the buttons. */
+.site-footer .footer-community-share .footer-social-btn.whatsapp:hover,
+.site-footer .footer-community-share .footer-social-btn.facebook:hover,
+.site-footer .footer-community-share .footer-social-btn.whatsapp:focus-visible,
+.site-footer .footer-community-share .footer-social-btn.facebook:focus-visible{
+  background:#12243a;
+  color:#fff;
+}
+.site-footer .footer-community-share .footer-social-btn.whatsapp:hover,
+.site-footer .footer-community-share .footer-social-btn.whatsapp:focus-visible{
+  border-color:#30465f;
+}
+.site-footer .footer-community-share .footer-social-btn.facebook:hover,
+.site-footer .footer-community-share .footer-social-btn.facebook:focus-visible{
+  border-color:#30465f;
+}
