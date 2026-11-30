@@ -8044,6 +8044,25 @@ body.dark-mode #page-booking .booking-section-head h2 > i[data-lucide]{
 }
 
 
+
+/* Force the Booking Sheet tab SVG to remain visible in every theme/browser. */
+.tab-btn[data-page="booking"] > svg.fc-svg-icon{
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  width:16px!important;
+  height:16px!important;
+  min-width:16px!important;
+  flex:0 0 16px!important;
+  fill:none!important;
+  stroke:currentColor!important;
+  color:inherit!important;
+  overflow:visible;
+}
+.tab-btn[data-page="booking"]{
+  gap:7px!important;
+}
+
 /* Booking Sheet navigation icon — align size and stroke with neighboring tabs */
 .tab-btn[data-page="booking"] > i[data-lucide],
 .tab-btn[data-page="booking"] > svg{
