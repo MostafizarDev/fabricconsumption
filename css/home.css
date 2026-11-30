@@ -2528,3 +2528,10 @@
   .home-page .site-footer .footer-brand-logo-link{min-height:44px}
   .home-page .site-footer .footer-brand .footer-tagline{margin-top:8px}
 }
+
+
+/* Keep Join Our Community level with the Share controls on desktop. */
+.home-page .site-footer .footer-community-share{margin-top:0}
+@media(max-width:850px){
+  .home-page .site-footer .footer-community-share{margin-top:18px}
+}
