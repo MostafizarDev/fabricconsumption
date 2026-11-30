@@ -52,226 +52,173 @@
 <link rel="stylesheet" href="/css/style.css?v=20261127-logo-letterspacing-v6">
 
 <script type="application/ld+json" id="fc-static-page-schema">{"@context":"https://schema.org","@type":"WebPage","name":"Help & FAQ | Fabric Consumption","description":"Find answers and guidance for using Fabric Consumption garment calculators, entering measurements and reviewing calculation reports.","url":"https://fabricconsumption.vercel.app/faq","isPartOf":{"@type":"WebSite","name":"Fabric Consumption","url":"https://fabricconsumption.vercel.app/"}}</script>
-<style id="help-center-redesign">
-/* Help Center content redesign — header intentionally untouched */
-#page-faq.help-center{--hc-ink:#172b42;--hc-muted:#64758b;--hc-line:#e1e8f0;--hc-card:#fff;--hc-soft:#f5f8fc;--hc-accent:#0284c7;--hc-accent-strong:#0369a1;max-width:1180px;margin:30px auto 58px;padding:0 24px;color:var(--hc-ink)}
-body.dark-mode #page-faq.help-center{--hc-ink:#e5edf7;--hc-muted:#9aabc0;--hc-line:#29394d;--hc-card:#111c2d;--hc-soft:#0d1928;--hc-accent:#38bdf8;--hc-accent-strong:#7dd3fc}
-#page-faq .hc-hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 230px;align-items:center;gap:28px;min-height:0;padding:40px 42px;border:1px solid var(--hc-line);border-radius:16px;background:var(--hc-card);box-shadow:0 8px 26px rgba(15,45,75,.045);overflow:hidden}
-#page-faq .hc-hero:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:linear-gradient(180deg,#38bdf8,#0284c7)}
-#page-faq .hc-hero-content{position:relative;z-index:1;max-width:690px}
-#page-faq .hc-eyebrow{display:block;color:var(--hc-accent);font-size:9px;font-weight:850;letter-spacing:1.45px}
-#page-faq .hc-hero-eyebrow{margin-bottom:13px}
-#page-faq .hc-hero h1{margin:0 0 12px;color:var(--hc-ink);font-size:clamp(30px,4vw,43px);line-height:1.12;letter-spacing:-1.25px}
-#page-faq .hc-hero h1 span{color:var(--hc-accent)}
-#page-faq .hc-hero p{max-width:630px;margin:0;color:var(--hc-muted);font-size:13px;line-height:1.8}
-#page-faq .hc-hero-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:21px}
-#page-faq .hc-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:9px 14px;border:1px solid transparent;border-radius:7px;text-decoration:none;font-size:11px;font-weight:750;transition:transform .18s ease,background .18s ease,border-color .18s ease}
-#page-faq .hc-btn:hover{transform:translateY(-2px)}
-#page-faq .hc-btn-primary{background:#0284c7;border-color:#0284c7;color:#fff}
-#page-faq .hc-btn-primary:hover{background:#0369a1;border-color:#0369a1}
-#page-faq .hc-btn-ghost{background:var(--hc-soft);border-color:var(--hc-line);color:var(--hc-ink)}
-#page-faq .hc-btn-ghost:hover{border-color:var(--hc-accent);color:var(--hc-accent)}
-#page-faq .hc-hero-stats{display:flex;align-items:center;gap:17px;margin-top:24px}
-#page-faq .hc-hero-stats div{display:grid;gap:3px}
-#page-faq .hc-hero-stats strong{color:var(--hc-ink);font-size:18px}
-#page-faq .hc-hero-stats span{color:var(--hc-muted);font-size:9px}
-#page-faq .hc-hero-stats>i{width:1px;height:25px;background:var(--hc-line)}
-#page-faq .hc-hero-art{position:relative;display:grid;place-items:center;min-height:175px;border:1px solid var(--hc-line);border-radius:12px;background:var(--hc-soft)}
-#page-faq .hc-orbit{position:absolute;width:142px;height:142px;border:1px solid color-mix(in srgb,var(--hc-accent) 22%,transparent);border-radius:50%;animation:hc-orbit 32s linear infinite}
-#page-faq .hc-orbit-two{width:108px;height:108px;border-style:dashed;animation-direction:reverse;animation-duration:40s}
-#page-faq .hc-art-card{position:relative;z-index:2;border:1px solid var(--hc-line);background:var(--hc-card);box-shadow:0 8px 20px rgba(15,45,75,.07)}
-#page-faq .hc-art-card-main{width:190px;padding:15px;border-radius:10px;animation:hc-float 6s ease-in-out infinite}
-#page-faq .hc-art-icon{display:grid;place-items:center;width:27px;height:27px;margin-bottom:10px;border-radius:7px;background:color-mix(in srgb,var(--hc-accent) 12%,transparent);color:var(--hc-accent);font-size:16px}
-#page-faq .hc-art-card-main small{display:block;color:var(--hc-muted);font-size:7px;font-weight:850;letter-spacing:1px}
-#page-faq .hc-art-card-main strong{display:block;margin:6px 0 10px;color:var(--hc-ink);font-size:12px}
-#page-faq .hc-art-progress{height:4px;overflow:hidden;border-radius:8px;background:var(--hc-line)}
-#page-faq .hc-art-progress i{display:block;width:75%;height:100%;border-radius:8px;background:var(--hc-accent);animation:hc-progress 4s ease-in-out infinite alternate}
-#page-faq .hc-art-caption{display:block;margin-top:8px;color:var(--hc-muted);font-size:8px}
-#page-faq .hc-art-card-mini{position:absolute;right:-7px;bottom:13px;display:flex;align-items:center;gap:6px;padding:7px 9px;border:1px solid var(--hc-line);border-radius:7px;background:var(--hc-card);box-shadow:0 5px 15px rgba(15,45,75,.08);animation:hc-float 5s ease-in-out infinite reverse}
-#page-faq .hc-art-card-mini span{color:var(--hc-accent);font-size:16px;font-weight:850}
-#page-faq .hc-art-card-mini small{color:var(--hc-muted);font-size:7px;font-weight:850;letter-spacing:.8px}
-#page-faq .hc-art-dot{position:absolute;top:17px;right:28px;width:6px;height:6px;border-radius:50%;background:var(--hc-accent);box-shadow:0 0 0 6px color-mix(in srgb,var(--hc-accent) 12%,transparent)}
-#page-faq .hc-start{margin:38px 0 48px}
-#page-faq .hc-section-intro{margin-bottom:17px}
-#page-faq .hc-section-intro h2{margin:6px 0;color:var(--hc-ink);font-size:clamp(21px,2.8vw,27px);letter-spacing:-.6px}
-#page-faq .hc-section-intro>p{margin:0;color:var(--hc-muted);font-size:12px;line-height:1.7}
-#page-faq .hc-start-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-#page-faq .hc-start-card{position:relative;min-height:145px;padding:15px;border:1px solid var(--hc-line);border-radius:10px;background:var(--hc-card);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
-#page-faq .hc-start-card:hover{transform:translateY(-3px);border-color:var(--hc-accent);box-shadow:0 8px 20px rgba(15,45,75,.06)}
-#page-faq .hc-step-no{position:absolute;right:13px;top:12px;color:var(--hc-muted);font-size:9px;font-weight:850;opacity:.65}
-#page-faq .hc-step-icon{display:grid;place-items:center;width:31px;height:31px;margin-bottom:11px;border-radius:8px;background:var(--hc-soft);color:var(--hc-accent);font-size:18px}
-#page-faq .hc-start-card h3{margin:0 0 6px;color:var(--hc-ink);font-size:12px}
-#page-faq .hc-start-card p{margin:0;color:var(--hc-muted);font-size:10px;line-height:1.7}
-#page-faq .hc-important{display:flex;align-items:flex-start;gap:10px;margin-top:11px;padding:12px 14px;border:1px solid var(--hc-line);border-radius:9px;background:var(--hc-soft)}
-#page-faq .hc-important-icon{display:grid;place-items:center;flex:0 0 20px;width:20px;height:20px;border-radius:50%;background:color-mix(in srgb,var(--hc-accent) 13%,transparent);color:var(--hc-accent);font-size:11px;font-weight:850}
-#page-faq .hc-important p{margin:0;color:var(--hc-muted);font-size:10px;line-height:1.75}
-#page-faq .hc-important strong{color:var(--hc-ink)}
-#page-faq .hc-tools-area{margin:0 0 48px;scroll-margin-top:22px}
-#page-faq .hc-tools-intro{margin-bottom:18px}
-#page-faq .hc-browser{display:grid;grid-template-columns:205px minmax(0,1fr);gap:16px;align-items:start}
-#page-faq .hc-sidebar{position:sticky;top:18px;padding:12px;border:1px solid var(--hc-line);border-radius:10px;background:var(--hc-card)}
-#page-faq .hc-sidebar-title{margin:2px 8px 10px;color:var(--hc-muted);font-size:8px;font-weight:850;letter-spacing:1.3px}
-#page-faq .hc-filter{display:flex;align-items:center;justify-content:space-between;gap:7px;width:100%;margin:2px 0;padding:9px 8px;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--hc-muted);text-align:left;font:inherit;font-size:10px;font-weight:700;cursor:pointer;transition:background .18s ease,color .18s ease,border-color .18s ease}
-#page-faq .hc-filter b{display:grid;place-items:center;min-width:19px;height:19px;padding:0 4px;border-radius:5px;background:var(--hc-soft);color:var(--hc-muted);font-size:9px}
-#page-faq .hc-filter:hover,#page-faq .hc-filter.is-active{background:var(--hc-soft);color:var(--hc-accent-strong)}
-#page-faq .hc-filter.is-active{border-color:var(--hc-line)}
-#page-faq .hc-filter.is-active b{background:var(--hc-accent);color:#fff}
-#page-faq .hc-sidebar-help{margin-top:13px;padding:11px 8px 2px;border-top:1px solid var(--hc-line)}
-#page-faq .hc-sidebar-help strong{color:var(--hc-ink);font-size:10px}
-#page-faq .hc-sidebar-help p{margin:5px 0 7px;color:var(--hc-muted);font-size:9px;line-height:1.6}
-#page-faq .hc-sidebar-help a{color:var(--hc-accent);font-size:9px;font-weight:800;text-decoration:none}
-#page-faq .hc-guides-main{min-width:0}
-#page-faq .hc-search-row{display:flex;align-items:center;gap:10px;margin-bottom:7px}
-#page-faq .hc-search-box{position:relative;display:block;flex:1;min-width:0}
-#page-faq .hc-search-box svg{position:absolute;left:13px;top:50%;width:16px;height:16px;transform:translateY(-50%);color:var(--hc-muted);pointer-events:none}
-#page-faq .hc-search-box input{box-sizing:border-box;width:100%;height:43px;padding:0 13px 0 39px;border:1px solid var(--hc-line);border-radius:8px;outline:none;background:var(--hc-card);color:var(--hc-ink);font:inherit;font-size:11px;transition:border-color .2s ease,box-shadow .2s ease}
-#page-faq .hc-search-box input:focus{border-color:var(--hc-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--hc-accent) 13%,transparent)}
-#page-faq .hc-result-count{flex:0 0 auto;color:var(--hc-muted);font-size:9px;font-weight:750}
-#page-faq .hc-active-filter{margin:0 0 12px;color:var(--hc-muted);font-size:9px}
-#page-faq .hc-group{margin:0 0 22px;scroll-margin-top:18px}
-#page-faq .hc-group-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:0 0 9px;padding-bottom:9px;border-bottom:1px solid var(--hc-line)}
-#page-faq .hc-group-head h2{margin:4px 0;color:var(--hc-ink);font-size:15px}
-#page-faq .hc-group-head p{margin:0;color:var(--hc-muted);font-size:10px;line-height:1.6}
-#page-faq .hc-group-count{flex:0 0 auto;padding:4px 6px;border:1px solid var(--hc-line);border-radius:5px;color:var(--hc-muted);font-size:8px;font-weight:850;letter-spacing:.5px}
-#page-faq .hc-guide-list{display:grid;gap:7px}
-#page-faq .hc-guide{margin:0;border:1px solid var(--hc-line);border-radius:8px;background:var(--hc-card);overflow:hidden;transition:border-color .18s ease,box-shadow .18s ease}
-#page-faq .hc-guide:hover{border-color:color-mix(in srgb,var(--hc-accent) 45%,var(--hc-line))}
-#page-faq .hc-guide[open]{border-color:var(--hc-accent);box-shadow:0 6px 16px rgba(15,45,75,.045)}
-#page-faq .hc-guide>summary{display:flex;align-items:center;gap:10px;min-height:57px;padding:9px 12px;cursor:pointer;list-style:none}
+<style id="help-center-rebuild">
+:root{--help-ink:#142b45;--help-muted:#65778c;--help-line:#e1e8f0;--help-surface:#fff;--help-soft:#f4f8fc;--help-blue:#087fbd;--help-blue-dark:#075985;--help-shadow:0 12px 34px rgba(19,48,78,.07)}
+body.dark-mode{--help-ink:#e7f0fa;--help-muted:#a2b3c7;--help-line:#2a3c52;--help-surface:#111f31;--help-soft:#0c1928;--help-blue:#38bdf8;--help-blue-dark:#7dd3fc;--help-shadow:0 12px 34px rgba(0,0,0,.18)}
+#page-faq.help-rebuild{max-width:1180px;margin:34px auto 58px;padding:0 22px;color:var(--help-ink)}
+#page-faq *{box-sizing:border-box}
+#page-faq .help-intro{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:32px;align-items:center;padding:36px 38px;border:1px solid var(--help-line);border-radius:18px;background:var(--help-surface);box-shadow:var(--help-shadow)}
+#page-faq .help-kicker{display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;color:var(--help-blue);font-size:9px;font-weight:850;letter-spacing:1.55px;text-transform:uppercase}
+#page-faq .help-kicker:before{content:"";width:22px;height:2px;background:var(--help-blue);border-radius:4px}
+#page-faq .help-intro h1{max-width:690px;margin:0 0 12px;color:var(--help-ink);font-size:clamp(30px,4.2vw,44px);line-height:1.08;letter-spacing:-1.4px}
+#page-faq .help-intro h1 span{color:var(--help-blue)}
+#page-faq .help-intro-copy>p{max-width:670px;margin:0;color:var(--help-muted);font-size:13px;line-height:1.8}
+#page-faq .help-intro-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:21px}
+#page-faq .help-action{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 15px;border:1px solid var(--help-line);border-radius:8px;background:var(--help-soft);color:var(--help-ink);font-size:10px;font-weight:800;text-decoration:none;transition:transform .18s,border-color .18s,background .18s}
+#page-faq .help-action:hover{transform:translateY(-2px);border-color:var(--help-blue)}
+#page-faq .help-action.primary{border-color:var(--help-blue);background:var(--help-blue);color:#fff}
+#page-faq .help-action.primary:hover{background:var(--help-blue-dark)}
+#page-faq .help-visual{position:relative;display:grid;place-items:center;min-height:205px;border:1px solid var(--help-line);border-radius:14px;background:linear-gradient(145deg,var(--help-soft),var(--help-surface));overflow:hidden}
+#page-faq .help-visual:before,#page-faq .help-visual:after{content:"";position:absolute;border:1px solid color-mix(in srgb,var(--help-blue) 20%,transparent);border-radius:50%}
+#page-faq .help-visual:before{width:190px;height:190px}
+#page-faq .help-visual:after{width:145px;height:145px;border-style:dashed;animation:help-rotate 36s linear infinite}
+#page-faq .help-visual-card{position:relative;z-index:1;width:205px;padding:17px;border:1px solid var(--help-line);border-radius:11px;background:var(--help-surface);box-shadow:0 12px 28px rgba(15,45,75,.1);animation:help-float 5s ease-in-out infinite}
+#page-faq .help-visual-icon{display:grid;place-items:center;width:34px;height:34px;margin-bottom:12px;border-radius:9px;background:color-mix(in srgb,var(--help-blue) 13%,transparent);color:var(--help-blue);font-size:18px}
+#page-faq .help-visual-card small{display:block;color:var(--help-muted);font-size:8px;font-weight:850;letter-spacing:1.2px}
+#page-faq .help-visual-card strong{display:block;margin:6px 0 10px;color:var(--help-ink);font-size:13px}
+#page-faq .help-visual-steps{display:flex;align-items:center;gap:5px}
+#page-faq .help-visual-steps span{flex:1;height:5px;border-radius:5px;background:var(--help-line)}
+#page-faq .help-visual-steps span:first-child,#page-faq .help-visual-steps span:nth-child(2){background:var(--help-blue)}
+#page-faq .help-stats{display:flex;gap:20px;margin-top:22px}
+#page-faq .help-stat{display:grid;gap:3px}
+#page-faq .help-stat strong{color:var(--help-ink);font-size:17px}
+#page-faq .help-stat span{color:var(--help-muted);font-size:9px}
+#page-faq .help-stat+.help-stat{padding-left:19px;border-left:1px solid var(--help-line)}
+#page-faq .help-section{margin:42px 0}
+#page-faq .help-section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:17px}
+#page-faq .help-section-head h2{margin:5px 0 6px;color:var(--help-ink);font-size:clamp(21px,3vw,28px);letter-spacing:-.7px}
+#page-faq .help-section-head p{max-width:700px;margin:0;color:var(--help-muted);font-size:11px;line-height:1.75}
+#page-faq .help-label{color:var(--help-blue);font-size:9px;font-weight:850;letter-spacing:1.35px}
+#page-faq .help-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+#page-faq .help-step{position:relative;padding:17px;border:1px solid var(--help-line);border-radius:12px;background:var(--help-surface);transition:transform .2s,border-color .2s,box-shadow .2s}
+#page-faq .help-step:hover{transform:translateY(-3px);border-color:var(--help-blue);box-shadow:var(--help-shadow)}
+#page-faq .help-step-no{display:grid;place-items:center;width:29px;height:29px;margin-bottom:12px;border-radius:8px;background:var(--help-soft);color:var(--help-blue);font-size:10px;font-weight:900}
+#page-faq .help-step h3{margin:0 0 6px;color:var(--help-ink);font-size:12px}
+#page-faq .help-step p{margin:0;color:var(--help-muted);font-size:10px;line-height:1.7}
+#page-faq .help-library{margin-top:42px}
+#page-faq .help-toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;margin-bottom:13px}
+#page-faq .help-search{position:relative;display:block;min-width:0}
+#page-faq .help-search svg{position:absolute;left:14px;top:50%;width:16px;height:16px;transform:translateY(-50%);color:var(--help-muted);pointer-events:none}
+#page-faq .help-search input{width:100%;height:46px;padding:0 15px 0 42px;border:1px solid var(--help-line);border-radius:9px;outline:0;background:var(--help-surface);color:var(--help-ink);font:inherit;font-size:11px}
+#page-faq .help-search input:focus{border-color:var(--help-blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--help-blue) 13%,transparent)}
+#page-faq .help-result-count{color:var(--help-muted);font-size:9px;font-weight:800;white-space:nowrap}
+#page-faq .help-filters{display:flex;gap:7px;overflow-x:auto;padding:2px 1px 10px;scrollbar-width:thin}
+#page-faq .help-filter{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;padding:8px 11px;border:1px solid var(--help-line);border-radius:7px;background:var(--help-surface);color:var(--help-muted);font:inherit;font-size:9px;font-weight:750;cursor:pointer;transition:background .18s,border-color .18s,color .18s}
+#page-faq .help-filter b{display:grid;place-items:center;min-width:18px;height:18px;padding:0 4px;border-radius:5px;background:var(--help-soft);font-size:8px}
+#page-faq .help-filter:hover,#page-faq .help-filter.active{border-color:var(--help-blue);background:color-mix(in srgb,var(--help-blue) 9%,var(--help-surface));color:var(--help-blue)}
+#page-faq .help-filter.active b{background:var(--help-blue);color:#fff}
+#page-faq .help-guides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#page-faq .hc-guide{min-width:0;margin:0;border:1px solid var(--help-line);border-radius:11px;background:var(--help-surface);overflow:hidden;transition:border-color .18s,box-shadow .18s}
+#page-faq .hc-guide:hover{border-color:color-mix(in srgb,var(--help-blue) 50%,var(--help-line))}
+#page-faq .hc-guide[open]{grid-column:1/-1;border-color:var(--help-blue);box-shadow:var(--help-shadow)}
+#page-faq .hc-guide>summary{display:flex;align-items:center;gap:11px;min-height:74px;padding:13px 15px;cursor:pointer;list-style:none}
 #page-faq .hc-guide>summary::-webkit-details-marker{display:none}
-#page-faq .hc-guide>summary:after{content:"+";margin-left:3px;color:var(--hc-accent);font-size:18px;font-weight:400}
-#page-faq .hc-guide[open]>summary:after{content:"−"}
-#page-faq .hc-guide-number{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border-radius:7px;background:var(--hc-soft);color:var(--hc-accent);font-size:10px;font-weight:850}
+#page-faq .hc-guide>summary:after{content:"+";display:grid;place-items:center;flex:0 0 25px;width:25px;height:25px;margin-left:auto;border:1px solid var(--help-line);border-radius:7px;color:var(--help-blue);font-size:16px}
+#page-faq .hc-guide[open]>summary:after{content:"−";background:var(--help-soft)}
+#page-faq .faq-tool-number{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:9px;background:var(--help-soft);color:var(--help-blue);font-size:10px;font-weight:900}
 #page-faq .hc-guide>summary>span:nth-child(2){flex:1;min-width:0}
-#page-faq .hc-guide>summary strong{display:block;color:var(--hc-ink);font-size:11px}
-#page-faq .hc-guide>summary small{display:block;margin-top:3px;color:var(--hc-muted);font-size:9px;line-height:1.5}
-#page-faq .hc-guide-tag{flex:0 0 auto;padding:4px 6px;border-radius:5px;background:var(--hc-soft);color:var(--hc-muted);font-size:8px;font-weight:700}
-#page-faq .faq-tool-body{padding:3px 16px 16px;border-top:1px solid var(--hc-line)}
-#page-faq .faq-tool-body h3{margin:14px 0 6px;color:var(--hc-ink);font-size:11px}
-#page-faq .faq-tool-body p,#page-faq .faq-tool-body li{color:var(--hc-muted);font-size:10px;line-height:1.8}
+#page-faq .hc-guide>summary strong{display:block;color:var(--help-ink);font-size:11px;line-height:1.4}
+#page-faq .hc-guide>summary small{display:block;margin-top:4px;color:var(--help-muted);font-size:9px;line-height:1.5}
+#page-faq .hc-guide-tag{display:none}
+#page-faq .faq-tool-body{padding:4px 20px 18px;border-top:1px solid var(--help-line)}
+#page-faq .faq-tool-body h3{margin:15px 0 6px;color:var(--help-ink);font-size:11px}
+#page-faq .faq-tool-body p,#page-faq .faq-tool-body li{color:var(--help-muted);font-size:10px;line-height:1.8}
 #page-faq .faq-tool-body p{margin:6px 0}
-#page-faq .faq-tool-body ol{padding-left:19px;margin:6px 0}
-#page-faq .faq-tool-body li{padding-left:3px;margin:2px 0}
-#page-faq .faq-formula{display:grid;gap:5px;padding:10px;border:1px solid var(--hc-line);border-radius:8px;background:var(--hc-soft)}
-#page-faq .faq-formula strong{margin-top:3px;color:var(--hc-ink);font-size:10px}
-#page-faq .faq-formula code{display:block;padding:6px 8px;border:1px solid var(--hc-line);border-radius:5px;background:var(--hc-card);color:var(--hc-ink);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:9px;line-height:1.6;white-space:normal;overflow-wrap:anywhere}
-#page-faq .faq-note{margin-top:10px!important;padding:10px 12px;border-left:3px solid var(--hc-accent);border-radius:5px;background:var(--hc-soft);font-size:9px!important}
-#page-faq .hc-empty{padding:24px;border:1px dashed var(--hc-line);border-radius:9px;text-align:center}
-#page-faq .hc-empty strong{color:var(--hc-ink);font-size:13px}
-#page-faq .hc-empty p{color:var(--hc-muted);font-size:10px}
-#page-faq .hc-empty button{padding:8px 11px;border:0;border-radius:6px;background:var(--hc-accent);color:#fff;font-size:10px;font-weight:750;cursor:pointer}
-#page-faq .hc-faq-section{margin:0 0 38px}
-#page-faq .hc-faq-list{display:grid;gap:7px}
-#page-faq .hc-question{margin:0;border:1px solid var(--hc-line);border-radius:8px;background:var(--hc-card);overflow:hidden}
-#page-faq .hc-question>summary{position:relative;padding:13px 40px 13px 14px;cursor:pointer;list-style:none;color:var(--hc-ink);font-size:11px;font-weight:750}
+#page-faq .faq-tool-body ol{margin:7px 0;padding-left:20px}
+#page-faq .faq-tool-body li{padding-left:3px;margin:3px 0}
+#page-faq .faq-formula{display:grid;gap:6px;padding:11px;border:1px solid var(--help-line);border-radius:8px;background:var(--help-soft)}
+#page-faq .faq-formula strong{margin-top:3px;color:var(--help-ink);font-size:9px}
+#page-faq .faq-formula code{display:block;padding:7px 9px;border:1px solid var(--help-line);border-radius:6px;background:var(--help-surface);color:var(--help-ink);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:9px;line-height:1.6;white-space:normal;overflow-wrap:anywhere}
+#page-faq .faq-note{margin-top:10px!important;padding:10px 12px;border-left:3px solid var(--help-blue);border-radius:5px;background:var(--help-soft);font-size:9px!important}
+#page-faq .help-empty{display:none;padding:28px;border:1px dashed var(--help-line);border-radius:10px;text-align:center;color:var(--help-muted);font-size:11px}
+#page-faq .help-empty.show{display:block}
+#page-faq .help-empty strong{display:block;margin-bottom:5px;color:var(--help-ink);font-size:13px}
+#page-faq .help-faq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#page-faq .hc-question{margin:0;border:1px solid var(--help-line);border-radius:9px;background:var(--help-surface);overflow:hidden}
+#page-faq .hc-question>summary{position:relative;padding:14px 42px 14px 14px;cursor:pointer;list-style:none;color:var(--help-ink);font-size:10px;font-weight:800}
 #page-faq .hc-question>summary::-webkit-details-marker{display:none}
-#page-faq .hc-question>summary:after{content:"+";position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--hc-accent);font-size:18px;font-weight:400}
+#page-faq .hc-question>summary:after{content:"+";position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--help-blue);font-size:17px;font-weight:400}
 #page-faq .hc-question[open]>summary:after{content:"−"}
-#page-faq .hc-question>p{margin:0;padding:0 14px 13px;color:var(--hc-muted);font-size:10px;line-height:1.8}
-#page-faq .hc-question>.info-action{margin:0 14px 13px}
-#page-faq .hc-contact-cta{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:25px 0 13px;padding:20px 23px;border:1px solid var(--hc-line);border-radius:10px;background:var(--hc-soft)}
-#page-faq .hc-contact-cta h2{margin:5px 0 6px;color:var(--hc-ink);font-size:17px}
-#page-faq .hc-contact-cta p{max-width:620px;margin:0;color:var(--hc-muted);font-size:10px;line-height:1.7}
-#page-faq .hc-contact-cta .hc-btn{flex:0 0 auto}
-#page-faq .hc-footnote{margin:0;color:var(--hc-muted);font-size:9px;line-height:1.7;text-align:center}
-#page-faq .hc-guide[hidden],#page-faq .hc-group[hidden],#page-faq .hc-question[hidden],#page-faq [hidden]{display:none!important}
-#page-faq [data-reveal]{opacity:0;transform:translateY(9px);transition:opacity .38s ease,transform .38s ease}
-#page-faq [data-reveal].is-visible{opacity:1;transform:translateY(0)}
-@keyframes hc-float{0%,100%{translate:0 0}50%{translate:0 -4px}}
-@keyframes hc-orbit{to{rotate:360deg}}
-@keyframes hc-progress{from{width:45%}to{width:82%}}
-@media(max-width:900px){#page-faq .hc-hero{grid-template-columns:minmax(0,1fr) 205px;padding:30px 28px}#page-faq .hc-start-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#page-faq .hc-browser{grid-template-columns:180px minmax(0,1fr);gap:12px}#page-faq .hc-guide-tag{display:none}}
-@media(max-width:680px){#page-faq.help-center{padding:0 15px;margin:18px auto 36px}#page-faq .hc-hero{display:block;padding:25px 20px;border-radius:12px}#page-faq .hc-hero-art{display:none}#page-faq .hc-hero h1{font-size:30px}#page-faq .hc-hero p{font-size:11px}#page-faq .hc-hero-stats{gap:11px;margin-top:18px}#page-faq .hc-hero-stats strong{font-size:16px}#page-faq .hc-start{margin:29px 0 37px}#page-faq .hc-start-grid{gap:8px}#page-faq .hc-start-card{min-height:140px;padding:12px}#page-faq .hc-browser{display:block}#page-faq .hc-sidebar{position:static;display:flex;gap:6px;overflow-x:auto;margin-bottom:10px;padding:7px;scrollbar-width:thin}#page-faq .hc-sidebar-title,#page-faq .hc-sidebar-help{display:none}#page-faq .hc-filter{flex:0 0 auto;width:auto;gap:6px;margin:0;padding:7px 9px;border-color:var(--hc-line);white-space:nowrap;font-size:9px}#page-faq .hc-filter b{min-width:17px;height:17px}#page-faq .hc-group-head h2{font-size:14px}#page-faq .hc-guide>summary{gap:8px;padding:9px}#page-faq .hc-guide>summary strong{font-size:10px}#page-faq .faq-tool-body{padding:2px 12px 13px}#page-faq .faq-formula{padding:8px}#page-faq .faq-formula code{font-size:8px}#page-faq .hc-contact-cta{align-items:flex-start;flex-direction:column;padding:17px}#page-faq .hc-contact-cta h2{font-size:16px}}
-@media(max-width:390px){#page-faq .hc-start-grid{grid-template-columns:1fr}#page-faq .hc-start-card{min-height:0}#page-faq .hc-hero h1{font-size:27px}#page-faq .hc-result-count{display:none}}
-@media(prefers-reduced-motion:reduce){#page-faq *,#page-faq *:before,#page-faq *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}#page-faq [data-reveal]{opacity:1;transform:none}}
-
-
-/* Help Center hero aligned with the About page hero; shared site header remains untouched. */
-#page-faq.help-center{max-width:1180px;margin:34px auto 58px;padding:0 22px}
-#page-faq .hc-hero{display:block;min-height:0;padding:34px 40px;margin-bottom:20px;border:1px solid #244b70;border-radius:18px;background:linear-gradient(125deg,#0f172a 0%,#123858 58%,#075985 100%);color:#fff;box-shadow:0 12px 32px rgba(15,45,75,.12)}
-#page-faq .hc-hero:before{inset:0 auto 0 0;width:3px;background:#38bdf8}
-#page-faq .hc-hero-content{max-width:790px}
-#page-faq .hc-hero-eyebrow{margin-bottom:10px;color:#7dd3fc}
-#page-faq .hc-hero h1{margin:0 0 10px;color:#fff;font-size:clamp(28px,4vw,38px);line-height:1.15;letter-spacing:-.8px}
-#page-faq .hc-hero h1 span{color:#7dd3fc}
-#page-faq .hc-hero p{max-width:760px;color:#d3e4f3;font-size:14px;line-height:1.75}
-#page-faq .hc-hero-actions{margin-top:18px}
-#page-faq .hc-btn-primary{background:#38bdf8;border-color:#38bdf8;color:#082f49}
-#page-faq .hc-btn-primary:hover{background:#7dd3fc;border-color:#7dd3fc}
-#page-faq .hc-btn-ghost{border-color:rgba(219,234,254,.3);background:rgba(255,255,255,.07);color:#eff6ff}
-#page-faq .hc-btn-ghost:hover{border-color:#7dd3fc;background:rgba(255,255,255,.13);color:#fff}
-#page-faq .hc-hero-stats{margin-top:20px}
-#page-faq .hc-hero-stats strong{color:#fff}
-#page-faq .hc-hero-stats span{color:#d3e4f3}
-#page-faq .hc-hero-stats>i{background:rgba(219,234,254,.3)}
-#page-faq .hc-hero-art{display:none}
-@media(max-width:600px){#page-faq.help-center{margin:18px auto 34px;padding:0 14px}#page-faq .hc-hero{padding:27px 22px;border-radius:14px}#page-faq .hc-hero h1{font-size:30px}#page-faq .hc-hero-actions{flex-direction:column;align-items:stretch}#page-faq .hc-btn{width:100%}#page-faq .hc-hero-stats{gap:11px;flex-wrap:wrap}}
+#page-faq .hc-question>p{margin:0;padding:0 14px 14px;color:var(--help-muted);font-size:10px;line-height:1.8}
+#page-faq .hc-question>.info-action{display:inline-block;margin:0 14px 14px;color:var(--help-blue);font-size:10px;font-weight:800}
+#page-faq .help-contact{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:40px 0 14px;padding:23px 25px;border:1px solid var(--help-line);border-radius:13px;background:var(--help-soft)}
+#page-faq .help-contact h2{margin:5px 0 6px;color:var(--help-ink);font-size:19px}
+#page-faq .help-contact p{max-width:650px;margin:0;color:var(--help-muted);font-size:10px;line-height:1.75}
+#page-faq .help-disclaimer{margin:14px 0 0;color:var(--help-muted);font-size:9px;line-height:1.7;text-align:center}
+#page-faq [hidden]{display:none!important}
+@keyframes help-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes help-rotate{to{transform:rotate(360deg)}}
+@media(max-width:900px){#page-faq .help-intro{grid-template-columns:minmax(0,1fr) 230px;padding:28px}#page-faq .help-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){#page-faq.help-rebuild{margin:18px auto 36px;padding:0 14px}#page-faq .help-intro{display:block;padding:25px 21px;border-radius:14px}#page-faq .help-visual{display:none}#page-faq .help-intro h1{font-size:32px}#page-faq .help-intro-copy>p{font-size:11px}#page-faq .help-stats{gap:12px;margin-top:19px}#page-faq .help-stat+.help-stat{padding-left:12px}#page-faq .help-section{margin:32px 0}#page-faq .help-toolbar{grid-template-columns:1fr;gap:7px}#page-faq .help-result-count{padding-left:2px}#page-faq .help-guides,#page-faq .help-faq-grid{grid-template-columns:1fr}#page-faq .hc-guide[open]{grid-column:auto}#page-faq .help-contact{align-items:flex-start;flex-direction:column;padding:19px}#page-faq .help-intro-actions{flex-direction:column;align-items:stretch}#page-faq .help-action{width:100%}}
+@media(max-width:390px){#page-faq .help-steps{grid-template-columns:1fr}#page-faq .help-intro h1{font-size:29px}}
+@media(prefers-reduced-motion:reduce){#page-faq *,#page-faq *:before,#page-faq *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-
 <header>
-  <a class="logo" href="/" aria-label="Fabric Consumption home">
-    <img class="logo-image" src="/image/fabricconsumption.svg" width="232" height="46" alt="Fabric Consumption">
-  </a>
+  <a class="logo" href="/" aria-label="Fabric Consumption home"><img class="logo-image" src="/image/fabricconsumption.svg" width="232" height="46" alt="Fabric Consumption"></a>
   <div class="header-url">fabricconsumption.vercel.app</div>
   <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
     <i data-lucide="moon" aria-hidden="true"></i>
   </button>
 </header>
-
-<nav class="tab-bar">
-  <button class="tab-btn" data-page="marker"><svg class="fc-svg-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="m8 7.5 12 9M8 16.5l12-9"/></svg> Marker Consumption</button>
-  <button class="tab-btn active" data-page="knit"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="fc-svg-icon"><circle cx="12" cy="12" r="8"></circle><path d="M8 12c2-5 8-5 8 0s-6 5-8 0Z"></path></svg> Knit Garments</button>
-  <button class="tab-btn" data-page="knitpant"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="fc-svg-icon fc-pants-icon"><path d="M6 3h12l1.5 18h-5L12 13l-2.5 8H4.5L6 3Z"></path><path d="M6 6h12"></path><path d="M12 3v10"></path></svg> Knit Pant</button>
-  <button class="tab-btn" data-page="woven"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="shirt" aria-hidden="true" class="lucide lucide-shirt fc-svg-icon"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"></path></svg> Woven Shirt</button>
-  <button class="tab-btn" data-page="booking"><svg class="fc-svg-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/></svg> Booking Sheet</button>
-  <button class="tab-btn" data-page="pricing"><svg class="nav-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18M5 3h14v18H5z"/><path d="M8 11h8M8 15h5"/></svg> Pricing &amp; Costing</button>
-  <button class="tab-btn" data-page="zipper"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="split" aria-hidden="true" class="lucide lucide-split fc-svg-icon"><path d="M16 3h5v5"></path><path d="M8 3H3v5"></path><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"></path><path d="m15 9 6-6"></path></svg> Zipper</button>
-  <button class="tab-btn" data-page="trims"><svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v18H7z"/><path d="M10 7h4M10 11h4M10 15h2"/><path d="m15 16 2 2 4-4"/></svg> Trims</button>
-
-  <button class="tab-btn" data-page="sizeratio"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="ruler-dimension-line" aria-hidden="true" class="lucide lucide-ruler-dimension-line fc-svg-icon"><path d="M10 15v-3"></path><path d="M14 15v-3"></path><path d="M18 15v-3"></path><path d="M2 8V4"></path><path d="M22 6H2"></path><path d="M22 8V4"></path><path d="M6 15v-3"></path><rect x="2" y="12" width="20" height="8" rx="2"></rect></svg> Size Ratio</button>
-  <button class="tab-btn" data-page="converter"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-left-right" aria-hidden="true" class="lucide lucide-arrow-left-right fc-svg-icon"><path d="M8 3 4 7l4 4"></path><path d="M4 7h16"></path><path d="m16 21 4-4-4-4"></path><path d="M20 17H4"></path></svg> Converter</button>
-  <button class="tab-btn" data-page="myformulas"><svg class="fc-svg-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 1 4 17.5v-13Z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 6h8M8 9h8"/></svg> My Formulas</button>
-</nav>
-
-<main><section class="page info-page help-center" id="page-faq">
-  <section class="hc-hero" aria-labelledby="hc-title">
-    <div class="hc-hero-content">
-      <span class="hc-eyebrow hc-hero-eyebrow">FABRIC CONSUMPTION · HELP CENTER</span>
-      <h1 id="hc-title">Get more from every <span>calculation.</span></h1>
-      <p>A practical, step-by-step guide to choosing the right tool, entering accurate garment data, understanding formulas and using your results with confidence.</p>
-      <div class="hc-hero-actions"><a class="hc-btn hc-btn-primary" href="#hc-tools">Explore the user guides <span aria-hidden="true">↓</span></a><a class="hc-btn hc-btn-ghost" href="/contact">Get support <span aria-hidden="true">↗</span></a></div>
-      <div class="hc-hero-stats"><div><strong>12</strong><span>Tool guides</span></div><i></i><div><strong>5</strong><span>Guide categories</span></div><i></i><div><strong>8</strong><span>Quick answers</span></div></div>
+<main>
+<section id="page-faq" class="help-rebuild">
+  <section class="help-intro" aria-labelledby="help-title">
+    <div class="help-intro-copy">
+      <span class="help-kicker">FABRIC CONSUMPTION · SUPPORT CENTER</span>
+      <h1 id="help-title">A clearer way to use <span>every tool.</span></h1>
+      <p>Find practical, step-by-step guidance for garment calculations, production planning, costing and material requirements. Search a tool, follow its workflow and review the calculation references before using your results.</p>
+      <div class="help-intro-actions">
+        <a class="help-action primary" href="#tool-guides">Browse tool guides <span aria-hidden="true">↓</span></a>
+        <a class="help-action" href="/contact">Contact support <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="help-stats" aria-label="Help center content">
+        <div class="help-stat"><strong>12</strong><span>Tool guides</span></div>
+        <div class="help-stat"><strong>5</strong><span>Categories</span></div>
+        <div class="help-stat"><strong>8</strong><span>FAQs</span></div>
+      </div>
     </div>
-    <div class="hc-hero-art" aria-hidden="true"><div class="hc-orbit hc-orbit-one"></div><div class="hc-orbit hc-orbit-two"></div><div class="hc-art-card hc-art-card-main"><span class="hc-art-icon">✓</span><small>CALCULATION WORKFLOW</small><strong>Input → Calculate → Review</strong><div class="hc-art-progress"><i></i></div><span class="hc-art-caption">Clear steps. Better decisions.</span></div><div class="hc-art-card hc-art-card-mini"><span>12</span><small>TOOLS</small></div><div class="hc-art-dot"></div></div>
+    <div class="help-visual" aria-hidden="true">
+      <div class="help-visual-card">
+        <span class="help-visual-icon">✓</span>
+        <small>YOUR WORKFLOW</small>
+        <strong>Choose · Calculate · Review</strong>
+        <div class="help-visual-steps"><span></span><span></span><span></span></div>
+      </div>
+    </div>
   </section>
 
-  <section class="hc-start" aria-labelledby="hc-start-title" data-reveal>
-    <div class="hc-section-intro"><span class="hc-eyebrow">NEW TO THE PLATFORM?</span><h2 id="hc-start-title">Start with these four steps</h2><p>Follow this simple workflow before using any calculator.</p></div>
-    <div class="hc-start-grid">
-      <article class="hc-start-card"><span class="hc-step-no">01</span><div class="hc-step-icon">⌕</div><h3>Choose your tool</h3><p>Identify the task first—fabric, marker, trims, costing or production planning.</p></article>
-      <article class="hc-start-card"><span class="hc-step-no">02</span><div class="hc-step-icon">▤</div><h3>Prepare your inputs</h3><p>Keep approved measurements, GSM, order quantity, rates and allowances ready.</p></article>
-      <article class="hc-start-card"><span class="hc-step-no">03</span><div class="hc-step-icon">∑</div><h3>Calculate &amp; review</h3><p>Check units, warnings, component results, wastage and order totals.</p></article>
-      <article class="hc-start-card"><span class="hc-step-no">04</span><div class="hc-step-icon">⇩</div><h3>Save your report</h3><p>Use available PDF or Excel exports and verify details before sharing.</p></article>
+  <section class="help-section" aria-labelledby="getting-started-title">
+    <div class="help-section-head"><div><span class="help-label">START HERE</span><h2 id="getting-started-title">How to get started</h2><p>Follow these simple steps to get useful, consistent results from the calculators.</p></div></div>
+    <div class="help-steps">
+      <article class="help-step"><span class="help-step-no">01</span><h3>Choose your tool</h3><p>Select the calculator that matches the garment, material or planning task you need to complete.</p></article>
+      <article class="help-step"><span class="help-step-no">02</span><h3>Prepare your inputs</h3><p>Keep order quantity, measurements, units, GSM, ratios and wastage details ready before starting.</p></article>
+      <article class="help-step"><span class="help-step-no">03</span><h3>Calculate and review</h3><p>Check the entered values, run the calculation and review the displayed units and breakdown.</p></article>
+      <article class="help-step"><span class="help-step-no">04</span><h3>Export when needed</h3><p>Use available PDF or spreadsheet options to keep a copy and share the calculation details.</p></article>
     </div>
-    <div class="hc-important"><span class="hc-important-icon">i</span><p><strong>Before you begin</strong> — Always use consistent units and verified inputs. These calculators support estimating and planning; confirm production-critical figures against approved patterns, CAD markers, fabric tests and factory procedures.</p></div>
   </section>
 
-  <section class="hc-tools-area" id="hc-tools" aria-labelledby="hc-tools-title">
-    <div class="hc-section-intro hc-tools-intro" data-reveal><span class="hc-eyebrow">INTERACTIVE USER MANUAL</span><h2 id="hc-tools-title">Find your tool. Follow the guide.</h2><p>Search by tool name, task, measurement, formula or keyword—or browse by category.</p></div>
-    <div class="hc-browser" data-reveal>
-      <aside class="hc-sidebar" aria-label="Guide categories">
-        <div class="hc-sidebar-title">BROWSE GUIDES</div>
-        <button class="hc-filter is-active" type="button" data-filter="all"><span>All guides</span><b>12</b></button>
-        <button class="hc-filter" type="button" data-filter="fabric"><span>Fabric Consumption</span><b>4</b></button><button class="hc-filter" type="button" data-filter="planning"><span>Production Planning</span><b>3</b></button><button class="hc-filter" type="button" data-filter="costing"><span>Costing & Pricing</span><b>2</b></button><button class="hc-filter" type="button" data-filter="materials"><span>Materials & Trims</span><b>2</b></button><button class="hc-filter" type="button" data-filter="conversion"><span>Unit Conversion</span><b>1</b></button>
-        <div class="hc-sidebar-help"><strong>Need a hand?</strong><p>Can't find what you need? Send us the tool name and a short description.</p><a href="/contact">Contact support ↗</a></div>
-      </aside>
-      <div class="hc-guides-main">
-        <div class="hc-search-row"><label class="hc-search-box" for="hc-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg><input id="hc-search" type="search" placeholder="Search guides, formulas, units..." autocomplete="off"></label><span class="hc-result-count" id="hc-result-count" aria-live="polite">12 guides</span></div>
-        <div class="hc-active-filter" id="hc-active-filter">Showing all guides</div>
-        <section class="hc-group" id="hc-fabric" data-reveal><header class="hc-group-head"><div><span class="hc-eyebrow">01 / TOOL COLLECTION</span><h2>Fabric Consumption</h2><p>Estimate fabric requirements for knit, woven and marker-based workflows.</p></div><span class="hc-group-count">4 GUIDES</span></header><div class="hc-guide-list"><details class="faq-tool hc-guide" data-category="fabric" id="faq-marker">
-      <summary><span class="faq-tool-number">01</span><span><strong>Marker Consumption</strong><small>Marker-based fabric consumption by length or weight</small></span><span class="hc-guide-tag">Fabric Consumption</span></summary>
+  <section class="help-library" id="tool-guides" aria-labelledby="tool-guides-title">
+    <div class="help-section-head"><div><span class="help-label">TOOL LIBRARY</span><h2 id="tool-guides-title">Find the guide you need</h2><p>Search by calculator name, garment type, formula, unit or task. Open any guide to see its workflow and calculation references.</p></div></div>
+    <div class="help-toolbar">
+      <label class="help-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+        <input id="help-search-input" type="search" placeholder="Search tools, formulas, units or keywords..." aria-label="Search tool guides and FAQs">
+      </label>
+      <span class="help-result-count" id="help-result-count" aria-live="polite">12 guides available</span>
+    </div>
+    <div class="help-filters" role="group" aria-label="Filter guides by category">
+      <button class="help-filter active" type="button" data-category="all">All guides <b>12</b></button>
+      <button class="help-filter" type="button" data-category="fabric">Fabric <b>4</b></button>
+      <button class="help-filter" type="button" data-category="planning">Planning <b>3</b></button>
+      <button class="help-filter" type="button" data-category="costing">Costing <b>2</b></button>
+      <button class="help-filter" type="button" data-category="materials">Materials <b>2</b></button>
+      <button class="help-filter" type="button" data-category="conversion">Conversion <b>1</b></button>
+    </div>
+    <div class="help-guides" id="help-guides-list">
+      <details class="hc-guide" data-category="fabric" id="faq-marker">
+      <summary><span class="faq-tool-number">01</span><span><strong>Marker Consumption</strong><small>Marker-based fabric consumption by length or weight</small></span></summary>
       <div class="faq-tool-body">
         <h3>What it does</h3><p>Calculates per-garment, per-dozen and full-order consumption from one or more marker/fabric rows. Fabric-wise results group rows with the same fabric name.</p>
         <h3>How to use it</h3><ol><li>Enter the order quantity as a positive whole number.</li><li>Select the appropriate calculation method: length-based or weight-based.</li><li>Add a row for each marker part or fabric. Enter its part name and fabric name.</li><li>For length-based mode, enter total marker length and wastage. For weight-based mode, enter marker length, width, GSM and wastage.</li><li>Check the selected output unit, calculate, then review order, per-piece, per-dozen and fabric-wise summaries.</li><li>Download the PDF report if required.</li></ol>
@@ -279,8 +226,8 @@ body.dark-mode #page-faq.help-center{--hc-ink:#e5edf7;--hc-muted:#9aabc0;--hc-li
         <p class="faq-note">Weight-based mode uses the tool's inch-based marker dimensions and the 1,550,000 divisor. In length-based mode, width and GSM are not used. Wastage is applied separately to each row.</p>
       </div>
     </details>
-<details class="faq-tool hc-guide" data-category="fabric" id="faq-knit">
-      <summary><span class="faq-tool-number">02</span><span><strong>Knit Garments</strong><small>Body, collar, cuff, pocket and half-moon fabric consumption</small></span><span class="hc-guide-tag">Fabric Consumption</span></summary>
+<details class="hc-guide" data-category="fabric" id="faq-knit">
+      <summary><span class="faq-tool-number">02</span><span><strong>Knit Garments</strong><small>Body, collar, cuff, pocket and half-moon fabric consumption</small></span></summary>
       <div class="faq-tool-body">
         <h3>What it does</h3><p>Estimates knit garment fabric consumption from selected garment components. Each component has its own measurements, GSM and wastage setting.</p>
         <h3>How to use it</h3><ol><li>Enter the order quantity and select the measurement unit (cm or inch).</li><li>Select the components that apply to the garment.</li><li>Enter each component's actual measurement and allowance values, plus its GSM.</li><li>Enter the wastage percentage for each component.</li><li>Review the component and total results. Unselected components are not included.</li><li>Use the available PDF report control to export the calculation.</li></ol>
@@ -288,8 +235,8 @@ body.dark-mode #page-faq.help-center{--hc-ink:#e5edf7;--hc-muted:#9aabc0;--hc-li
         <p class="faq-note">The calculator adds the entered allowance to the corresponding measurement before applying the formula. Order quantity is used to calculate the order total; each component's wastage is applied to that component.</p>
       </div>
     </details>
-<details class="faq-tool hc-guide" data-category="fabric" id="faq-pant">
-      <summary><span class="faq-tool-number">03</span><span><strong>Knit Pant</strong><small>Quick Estimate and component-wise panel-area calculation</small></span><span class="hc-guide-tag">Fabric Consumption</span></summary>
+<details class="hc-guide" data-category="fabric" id="faq-pant">
+      <summary><span class="faq-tool-number">03</span><span><strong>Knit Pant</strong><small>Quick Estimate and component-wise panel-area calculation</small></span></summary>
       <div class="faq-tool-body">
         <h3>Choose a calculation method</h3><p><strong>Quick Estimate</strong> is a preliminary estimate using inseam, rise, waistband height, half-thigh and GSM. <strong>Component-wise</strong> calculates selected panels individually from length, width, quantity and GSM.</p>
         <h3>How to use it</h3><ol><li>Enter a whole-number order quantity and choose cm or inch.</li><li>Select Quick Estimate or Component-wise mode.</li><li>For Quick Estimate, enter inseam, front crotch/rise, waistband height, half-thigh and GSM, including allowances where provided.</li><li>For Component-wise, select the required panels and enter each row's length, width, quantity, GSM and wastage. Add allowances where available.</li><li>Review the validation messages and result summary. Every selected component must have valid inputs.</li><li>Use the report option when you need a calculation record.</li></ol>
@@ -297,64 +244,64 @@ body.dark-mode #page-faq.help-center{--hc-ink:#e5edf7;--hc-muted:#9aabc0;--hc-li
         <p class="faq-note">Quick Estimate is explicitly preliminary and does not model the actual shape of every panel or marker layout. Verify it against the approved pattern, actual panel area or CAD marker before production. The tool's Component-wise result is also an area-based estimate and does not model nesting, marker efficiency, shrinkage or cutting loss.</p>
       </div>
     </details>
-<details class="faq-tool hc-guide" data-category="fabric" id="faq-woven">
-      <summary><span class="faq-tool-number">04</span><span><strong>Woven Shirt</strong><small>Body, sleeve and additional component consumption</small></span><span class="hc-guide-tag">Fabric Consumption</span></summary>
+<details class="hc-guide" data-category="fabric" id="faq-woven">
+      <summary><span class="faq-tool-number">04</span><span><strong>Woven Shirt</strong><small>Body, sleeve and additional component consumption</small></span></summary>
       <div class="faq-tool-body">
         <h3>How to use it</h3><ol><li>Enter order quantity and choose cm or inch.</li><li>Enter body length, half chest, sleeve length, armhole and fabric width. Add measurement allowances where required.</li><li>Enter the main body/sleeve wastage percentage.</li><li>Add any extra components and enter each component's length, width, quantity and individual wastage.</li><li>Review total order, per-piece and per-dozen results, including the component breakdown.</li><li>Save a recent calculation or download its PDF report if those controls are available.</li></ol>
         <h3>Calculation reference</h3><div class="faq-formula"><strong>Fabric width divider</strong><code>Divider = Fabric Width × 36 × 2.54</code><strong>Main body per dozen</strong><code>Body = Body Length (cm) × Half Chest (cm) × 2 × 12 ÷ Divider</code><strong>Sleeve per dozen</strong><code>Sleeve = Sleeve Length (cm) × Armhole (cm) × 4 × 12 ÷ Divider</code><strong>Additional component per dozen</strong><code>Component = Length (cm) × Width (cm) × Component Qty × 12 ÷ Divider</code><code>Final order amount = Net order amount × (1 + Applicable Wastage % ÷ 100)</code><code>Per piece = Final order amount ÷ Order Qty</code></div>
         <p class="faq-note">The calculator converts entered measurements to centimetres internally. Main body/sleeve wastage and each additional component's wastage are applied separately.</p>
       </div>
-    </details></div></section>
-<section class="hc-group" id="hc-planning" data-reveal><header class="hc-group-head"><div><span class="hc-eyebrow">02 / TOOL COLLECTION</span><h2>Production Planning</h2><p>Prepare booking information, size distribution and personal work references.</p></div><span class="hc-group-count">3 GUIDES</span></header><div class="hc-guide-list"><details class="faq-tool hc-guide" data-category="planning" id="faq-booking">
-      <summary><span class="faq-tool-number">05</span><span><strong>Booking Sheet</strong><small>Order details, size ratios, fabric rows and booking requirement</small></span><span class="hc-guide-tag">Production Planning</span></summary>
+    </details>
+<details class="hc-guide" data-category="planning" id="faq-booking">
+      <summary><span class="faq-tool-number">05</span><span><strong>Booking Sheet</strong><small>Order details, size ratios, fabric rows and booking requirement</small></span></summary>
       <div class="faq-tool-body">
         <h3>How to use it</h3><ol><li>Enter buyer, style, PO, description, body fabric, order quantity, cut quantity and shipment information.</li><li>Set the size names and enter each size ratio. The sum of the size ratios is used as the marker PCS count.</li><li>Add a fabric row for each part/fabric and enter marker length, length allowance, marker width, width allowance, GSM and cut/wastage percentage.</li><li>Review the automatically synchronized PCS count in each fabric row.</li><li>Check net marker kg, net kg/dozen, final kg/dozen and total order requirement.</li><li>Review the fabric-wise summary and export the available PDF or Excel booking report.</li></ol>
         <h3>Calculation reference</h3><div class="faq-formula"><code>Net marker kg = ((Marker Length + Length Allowance) × (Marker Width + Width Allowance) × GSM) ÷ 1,550,000</code><code>Net kg/dozen = Net marker kg × 12 ÷ Marker PCS</code><code>Final kg/dozen = Net kg/dozen × (1 + Cut % ÷ 100)</code><code>Grand kg/dozen = Sum of all fabric-row final kg/dozen</code><code>Order requirement (kg) = Grand kg/dozen × Total Order Qty ÷ 12</code></div>
         <p class="faq-note">The booking calculator synchronizes the PCS field in every fabric row with the total of the size ratios. Check the ratio total and all fabric-row allowances before exporting.</p>
       </div>
     </details>
-<details class="faq-tool hc-guide" data-category="planning" id="faq-size">
-      <summary><span class="faq-tool-number">10</span><span><strong>Size Ratio &amp; Assortment Planner</strong><small>Size distribution, colors, marker lays and carton packing</small></span><span class="hc-guide-tag">Production Planning</span></summary>
+<details class="hc-guide" data-category="planning" id="faq-size">
+      <summary><span class="faq-tool-number">10</span><span><strong>Size Ratio &amp; Assortment Planner</strong><small>Size distribution, colors, marker lays and carton packing</small></span></summary>
       <div class="faq-tool-body">
         <h3>How to use it</h3><ol><li>Enter the order quantity and create or load the required size list.</li><li>Choose Ratio or Percentage mode and enter the buyer's size distribution.</li><li>In Percentage mode, ensure the percentages total 100%. In Ratio mode, enter positive ratio weights.</li><li>Run the calculation and check that all size quantities add up to the order quantity.</li><li>Optionally configure color-wise ratios, marker pieces per lay and carton capacity/packing mode.</li><li>Review color, marker and carton summaries, then export the available report.</li></ol>
         <h3>Calculation reference</h3><div class="faq-formula"><strong>Ratio mode</strong><code>Raw size qty = Order Qty × Size Ratio ÷ Sum of All Size Ratios</code><strong>Percentage mode</strong><code>Raw size qty = Order Qty × Size Percentage ÷ 100</code><strong>Whole-piece allocation</strong><code>Take the floor of each raw quantity, then assign remaining pieces to the largest fractional remainders.</code></div>
         <p class="faq-note">The allocation method keeps the final size quantities equal to the entered order quantity. Duplicate size names are not allowed. The planner also includes optional color, marker-lay and carton-planning calculations.</p>
       </div>
     </details>
-<details class="faq-tool hc-guide" data-category="planning" id="faq-workspace">
-      <summary><span class="faq-tool-number">12</span><span><strong>My Workspace</strong><small>Save notes, formulas, useful links and screenshots</small></span><span class="hc-guide-tag">Production Planning</span></summary>
+<details class="hc-guide" data-category="planning" id="faq-workspace">
+      <summary><span class="faq-tool-number">12</span><span><strong>My Workspace</strong><small>Save notes, formulas, useful links and screenshots</small></span></summary>
       <div class="faq-tool-body">
         <h3>How to use it</h3><ol><li>Choose Quick Note, Formula, Useful Link or Screenshot / Image.</li><li>Enter a title and optional label. Add the relevant text, URL or image.</li><li>Save the item. Use the search and filters to find saved items later.</li><li>Use copy/open/download actions on an item where available.</li><li>Use Export Backup to create a backup file. Use Import Backup to restore or add items from a backup.</li></ol>
         <h3>Where your data is stored</h3><p>Notes, formulas and links are stored in this browser's local storage. Screenshot/image records are stored in this browser's IndexedDB. The current Workspace does not provide automatic cloud synchronization or an account-based cross-device library.</p>
         <p class="faq-note">Export a backup before clearing browser data, changing browser profiles or moving to another device. Keep backup files somewhere safe.</p>
       </div>
-    </details></div></section>
-<section class="hc-group" id="hc-costing" data-reveal><header class="hc-group-head"><div><span class="hc-eyebrow">03 / TOOL COLLECTION</span><h2>Costing & Pricing</h2><p>Calculate knit fabric price and garment export costing.</p></div><span class="hc-group-count">2 GUIDES</span></header><div class="hc-guide-list"><details class="faq-tool hc-guide" data-category="costing" id="faq-knit-price">
-      <summary><span class="faq-tool-number">06</span><span><strong>Knit Fabric Cost</strong><small>Fabric length and price per metre from kg, GSM and width</small></span><span class="hc-guide-tag">Costing & Pricing</span></summary>
+    </details>
+<details class="hc-guide" data-category="costing" id="faq-knit-price">
+      <summary><span class="faq-tool-number">06</span><span><strong>Knit Fabric Cost</strong><small>Fabric length and price per metre from kg, GSM and width</small></span></summary>
       <div class="faq-tool-body">
         <h3>How to use it</h3><ol><li>Open Pricing &amp; Costing and choose Knit Fabric Cost.</li><li>Enter fabric weight in kg, GSM, fabric width in metres and price per kg.</li><li>Select the currency supported by the calculator.</li><li>Review fabric length and price per metre, then download the PDF report if required.</li></ol>
         <h3>Calculation reference</h3><div class="faq-formula"><code>Fabric Length (m) = Fabric Weight (kg) × 1,000 ÷ (GSM × Width (m))</code><code>Price per metre = Price per kg × GSM × Width (m) ÷ 1,000</code></div>
         <p class="faq-note">The calculator requires positive fabric weight, GSM and width. Price per kg may be zero but must be entered. Width must be supplied in metres.</p>
       </div>
     </details>
-<details class="faq-tool hc-guide" data-category="costing" id="faq-fob">
-      <summary><span class="faq-tool-number">07</span><span><strong>FOB Costing</strong><small>Manufacturing cost, overhead, profit, C&amp;F and CIF</small></span><span class="hc-guide-tag">Costing & Pricing</span></summary>
+<details class="hc-guide" data-category="costing" id="faq-fob">
+      <summary><span class="faq-tool-number">07</span><span><strong>FOB Costing</strong><small>Manufacturing cost, overhead, profit, C&amp;F and CIF</small></span></summary>
       <div class="faq-tool-body">
         <h3>How to use it</h3><ol><li>Open Pricing &amp; Costing and choose FOB Costing.</li><li>Enter fabric, trims, cut-and-make and accessories cost per piece.</li><li>Enter overhead percentage and profit percentage.</li><li>Enter freight per piece and insurance percentage.</li><li>Review manufacturing cost, FOB, C&amp;F and CIF. Confirm the selected currency and assumptions before exporting the PDF report.</li></ol>
         <h3>Calculation reference</h3><div class="faq-formula"><code>Total Manufacturing Cost = Fabric + Trims + Cut &amp; Make + Accessories</code><code>Cost with Overhead = Total Manufacturing Cost × (1 + Overhead % ÷ 100)</code><code>FOB = Cost with Overhead × (1 + Profit % ÷ 100)</code><code>C&amp;F = FOB + Freight per piece</code><code>CIF = C&amp;F × (1 + Insurance % ÷ 100)</code></div>
         <p class="faq-note">Enter all monetary inputs in the same selected currency and on the same per-piece basis. The calculator applies overhead and profit sequentially.</p>
       </div>
-    </details></div></section>
-<section class="hc-group" id="hc-materials" data-reveal><header class="hc-group-head"><div><span class="hc-eyebrow">04 / TOOL COLLECTION</span><h2>Materials & Trims</h2><p>Plan zipper, sewing thread, buttons and interlining requirements.</p></div><span class="hc-group-count">2 GUIDES</span></header><div class="hc-guide-list"><details class="faq-tool hc-guide" data-category="materials" id="faq-zipper">
-      <summary><span class="faq-tool-number">08</span><span><strong>Zipper Consumption Planner</strong><small>Finished zipper length, order quantity, wastage and estimated cost</small></span><span class="hc-guide-tag">Materials & Trims</span></summary>
+    </details>
+<details class="hc-guide" data-category="materials" id="faq-zipper">
+      <summary><span class="faq-tool-number">08</span><span><strong>Zipper Consumption Planner</strong><small>Finished zipper length, order quantity, wastage and estimated cost</small></span></summary>
       <div class="faq-tool-body">
         <h3>How to use it</h3><ol><li>Enter order information and total order quantity.</li><li>Choose Body / Neck Formula or Direct Measurement.</li><li>For formula mode, enter body length, front neck drop and high neck. For direct mode, enter the measured finished zipper length.</li><li>Enter shrinkage, zippers per garment and wastage. Add unit price if you want an estimated cost.</li><li>Review total zipper quantity, total length and estimated cost, then download the report if needed.</li></ol>
         <h3>Calculation reference</h3><div class="faq-formula"><strong>Body / Neck Formula method</strong><code>Base length = Body Length + High Neck − Front Neck Drop</code><strong>Direct Measurement method</strong><code>Base length = Direct measured length</code><code>Finished length (cm) = Base length (cm) × (1 − Shrinkage % ÷ 100)</code><code>Base quantity = Order Qty × Zippers per Garment</code><code>Total zipper quantity = CEILING(Base quantity × (1 + Wastage % ÷ 100))</code><code>Total length = Finished length per zipper × Total zipper quantity</code><code>Estimated cost = Total zipper quantity × Unit Price</code></div>
         <p class="faq-note">When the input unit is inches, the entered length is converted to centimetres internally. Shrinkage must be below 100%; wastage can be from 0% to 100%. Cost is estimated only when a unit price is entered.</p>
       </div>
     </details>
-<details class="faq-tool hc-guide" data-category="materials" id="faq-trims">
-      <summary><span class="faq-tool-number">09</span><span><strong>Trims Calculator</strong><small>Sewing thread, buttons and interlining</small></span><span class="hc-guide-tag">Materials & Trims</span></summary>
+<details class="hc-guide" data-category="materials" id="faq-trims">
+      <summary><span class="faq-tool-number">09</span><span><strong>Trims Calculator</strong><small>Sewing thread, buttons and interlining</small></span></summary>
       <div class="faq-tool-body">
         <h3>Choose a trims calculator</h3><p>Enter the order quantity, then select Thread, Button or Interlining. Each calculator has its own inputs and results.</p>
         <h3>Thread: how to use it</h3><p>Add sewing operations and enter the operation length, rows and the applicable ratio, or use the Actual method with sample and measured thread values. If using component split, enter the relevant component ratios. Enter wastage and review per-piece, per-dozen and order totals.</p>
@@ -365,36 +312,40 @@ body.dark-mode #page-faq.help-center{--hc-ink:#e5edf7;--hc-muted:#9aabc0;--hc-li
         <div class="faq-formula"><code>Net area/pc (m²) = Length × Width × Pieces ÷ 10,000</code><code>Final area/pc = Net area/pc × (1 + Wastage % ÷ 100)</code><code>Per dozen = Final area/pc × 12</code><code>Order area = Final area/pc × Order Qty</code></div>
         <p class="faq-note">Check the measurement units shown by each trims input before entering values. Thread output can be displayed in metres or yards. Button quantities are whole pieces; interlining results are area-based.</p>
       </div>
-    </details></div></section>
-<section class="hc-group" id="hc-conversion" data-reveal><header class="hc-group-head"><div><span class="hc-eyebrow">05 / TOOL COLLECTION</span><h2>Unit Conversion</h2><p>Convert common textile and measurement units accurately.</p></div><span class="hc-group-count">1 GUIDE</span></header><div class="hc-guide-list"><details class="faq-tool hc-guide" data-category="conversion" id="faq-converter">
-      <summary><span class="faq-tool-number">11</span><span><strong>Measurement &amp; Consumption Converter</strong><small>Length, weight, fabric, GSM, yarn count and other unit conversions</small></span><span class="hc-guide-tag">Unit Conversion</span></summary>
+    </details>
+<details class="hc-guide" data-category="conversion" id="faq-converter">
+      <summary><span class="faq-tool-number">11</span><span><strong>Measurement &amp; Consumption Converter</strong><small>Length, weight, fabric, GSM, yarn count and other unit conversions</small></span></summary>
       <div class="faq-tool-body">
         <h3>How to use it</h3><ol><li>Choose a conversion category in the quick converter.</li><li>Choose the From and To units.</li><li>Enter a value. The quick converter updates the result and displays the conversion equation.</li><li>For dedicated garment/fabric converters, enter the requested values such as kg, GSM, width or length.</li><li>Check the output unit beside every result before using it in another calculator.</li></ol>
         <h3>Selected calculation references</h3><div class="faq-formula"><code>Kg to metres = kg × 1,000 ÷ (GSM × Width in metres)</code><code>Metres to kg = Metres × GSM × Width in metres ÷ 1,000</code><code>Yards to kg = Yards × 0.9144 × GSM × Width in metres ÷ 1,000</code><code>Kg/dozen = Kg/pc × 12</code><code>Yards/dozen = Yards/pc × 12</code><code>Order base = Consumption per piece × Order Qty</code><code>Order total = Order base × (1 + Wastage % ÷ 100)</code></div>
         <p class="faq-note">The quick converter supports multiple categories, including area, length, mass, temperature, time, volume, speed and others. The displayed equation is the best reference for the selected quick conversion.</p>
       </div>
-    </details></div></section>
-        <div class="hc-empty" id="hc-empty" hidden><strong>No matching guides found</strong><p>Try another keyword or select a different category.</p><button type="button" id="hc-reset">Show all guides</button></div>
-      </div>
+    </details>
     </div>
+    <div class="help-empty" id="help-empty"><strong>No matching guides found</strong><span>Try another search word or select a different category.</span></div>
   </section>
 
-  <section class="hc-faq-section" aria-labelledby="hc-faq-title" data-reveal>
-    <div class="hc-section-intro"><span class="hc-eyebrow">TROUBLESHOOTING &amp; SUPPORT</span><h2 id="hc-faq-title">Common questions, clear answers.</h2><p>Quick help for common calculation and workspace issues.</p></div>
-    <div class="hc-faq-list"><details class="faq-question hc-question"><summary>Why is my result different from a manual calculation?</summary><p>Check the selected method, units, measurement allowances, order quantity, GSM, wastage, ratios and rounding. Make sure both calculations use the same inputs and assumptions. Some tools intentionally provide a preliminary or area-based estimate rather than a CAD marker result.</p></details>
+  <section class="help-section" aria-labelledby="help-faq-title">
+    <div class="help-section-head"><div><span class="help-label">QUICK ANSWERS</span><h2 id="help-faq-title">Frequently asked questions</h2><p>Answers to common questions about calculations, saved data and using results in production workflows.</p></div></div>
+    <div class="help-faq-grid" id="help-faq-list">
+      <details class="faq-question hc-question"><summary>Why is my result different from a manual calculation?</summary><p>Check the selected method, units, measurement allowances, order quantity, GSM, wastage, ratios and rounding. Make sure both calculations use the same inputs and assumptions. Some tools intentionally provide a preliminary or area-based estimate rather than a CAD marker result.</p></details>
 <details class="faq-question hc-question"><summary>Why does a result show a dash or validation warning?</summary><p>A required field may be blank, zero or outside the permitted range. Read the message shown by the calculator, complete the highlighted inputs and calculate again. Some calculators require a whole-number order quantity or a percentage total of exactly 100%.</p></details>
 <details class="faq-question hc-question"><summary>When should I include wastage?</summary><p>Enter the wastage allowance required by your approved factory or buyer method. Do not add wastage twice if your source consumption already includes it. Some tools apply wastage separately by component or fabric row.</p></details>
 <details class="faq-question hc-question"><summary>Can I change units after entering measurements?</summary><p>Use the unit controls provided by the calculator and check the displayed labels after changing units. Some calculators convert entered values internally or when the unit is changed. Always verify the values and labels before calculating.</p></details>
 <details class="faq-question hc-question"><summary>Are calculations saved automatically?</summary><p>Saving behaviour differs by tool. Some calculators provide recent-calculation controls; My Workspace stores its own notes, formulas, links and images locally in the current browser. Do not assume that every calculator is automatically saved or synchronized online.</p></details>
 <details class="faq-question hc-question"><summary>Will My Workspace sync to another computer?</summary><p>No. The current Workspace uses browser storage on the device where the items were created. Export a backup and import it on the other device if you need to transfer your items.</p></details>
 <details class="faq-question hc-question"><summary>Can I use the results as final production approval?</summary><p>No. Treat results as planning or estimation support. Confirm fabric consumption, costing and trims against approved patterns, markers, samples, supplier information and factory procedures before production or purchasing.</p></details>
-<details class="faq-question hc-question"><summary>How do I report a calculation issue or request help?</summary><p>Open Contact Us and include the calculator name, steps, units, input values and a screenshot. Do not send passwords, payment details or confidential buyer, supplier or factory information.</p><a class="info-action" href="/contact" data-footer-page="contact">Go to Contact Us →</a></details></div>
+<details class="faq-question hc-question"><summary>How do I report a calculation issue or request help?</summary><p>Open Contact Us and include the calculator name, steps, units, input values and a screenshot. Do not send passwords, payment details or confidential buyer, supplier or factory information.</p><a class="info-action" href="/contact" data-footer-page="contact">Go to Contact Us →</a></details>
+    </div>
   </section>
 
-  <section class="hc-contact-cta" data-reveal><div><span class="hc-eyebrow">STILL NEED HELP?</span><h2>We're here to help you move forward.</h2><p>Tell us which calculator you're using, what you entered and what result or issue you encountered.</p></div><a class="hc-btn hc-btn-primary" href="/contact">Contact &amp; Support <span aria-hidden="true">↗</span></a></section>
-  <p class="hc-footnote">A helpful reminder: Results depend on the accuracy of the information entered and the calculation method used. Review all important figures before production, purchasing or buyer submission.</p>
-</section></main>
-
+  <section class="help-contact">
+    <div><span class="help-label">NEED MORE HELP?</span><h2>Tell us what you need help with.</h2><p>Share the calculator name, the steps you followed and the issue you encountered. Avoid sending passwords or confidential buyer, supplier or factory information.</p></div>
+    <a class="help-action primary" href="/contact">Contact &amp; Support <span aria-hidden="true">↗</span></a>
+  </section>
+  <p class="help-disclaimer">Calculation results depend on the accuracy of the information entered and the method used. Verify important figures against approved patterns, markers, samples, supplier details and factory procedures before production or purchasing.</p>
+</section>
+</main>
 <div class="site-footer">
   <div class="footer-main">
     <div class="footer-brand">
@@ -443,7 +394,6 @@ body.dark-mode #page-faq.help-center{--hc-ink:#e5edf7;--hc-muted:#9aabc0;--hc-li
   </div>
   <div class="footer-bottom"><span>© 2026 Fabric Consumption. All rights reserved.</span><span class="footer-bottom-links"><a href="/privacy-policy" data-footer-page="privacy">Privacy</a><a href="/terms-of-use" data-footer-page="terms">Terms</a><a href="/disclaimer" data-footer-page="disclaimer">Disclaimer</a></span><button type="button" class="footer-top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top ↑</button></div>
 </div>
-
 <script>
 function copyFooterShareLink(button){
   const url="https://fabricconsumption.vercel.app/";
@@ -461,111 +411,52 @@ function copyFooterShareLink(button){
 }
 </script>
 <script src="/js/utils.js?v=20261119-info-pages-v1"></script>
-
-
-
-
-
-
-
-
-
-
-
-
-
 <script src="https://unpkg.com/lucide@latest"></script>
-
 <script src="/js/app-init.js?v=20261130-premium-icons-v2"></script>
-
-
-<script>
-(function () {
-  const form = document.querySelector('.contact-form');
-  if (!form) return;
-
-  const button = form.querySelector('.contact-submit-btn');
-  const status = form.querySelector('.contact-form-status');
-  const buttonLabel = button.innerHTML;
-
-  form.addEventListener('submit', async function (event) {
-    event.preventDefault();
-    if (!form.reportValidity() || button.disabled) return;
-
-    button.disabled = true;
-    button.innerHTML = 'Sending... <span aria-hidden="true">⏳</span>';
-    form.setAttribute('aria-busy', 'true');
-    status.textContent = 'Sending your feedback. Please wait...';
-    status.dataset.state = 'sending';
-
-    try {
-      const payload = Object.fromEntries(new FormData(form).entries());
-      const endpoint = form.action.replace('https://formsubmit.co/', 'https://formsubmit.co/ajax/');
-      const response = await fetch(endpoint, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        body: JSON.stringify(payload)
-      });
-      const result = await response.json();
-      const succeeded = result.success === true || result.success === 'true';
-
-      if (!response.ok || !succeeded) {
-        throw new Error(result.message || 'Your message could not be sent. Please try again.');
-      }
-
-      form.reset();
-      status.textContent = 'Thank you! Your feedback has been sent successfully.';
-      status.dataset.state = 'success';
-    } catch (error) {
-      status.textContent = error.message || 'Unable to send your message right now. Please try again.';
-      status.dataset.state = 'error';
-    } finally {
-      button.disabled = false;
-      button.innerHTML = buttonLabel;
-      form.removeAttribute('aria-busy');
-    }
-  });
-})();
-</script>
-
 <script id="help-center-interactions">
 (function(){
- const root=document.getElementById('page-faq');if(!root)return;
- const search=root.querySelector('#hc-search'),filters=Array.from(root.querySelectorAll('.hc-filter'));
- const guides=Array.from(root.querySelectorAll('.hc-guide')),groups=Array.from(root.querySelectorAll('.hc-group'));
- const questions=Array.from(root.querySelectorAll('.hc-question')),count=root.querySelector('#hc-result-count');
- const active=root.querySelector('#hc-active-filter'),empty=root.querySelector('#hc-empty');
+ const root=document.getElementById('page-faq');
+ if(!root)return;
+ const search=root.querySelector('#help-search-input');
+ const filters=Array.from(root.querySelectorAll('.help-filter'));
+ const guides=Array.from(root.querySelectorAll('.hc-guide'));
+ const questions=Array.from(root.querySelectorAll('.hc-question'));
+ const count=root.querySelector('#help-result-count');
+ const empty=root.querySelector('#help-empty');
  let category='all';
  function update(){
-  const term=(search.value||'').trim().toLocaleLowerCase();let visible=0;
+  const term=(search.value||'').trim().toLocaleLowerCase();
+  let visible=0;
   guides.forEach(item=>{
    const categoryMatch=category==='all'||item.dataset.category===category;
    const textMatch=!term||item.textContent.toLocaleLowerCase().includes(term);
-   const show=categoryMatch&&textMatch;item.hidden=!show;if(show)visible++;
+   const show=categoryMatch&&textMatch;
+   item.hidden=!show;
+   if(show)visible++;
   });
-  groups.forEach(group=>{group.hidden=!Array.from(group.querySelectorAll('.hc-guide')).some(item=>!item.hidden);});
-  questions.forEach(item=>{const show=!term||item.textContent.toLocaleLowerCase().includes(term);item.hidden=!show;});
-  const faqVisible=questions.filter(item=>!item.hidden).length;
-  count.textContent=visible+' '+(visible===1?'guide':'guides')+(term?' · '+faqVisible+' answers':'');
-  const activeButton=filters.find(button=>button.dataset.filter===category);
-  active.textContent=(activeButton?activeButton.querySelector('span').textContent:'All guides')+(term?' · Search: “'+term+'”':'');
-  empty.hidden=visible>0||faqVisible>0;
+  let faqVisible=0;
+  questions.forEach(item=>{
+   const show=!term||item.textContent.toLocaleLowerCase().includes(term);
+   item.hidden=!show;
+   if(show)faqVisible++;
+  });
+  count.textContent=visible+' '+(visible===1?'guide':'guides')+(term?' · '+faqVisible+' matching answers':' available');
+  empty.classList.toggle('show',visible===0);
  }
  filters.forEach(button=>button.addEventListener('click',()=>{
-  category=button.dataset.filter;filters.forEach(item=>item.classList.toggle('is-active',item===button));update();
+  category=button.dataset.category;
+  filters.forEach(item=>item.classList.toggle('active',item===button));
+  update();
  }));
  search.addEventListener('input',update);
- root.querySelector('#hc-reset').addEventListener('click',()=>{category='all';search.value='';filters.forEach(item=>item.classList.toggle('is-active',item.dataset.filter==='all'));update();});
- const motionReduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- const revealItems=root.querySelectorAll('[data-reveal]');
- if(!motionReduced&&'IntersectionObserver'in window){
-  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}}),{threshold:.08});
-  revealItems.forEach(item=>observer.observe(item));
- }else revealItems.forEach(item=>item.classList.add('is-visible'));
- root.querySelectorAll('.hc-guide,.hc-question').forEach(item=>item.addEventListener('toggle',()=>{}));
+ root.querySelectorAll('.hc-guide,.hc-question').forEach(item=>{
+  item.addEventListener('toggle',()=>{
+   if(item.open){
+    const siblings=Array.from(item.parentElement.querySelectorAll(':scope > details'));
+    siblings.forEach(sibling=>{if(sibling!==item)sibling.open=false;});
+   }
+  });
+ });
  update();
 })();
 </script>
