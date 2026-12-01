@@ -396,9 +396,9 @@ function ensureSiteFavicon(html) {
 
 
 function ensureStaticWebPageSchema(html, sourceFile) {
-  const title = extractMeta(html, /<title[^>]*>([\\s\\S]*?)<\\/title>/i);
-  const description = extractMeta(html, /<meta\\s+name=["']description["']\\s+content=["']([^"']*)["']/i);
-  const canonicalMatch = html.match(/<link\\b(?=[^>]*\\brel=["']canonical["'])[^>]*\\bhref=["']([^"']+)["'][^>]*>/i);
+  const title = extractMeta(html, /<title[^>]*>([\s\S]*?)<\/title>/i);
+  const description = extractMeta(html, /<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i);
+  const canonicalMatch = html.match(/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*\bhref=["']([^"']+)["'][^>]*>/i);
   const canonical = canonicalMatch ? canonicalMatch[1] : "";
   if (!title || !description || !canonical) {
     throw new Error("Missing title, description or canonical URL in " + sourceFile);
@@ -418,33 +418,33 @@ function ensureStaticWebPageSchema(html, sourceFile) {
   };
   const script = '<script type="application/ld+json" id="fc-static-page-schema">' +
     JSON.stringify(schema) + '</script>';
-  const existing = /<script\\b(?=[^>]*\\bid=["']fc-static-page-schema["'])[^>]*>[\\s\\S]*?<\\/script>/i;
+  const existing = /<script\b(?=[^>]*\bid=["']fc-static-page-schema["'])[^>]*>[\s\S]*?<\/script>/i;
   if (existing.test(html)) return html.replace(existing, script);
 
   const headClose = html.toLowerCase().indexOf("</head>");
   if (headClose < 0) throw new Error("Head close tag not found in " + sourceFile);
-  return html.slice(0, headClose) + script + "\\n" + html.slice(headClose);
+  return html.slice(0, headClose) + script + "\n" + html.slice(headClose);
 }
 
 function validateSeoDocument(html, sourceFile) {
-  const titleCount = (html.match(/<title\\b/gi) || []).length;
-  const canonicalCount = (html.match(/<link\\b(?=[^>]*\\brel=["']canonical["'])/gi) || []).length;
-  const h1Count = (html.match(/<h1\\b/gi) || []).length;
-  const description = html.match(/<meta\\s+name=["']description["']\\s+content=["']([^"']*)["']/i);
-  const canonical = html.match(/<link\\b(?=[^>]*\\brel=["']canonical["'])[^>]*\\bhref=["']([^"']+)["'][^>]*>/i);
+  const titleCount = (html.match(/<title\b/gi) || []).length;
+  const canonicalCount = (html.match(/<link\b(?=[^>]*\brel=["']canonical["'])/gi) || []).length;
+  const h1Count = (html.match(/<h1\b/gi) || []).length;
+  const description = html.match(/<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i);
+  const canonical = html.match(/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*\bhref=["']([^"']+)["'][^>]*>/i);
   if (titleCount !== 1 || canonicalCount !== 1 || h1Count !== 1 || !description || !description[1].trim() || !canonical) {
     throw new Error("SEO HTML validation failed in " + sourceFile +
       " (title=" + titleCount + ", description=" + Boolean(description) +
       ", canonical=" + canonicalCount + ", h1=" + h1Count + ")");
   }
-  if (!/^https:\\/\\//i.test(canonical[1])) {
+  if (!/^https:\/\/ /i.test(canonical[1].replace(/^https:\/\//i, "https:// "))) {
     throw new Error("Canonical URL must be absolute HTTPS in " + sourceFile);
   }
   if (canonical[1].includes("/Marker-Consumption")) {
     throw new Error("Legacy uppercase marker canonical found in " + sourceFile);
   }
 
-  const jsonLd = [...html.matchAll(/<script\\b(?=[^>]*\\btype=["']application\\/ld\\+json["'])[^>]*>([\\s\\S]*?)<\\/script>/gi)];
+  const jsonLd = [...html.matchAll(/<script\b(?=[^>]*\btype=["']application\/ld\+json["'])[^>]*>([\s\S]*?)<\/script>/gi)];
   for (const match of jsonLd) {
     try { JSON.parse(match[1]); }
     catch (error) { throw new Error("Invalid JSON-LD in " + sourceFile + ": " + error.message); }
@@ -455,7 +455,7 @@ function validateSeoDocument(html, sourceFile) {
 function validateSitemapAgainstCanonicalPages() {
   const sitemapPath = path.join(output, "sitemap.xml");
   const sitemap = fs.readFileSync(sitemapPath, "utf8");
-  const sitemapUrls = [...sitemap.matchAll(/<loc>\\s*([^<]+)\\s*<\\/loc>/gi)]
+  const sitemapUrls = [...sitemap.matchAll(/<loc>\s*([^<]+)\s*<\/loc>/gi)]
     .map(match => match[1].trim()).sort();
   const documents = [path.join(output, "home.html")];
   for (const folder of ["pages", "information"]) {
@@ -468,9 +468,9 @@ function validateSitemapAgainstCanonicalPages() {
   const canonicalUrls = [];
   for (const file of documents) {
     const html = fs.readFileSync(file, "utf8");
-    const robots = (html.match(/<meta\\s+name=["']robots["']\\s+content=["']([^"']*)["']/i) || [])[1] || "";
+    const robots = (html.match(/<meta\s+name=["']robots["']\s+content=["']([^"']*)["']/i) || [])[1] || "";
     if (/noindex/i.test(robots)) continue;
-    const canonical = html.match(/<link\\b(?=[^>]*\\brel=["']canonical["'])[^>]*\\bhref=["']([^"']+)["'][^>]*>/i);
+    const canonical = html.match(/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*\bhref=["']([^"']+)["'][^>]*>/i);
     if (!canonical) throw new Error("Canonical missing while validating sitemap: " + file);
     canonicalUrls.push(canonical[1]);
   }
