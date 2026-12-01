@@ -9527,3 +9527,32 @@ body > header .logo-image{
   border-color:#1877f2;
   color:#fff;
 }
+
+/* ========== SEO GUIDE CONTENT ========== */
+.seo-content{margin-top:24px}
+.seo-content .panel-title{
+  color:#0f172a;
+  font-size:15px;
+  letter-spacing:0;
+  text-transform:none;
+  margin-bottom:12px;
+}
+.seo-content h3{
+  margin:16px 0 6px;
+  color:#334155;
+  font-size:13px;
+  font-weight:700;
+}
+.seo-content p,.seo-content li{
+  color:#475569;
+  font-size:13px;
+  line-height:1.75;
+}
+.seo-content p+p{margin-top:10px}
+.seo-content ul{padding-left:20px;margin:8px 0 12px}
+.seo-content li+li{margin-top:4px}
+body.dark-mode .seo-content .panel-title,
+body.dark-mode .seo-content h3{color:#e2e8f0}
+body.dark-mode .seo-content p,
+body.dark-mode .seo-content li{color:#cbd5e1}
+
