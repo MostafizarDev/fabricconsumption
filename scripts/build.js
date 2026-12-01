@@ -534,7 +534,6 @@ for (const folder of folders) {
     html = ensureStaticWebPageSchema(html, `${folder}/${name}`);
     validateSeoDocument(html, `${folder}/${name}`);
     html = injectPageTransition(html);
-    if (folder === "pages" && expectedWorkspacePages[name]) html = injectEmbeddedWorkspace(html);
     fs.writeFileSync(outputFile, html, "utf8");
     processed++;
   }
