@@ -8,12 +8,22 @@
     },
     {
       "source": "/knit-price",
-      "destination": "/pricing-costing/knit-price",
+      "destination": "/pricing-costing",
       "permanent": true
     },
     {
       "source": "/fob-costing",
-      "destination": "/pricing-costing/fob-costing",
+      "destination": "/pricing-costing",
+      "permanent": true
+    },
+    {
+      "source": "/pricing-costing/knit-price",
+      "destination": "/pricing-costing",
+      "permanent": true
+    },
+    {
+      "source": "/pricing-costing/fob-costing",
+      "destination": "/pricing-costing",
       "permanent": true
     }
   ],
@@ -41,14 +51,6 @@
     {
       "source": "/pricing-costing",
       "destination": "/pages/pricing-costing.html"
-    },
-    {
-      "source": "/pricing-costing/knit-price",
-      "destination": "/pages/knit-fabric-cost.html"
-    },
-    {
-      "source": "/pricing-costing/fob-costing",
-      "destination": "/pages/fob-costing.html"
     },
     {
       "source": "/zipper",
