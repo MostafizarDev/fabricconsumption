@@ -79,7 +79,7 @@ html.fc-embedded-workspace main { padding-top: 0; }
     if (window.self === window.top || params.get('embed') !== '1') return;
     document.documentElement.classList.add('fc-embedded-workspace');
     var workspaceRoutes = {
-      '/Marker-Consumption': 'marker',
+      '/marker-consumption': 'marker',
       '/knit-garments': 'knit',
       '/knit-pant': 'knitpant',
       '/woven-shirt': 'woven',
@@ -137,7 +137,7 @@ function extractMeta(html, selector) {
 
 function buildWorkspaceShells() {
   const routeDefinitions = [
-    ['marker', '/Marker-Consumption', 'marker-consumption.html', 'marker'],
+    ['marker', '/marker-consumption', 'marker-consumption.html', 'marker'],
     ['knit', '/knit-garments', 'knit-garments.html', 'knit'],
     ['knitpant', '/knit-pant', 'knit-pant.html', 'knitpant'],
     ['woven', '/woven-shirt', 'woven-shirt.html', 'woven'],
@@ -394,6 +394,98 @@ function ensureSiteFavicon(html) {
   return html.replace(headMatch[0], headMatch[0] + "\n  " + faviconTag);
 }
 
+
+function ensureStaticWebPageSchema(html, sourceFile) {
+  const title = extractMeta(html, /<title[^>]*>([\\s\\S]*?)<\\/title>/i);
+  const description = extractMeta(html, /<meta\\s+name=["']description["']\\s+content=["']([^"']*)["']/i);
+  const canonicalMatch = html.match(/<link\\b(?=[^>]*\\brel=["']canonical["'])[^>]*\\bhref=["']([^"']+)["'][^>]*>/i);
+  const canonical = canonicalMatch ? canonicalMatch[1] : "";
+  if (!title || !description || !canonical) {
+    throw new Error("Missing title, description or canonical URL in " + sourceFile);
+  }
+
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": title,
+    "description": description,
+    "url": canonical,
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Fabric Consumption",
+      "url": "https://fabricconsumption.vercel.app/"
+    }
+  };
+  const script = '<script type="application/ld+json" id="fc-static-page-schema">' +
+    JSON.stringify(schema) + '</script>';
+  const existing = /<script\\b(?=[^>]*\\bid=["']fc-static-page-schema["'])[^>]*>[\\s\\S]*?<\\/script>/i;
+  if (existing.test(html)) return html.replace(existing, script);
+
+  const headClose = html.toLowerCase().indexOf("</head>");
+  if (headClose < 0) throw new Error("Head close tag not found in " + sourceFile);
+  return html.slice(0, headClose) + script + "\\n" + html.slice(headClose);
+}
+
+function validateSeoDocument(html, sourceFile) {
+  const titleCount = (html.match(/<title\\b/gi) || []).length;
+  const canonicalCount = (html.match(/<link\\b(?=[^>]*\\brel=["']canonical["'])/gi) || []).length;
+  const h1Count = (html.match(/<h1\\b/gi) || []).length;
+  const description = html.match(/<meta\\s+name=["']description["']\\s+content=["']([^"']*)["']/i);
+  const canonical = html.match(/<link\\b(?=[^>]*\\brel=["']canonical["'])[^>]*\\bhref=["']([^"']+)["'][^>]*>/i);
+  if (titleCount !== 1 || canonicalCount !== 1 || h1Count !== 1 || !description || !description[1].trim() || !canonical) {
+    throw new Error("SEO HTML validation failed in " + sourceFile +
+      " (title=" + titleCount + ", description=" + Boolean(description) +
+      ", canonical=" + canonicalCount + ", h1=" + h1Count + ")");
+  }
+  if (!/^https:\\/\\//i.test(canonical[1])) {
+    throw new Error("Canonical URL must be absolute HTTPS in " + sourceFile);
+  }
+  if (canonical[1].includes("/Marker-Consumption")) {
+    throw new Error("Legacy uppercase marker canonical found in " + sourceFile);
+  }
+
+  const jsonLd = [...html.matchAll(/<script\\b(?=[^>]*\\btype=["']application\\/ld\\+json["'])[^>]*>([\\s\\S]*?)<\\/script>/gi)];
+  for (const match of jsonLd) {
+    try { JSON.parse(match[1]); }
+    catch (error) { throw new Error("Invalid JSON-LD in " + sourceFile + ": " + error.message); }
+  }
+  if (!jsonLd.length) throw new Error("Missing structured data in " + sourceFile);
+}
+
+function validateSitemapAgainstCanonicalPages() {
+  const sitemapPath = path.join(output, "sitemap.xml");
+  const sitemap = fs.readFileSync(sitemapPath, "utf8");
+  const sitemapUrls = [...sitemap.matchAll(/<loc>\\s*([^<]+)\\s*<\\/loc>/gi)]
+    .map(match => match[1].trim()).sort();
+  const documents = [path.join(output, "home.html")];
+  for (const folder of ["pages", "information"]) {
+    const directory = path.join(output, folder);
+    for (const name of fs.readdirSync(directory)) {
+      if (name.endsWith(".html")) documents.push(path.join(directory, name));
+    }
+  }
+
+  const canonicalUrls = [];
+  for (const file of documents) {
+    const html = fs.readFileSync(file, "utf8");
+    const robots = (html.match(/<meta\\s+name=["']robots["']\\s+content=["']([^"']*)["']/i) || [])[1] || "";
+    if (/noindex/i.test(robots)) continue;
+    const canonical = html.match(/<link\\b(?=[^>]*\\brel=["']canonical["'])[^>]*\\bhref=["']([^"']+)["'][^>]*>/i);
+    if (!canonical) throw new Error("Canonical missing while validating sitemap: " + file);
+    canonicalUrls.push(canonical[1]);
+  }
+
+  const expected = [...new Set(canonicalUrls)].sort();
+  if (JSON.stringify(sitemapUrls) !== JSON.stringify(expected)) {
+    throw new Error("Sitemap and indexable canonical URLs are out of sync. Sitemap=" +
+      sitemapUrls.length + ", canonical pages=" + expected.length);
+  }
+  const robotsTxt = fs.readFileSync(path.join(output, "robots.txt"), "utf8");
+  if (!robotsTxt.includes("https://fabricconsumption.vercel.app/sitemap.xml")) {
+    throw new Error("robots.txt does not reference the canonical sitemap URL");
+  }
+}
+
 const folders = ["pages", "information"];
 let processed = 0;
 for (const folder of folders) {
@@ -439,6 +531,8 @@ for (const folder of folders) {
 
     html = html.replace(/\/css\/style\.css\?v=[^"' ]+/g, "/css/style.css?v=20261130-booking-svg-visible-v8");
     html = ensureSiteFavicon(html);
+    html = ensureStaticWebPageSchema(html, `${folder}/${name}`);
+    validateSeoDocument(html, `${folder}/${name}`);
     html = injectPageTransition(html);
     if (folder === "pages" && expectedWorkspacePages[name]) html = injectEmbeddedWorkspace(html);
     fs.writeFileSync(outputFile, html, "utf8");
@@ -447,12 +541,17 @@ for (const folder of folders) {
 }
 const homeFile = path.join(output, "home.html");
 if (fs.existsSync(homeFile)) {
-  const homeHtml = injectPageTransition(ensureSiteFavicon(fs.readFileSync(homeFile, "utf8")));
+  let homeHtml = ensureSiteFavicon(fs.readFileSync(homeFile, "utf8"));
+  homeHtml = ensureStaticWebPageSchema(homeHtml, "home.html");
+  validateSeoDocument(homeHtml, "home.html");
+  homeHtml = injectPageTransition(homeHtml);
   fs.writeFileSync(homeFile, homeHtml, "utf8");
 }
 
-const workspaceShellCount = buildWorkspaceShells();
+// Public calculator routes now rewrite directly to these complete HTML documents.
+// This keeps page content, headings, metadata and structured data in the initial response.
 if (processed !== 19) {
   throw new Error(`Expected 19 workspace/information pages; built ${processed}`);
 }
-console.log(`Built ${processed} pages and ${workspaceShellCount} persistent workspace shells.`);
+validateSitemapAgainstCanonicalPages();
+console.log(`Built ${processed} workspace/information pages with SEO HTML validation.`);
