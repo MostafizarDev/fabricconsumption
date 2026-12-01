@@ -53,7 +53,15 @@
 
   function getShareData() {
     const canonical = document.querySelector('link[rel="canonical"]');
-    const url = canonical && canonical.href ? canonical.href : window.location.href.split("#")[0];
+    const currentUrl = new URL(window.location.href);
+    currentUrl.hash = "";
+    // During Vercel Preview testing, share the preview deployment itself so
+    // WhatsApp/Facebook can read the draft branch's OG metadata. On production,
+    // keep sharing the canonical public URL.
+    const isPreviewDeployment = window.location.origin !== SITE_ORIGIN;
+    const url = isPreviewDeployment
+      ? currentUrl.href
+      : (canonical && canonical.href ? canonical.href : currentUrl.href);
     const title = document.title || "Fabric Consumption – Garment Calculator Suite";
     const descriptionMeta = document.querySelector('meta[name="description"]');
     const description = descriptionMeta ? descriptionMeta.content : "Practical garment and textile calculators from Fabric Consumption.";
