@@ -47,7 +47,7 @@ function inchToCm(inch) {
 
 // ========== URL ROUTING (WEB + FUTURE MOBILE APP FRIENDLY) ==========
 const FC_PAGE_ROUTES = {
-    marker: '/Marker-Consumption',
+    marker: '/marker-consumption',
     pricing: '/pricing-costing',
     knit: '/knit-garments',
     knitpant: '/knit-pant',
@@ -115,7 +115,7 @@ const FC_SEO_PAGES = {
     marker: {
         title: 'Garment Marker Consumption Calculator | Fabric Consumption',
         description: 'Calculate garment marker fabric consumption using marker dimensions, fabric width, GSM, length and wastage. Prepare clear fabric consumption summaries.',
-        canonical: '/Marker-Consumption'
+        canonical: '/marker-consumption'
     },
     pricing: {
         title: 'Garment Pricing & Costing Calculators | Fabric Consumption',
@@ -232,7 +232,7 @@ function updatePageSEO(pageId) {
     fcSetMeta('meta[property="og:title"]', 'property', 'og:title', seo.title);
     fcSetMeta('meta[property="og:description"]', 'property', 'og:description', seo.description);
     fcSetMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
-    fcSetMeta('meta[property="og:image"]', 'property', 'og:image', 'https://fabricconsumption.vercel.app/favicon.svg');
+    fcSetMeta('meta[property="og:image"]', 'property', 'og:image', 'https://fabricconsumption.vercel.app/image/fabricconsumption.svg');
     fcSetMeta('meta[name="twitter:card"]', 'name', 'twitter:card', 'summary');
     fcSetMeta('meta[name="twitter:title"]', 'name', 'twitter:title', seo.title);
     fcSetMeta('meta[name="twitter:description"]', 'name', 'twitter:description', seo.description);
