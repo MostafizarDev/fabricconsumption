@@ -205,6 +205,54 @@ function ensureStaticWebPageSchema(html, sourceFile) {
   return html.slice(0, headClose) + script + "\n" + html.slice(headClose);
 }
 
+function getMetaContent(html, key, attribute) {
+  const tags = [...html.matchAll(/<meta\b[^>]*>/gi)];
+  const tag = tags.map(match => match[0]).find(value => {
+    const attr = value.match(new RegExp("\\b" + attribute + "=[\"']([^\"']+)[\"']", "i"));
+    return attr && attr[1] === key;
+  });
+  if (!tag) return "";
+  const match = tag.match(/\bcontent=["']([^"']*)["']/i);
+  return match ? match[1].trim() : "";
+}
+
+function upsertMeta(html, attribute, key, value) {
+  const tags = [...html.matchAll(/<meta\b[^>]*>/gi)];
+  const existing = tags.find(match => {
+    const attr = match[0].match(new RegExp("\\b" + attribute + "=[\"']([^\"']+)['\"]", "i"));
+    return attr && attr[1] === key;
+  });
+  const safe = String(value).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+  const replacement = '<meta ' + attribute + '="' + key + '" content="' + safe + '">';
+  return existing ? html.slice(0, existing.index) + replacement + html.slice(existing.index + existing[0].length) : html.replace(/<\/head>/i, replacement + "\n</head>");
+}
+
+function ensureSocialMetadata(html, sourceFile) {
+  const canonical = (html.match(/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*\bhref=["']([^"']+)["']/i) || [])[1] || "";
+  const title = getMetaContent(html, "og:title", "property") || (html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || "";
+  const description = getMetaContent(html, "og:description", "property") || getMetaContent(html, "description", "name");
+  let image = getMetaContent(html, "og:image", "property");
+  if (image.endsWith("/favicon.svg") || !image) image = "https://fabricconsumption.vercel.app/image/social/og-home.jpg";
+  if (!canonical || !title.trim() || !description.trim()) throw new Error("Cannot create social metadata without canonical, title and description in " + sourceFile);
+  html = upsertMeta(html, "property", "og:url", canonical);
+  html = upsertMeta(html, "property", "og:image", image);
+  html = upsertMeta(html, "property", "og:image:alt", title.replace(/&amp;/g, "&") + " social preview");
+  html = upsertMeta(html, "property", "og:image:type", "image/jpeg");
+  html = upsertMeta(html, "name", "twitter:card", "summary_large_image");
+  html = upsertMeta(html, "name", "twitter:image", image);
+  html = upsertMeta(html, "name", "twitter:title", title);
+  html = upsertMeta(html, "name", "twitter:description", description);
+  if (getMetaContent(html, "og:url", "property") !== canonical) throw new Error("OG URL does not match canonical in " + sourceFile);
+  if (getMetaContent(html, "twitter:image", "name") !== image || getMetaContent(html, "twitter:card", "name") !== "summary_large_image") throw new Error("Twitter preview metadata mismatch in " + sourceFile);
+  if (!/^https:\/\/fabricconsumption\.vercel\.app\/image\/social\/[^?#]+\.jpg$/i.test(image)) throw new Error("Social image must be an absolute JPG under /image/social/ in " + sourceFile);
+  const relative = image.replace("https://fabricconsumption.vercel.app/", "");
+  const imagePath = path.join(output, relative);
+  if (!fs.existsSync(imagePath)) throw new Error("Social image missing from build output: " + relative + " (" + sourceFile + ")");
+  const bytes = fs.readFileSync(imagePath);
+  if (bytes.length < 4 || bytes[0] !== 0xff || bytes[1] !== 0xd8 || bytes[2] !== 0xff) throw new Error("Social image is not a valid JPEG: " + relative + " (" + sourceFile + ")");
+  return html;
+}
+
 function validateSeoDocument(html, sourceFile) {
   const head = (html.match(/<head\b[\s\S]*?<\/head>/i) || [""])[0];
   const titleCount = (head.match(/<title\b/gi) || []).length;
@@ -313,6 +361,7 @@ for (const folder of folders) {
     html = ensureSiteFavicon(html);
     html = ensureStaticWebPageSchema(html, `${folder}/${name}`);
     validateSeoDocument(html, `${folder}/${name}`);
+    html = ensureSocialMetadata(html, `${folder}/${name}`);
     html = injectPageTransition(html);
     fs.writeFileSync(outputFile, html, "utf8");
     processed++;
@@ -322,7 +371,9 @@ const homeFile = path.join(output, "home.html");
 if (fs.existsSync(homeFile)) {
   let homeHtml = ensureSiteFavicon(fs.readFileSync(homeFile, "utf8"));
   homeHtml = ensureStaticWebPageSchema(homeHtml, "home.html");
+  homeHtml = homeHtml.split("<title>design</title>").join("");
   validateSeoDocument(homeHtml, "home.html");
+  homeHtml = ensureSocialMetadata(homeHtml, "home.html");
   homeHtml = injectPageTransition(homeHtml);
   fs.writeFileSync(homeFile, homeHtml, "utf8");
 }
