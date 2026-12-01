@@ -437,7 +437,7 @@ function validateSeoDocument(html, sourceFile) {
       " (title=" + titleCount + ", description=" + Boolean(description) +
       ", canonical=" + canonicalCount + ", h1=" + h1Count + ")");
   }
-  if (!/^https:\/\/ /i.test(canonical[1].replace(/^https:\/\//i, "https:// "))) {
+  if (!canonical[1].startsWith("https://")) {
     throw new Error("Canonical URL must be absolute HTTPS in " + sourceFile);
   }
   if (canonical[1].includes("/Marker-Consumption")) {
