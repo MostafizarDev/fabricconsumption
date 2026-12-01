@@ -9555,3 +9555,89 @@ body.dark-mode .seo-guide h3{color:#e2e8f0}
 body.dark-mode .seo-guide a{color:#7dd3fc}
 @media(max-width:760px){.seo-guide{margin:24px auto 30px;padding:22px}}
 @media(max-width:520px){.seo-guide{margin:20px auto 26px;padding:18px 16px;border-radius:12px}.seo-guide h2{font-size:19px}.seo-guide h3{font-size:14px}.seo-guide p,.seo-guide li{font-size:12.5px}}
+
+
+/* SEO guide visual hierarchy and compact help links */
+.seo-guide .seo-guide-title,
+.seo-guide .seo-guide-subtitle{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.seo-guide .seo-guide-title{gap:11px;margin-bottom:14px}
+.seo-guide .seo-guide-subtitle{gap:8px}
+.seo-guide .seo-guide-icon{
+  display:inline-block;
+  flex:0 0 21px;
+  width:21px;
+  height:21px;
+  color:#0284c7;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.7;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.seo-guide .seo-guide-title .seo-guide-icon{
+  flex-basis:27px;
+  width:27px;
+  height:27px;
+  padding:5px;
+  border-radius:8px;
+  background:#e0f2fe;
+}
+.seo-guide .seo-guide-subtitle .seo-guide-icon{
+  flex-basis:18px;
+  width:18px;
+  height:18px;
+}
+.seo-guide h4{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin:16px 0 6px;
+  color:#172b45;
+  font-size:14px;
+  line-height:1.5;
+  font-weight:750;
+}
+.seo-guide h4::before{
+  content:"";
+  display:inline-block;
+  flex:0 0 7px;
+  width:7px;
+  height:7px;
+  border:2px solid #0284c7;
+  border-radius:2px;
+  transform:rotate(45deg);
+}
+.seo-guide .seo-guide-link{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  margin-top:2px;
+  font-size:12px;
+  line-height:1.4;
+  font-weight:650;
+}
+.seo-guide .seo-guide-link svg{
+  display:inline-block;
+  width:13px;
+  height:13px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  transition:transform .18s ease;
+}
+.seo-guide .seo-guide-link:hover svg{transform:translate(2px,-2px)}
+body.dark-mode .seo-guide .seo-guide-title .seo-guide-icon{background:#17324a;color:#7dd3fc}
+body.dark-mode .seo-guide .seo-guide-icon{color:#7dd3fc}
+body.dark-mode .seo-guide h4{color:#e2e8f0}
+body.dark-mode .seo-guide h4::before{border-color:#7dd3fc}
+@media(max-width:520px){
+  .seo-guide .seo-guide-title{gap:8px}
+  .seo-guide .seo-guide-title .seo-guide-icon{flex-basis:25px;width:25px;height:25px}
+  .seo-guide .seo-guide-subtitle{gap:7px}
+}
