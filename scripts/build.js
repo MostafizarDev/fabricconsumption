@@ -206,7 +206,8 @@ function ensureStaticWebPageSchema(html, sourceFile) {
 }
 
 function validateSeoDocument(html, sourceFile) {
-  const titleCount = (html.match(/<title\b/gi) || []).length;
+  const head = (html.match(/<head\b[\s\S]*?<\/head>/i) || [""])[0];
+  const titleCount = (head.match(/<title\b/gi) || []).length;
   const canonicalCount = (html.match(/<link\b(?=[^>]*\brel=["']canonical["'])/gi) || []).length;
   const h1Count = (html.match(/<h1\b/gi) || []).length;
   const description = html.match(/<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i);
