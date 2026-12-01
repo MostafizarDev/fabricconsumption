@@ -64,230 +64,9 @@ function replaceFooterBlock(html, replacement, sourceFile) {
 }
 
 
-function injectEmbeddedWorkspace(html) {
-  const embedStyle = `<style id="fc-embedded-workspace-style">
-html.fc-embedded-workspace, html.fc-embedded-workspace body { min-height: 100%; height: auto; }
-html.fc-embedded-workspace body { overflow-x: hidden; overflow-y: auto; }
-html.fc-embedded-workspace body > header,
-html.fc-embedded-workspace .tab-bar { display: none !important; }
-html.fc-embedded-workspace main { padding-top: 0; }
-</style>`;
-  const embedScript = `<script id="fc-embedded-workspace-init">
-(function () {
-  try {
-    var params = new URLSearchParams(window.location.search);
-    if (window.self === window.top || params.get('embed') !== '1') return;
-    document.documentElement.classList.add('fc-embedded-workspace');
-    var workspaceRoutes = {
-      '/Marker-Consumption': 'marker',
-      '/knit-garments': 'knit',
-      '/knit-pant': 'knitpant',
-      '/woven-shirt': 'woven',
-      '/booking-sheet': 'booking',
-      '/pricing-costing': 'pricing',
-      '/pricing-costing/knit-price': 'knitprice',
-      '/pricing-costing/fob-costing': 'fob',
-      '/zipper': 'zipper',
-      '/trims': 'trims',
-      '/size-ratio': 'sizeratio',
-      '/converter': 'converter',
-      '/my-formulas': 'myformulas'
-    };
-    var standaloneRoutes = new Set([
-      '/', '/about', '/contact', '/privacy-policy',
-      '/terms-of-use', '/disclaimer', '/faq'
-    ]);
-    document.addEventListener('click', function (event) {
-      var link = event.target.closest && event.target.closest('a[href]');
-      if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      var target;
-      try { target = new URL(link.href, window.location.href); } catch (error) { return; }
-      if (target.origin !== window.location.origin) return;
-      if (workspaceRoutes[target.pathname]) {
-        event.preventDefault();
-        window.parent.postMessage({ type: 'fc-workspace-route', pageId: workspaceRoutes[target.pathname] }, window.location.origin);
-        return;
-      }
-      if (standaloneRoutes.has(target.pathname)) {
-        event.preventDefault();
-        window.parent.location.assign(target.href);
-      }
-    });
-    window.addEventListener('message', function (event) {
-      if (event.origin !== window.location.origin || !event.data) return;
-      if (event.data.type === 'fc-theme') {
-        var dark = event.data.theme === 'dark';
-        document.documentElement.classList.toggle('dark-mode', dark);
-        document.body.classList.toggle('dark-mode', dark);
-        try { localStorage.setItem('fc-theme', dark ? 'dark' : 'light'); } catch (error) {}
-      }
-    });
-  } catch (error) {}
-})();
-</script>`;
-  const headEnd = html.toLowerCase().indexOf('</head>');
-  if (headEnd < 0) throw new Error('Head close tag not found for embedded workspace');
-  return html.slice(0, headEnd) + embedStyle + '\n' + embedScript + '\n' + html.slice(headEnd);
-}
-
 function extractMeta(html, selector) {
   const match = html.match(selector);
   return match ? match[1].replace(/&amp;/g, '&').replace(/&quot;/g, '"') : '';
-}
-
-function buildWorkspaceShells() {
-  const routeDefinitions = [
-    ['marker', '/Marker-Consumption', 'marker-consumption.html', 'marker'],
-    ['knit', '/knit-garments', 'knit-garments.html', 'knit'],
-    ['knitpant', '/knit-pant', 'knit-pant.html', 'knitpant'],
-    ['woven', '/woven-shirt', 'woven-shirt.html', 'woven'],
-    ['booking', '/booking-sheet', 'booking-sheet.html', 'booking'],
-    ['pricing', '/pricing-costing', 'pricing-costing.html', 'pricing'],
-    ['knitprice', '/pricing-costing/knit-price', 'pricing-costing.html', 'knitprice', 'knit-fabric-cost.html'],
-    ['fob', '/pricing-costing/fob-costing', 'pricing-costing.html', 'fob', 'fob-costing.html'],
-    ['zipper', '/zipper', 'zipper.html', 'zipper'],
-    ['trims', '/trims', 'trims.html', 'trims'],
-    ['sizeratio', '/size-ratio', 'size-ratio.html', 'sizeratio'],
-    ['converter', '/converter', 'unit-converter.html', 'converter'],
-    ['myformulas', '/my-formulas', 'my-workspace.html', 'myformulas']
-  ];
-  const source = fs.readFileSync(path.join(output, 'pages/knit-garments.html'), 'utf8');
-  const navMatch = source.match(/<nav\b[^>]*class=["'][^"']*\btab-bar\b[^"']*["'][^>]*>[\s\S]*?<\/nav>/i);
-  if (!navMatch) throw new Error('Workspace navigation not found for persistent shell');
-  const navMarkup = navMatch[0];
-  const workspaceDir = path.join(output, 'workspace');
-  fs.mkdirSync(workspaceDir, { recursive: true });
-
-  const metadata = {};
-  for (const [id, route, file, pageId, seoFile = file] of routeDefinitions) {
-    const pageHtml = fs.readFileSync(path.join(output, 'pages', seoFile), 'utf8');
-    const headMatch = pageHtml.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i);
-    if (!headMatch) throw new Error('Page head not found for ' + file);
-    const title = extractMeta(pageHtml, /<title[^>]*>([\s\S]*?)<\/title>/i);
-    const description = extractMeta(pageHtml, /<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i);
-    metadata[id] = { route, title, description, file, pageId };
-  }
-
-  for (const [id, route, file, pageId, seoFile = file] of routeDefinitions) {
-    const pageHtml = fs.readFileSync(path.join(output, 'pages', seoFile), 'utf8');
-    const head = pageHtml.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)[1];
-    let nav = navMarkup.replace(/\sclass=["']tab-btn active["']/g, ' class="tab-btn"');
-    const navPageId = ['knitprice', 'fob'].includes(pageId) ? 'pricing' : pageId;
-    nav = nav.replace(new RegExp('<button class="tab-btn"(?=[^>]*data-page="' + navPageId + '")'), '<button class="tab-btn active"');
-    const config = JSON.stringify(metadata);
-    const shellScript = `<script id="fc-workspace-navigation">
-(function () {
-  var routes = ${config};
-  var currentId = ${JSON.stringify(id)};
-  var frame = document.getElementById('workspace-content');
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
-  var themeButton = document.getElementById('theme-toggle');
-
-  function setActive(pageId) {
-    var navId = pageId === 'knitprice' || pageId === 'fob' ? 'pricing' : pageId;
-    tabs.forEach(function (tab) {
-      var active = tab.getAttribute('data-page') === navId;
-      tab.classList.toggle('active', active);
-      tab.setAttribute('aria-current', active ? 'page' : 'false');
-    });
-  }
-
-  function applyTheme(dark, notifyFrame) {
-    document.documentElement.classList.toggle('dark-mode', dark);
-    document.body.classList.toggle('dark-mode', dark);
-    try { localStorage.setItem('fc-theme', dark ? 'dark' : 'light'); } catch (error) {}
-    if (themeButton) {
-      themeButton.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
-      themeButton.setAttribute('title', dark ? 'Switch to light mode' : 'Switch to dark mode');
-      themeButton.innerHTML = dark
-        ? '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>'
-        : '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.7 8.7 0 1 0 20.2 15.4Z"/></svg>';
-    }
-    if (notifyFrame && frame.contentWindow) {
-      frame.contentWindow.postMessage({ type: 'fc-theme', theme: dark ? 'dark' : 'light' }, window.location.origin);
-    }
-  }
-
-  function updateMetadata(item) {
-    if (!item) return;
-    document.title = item.title;
-    var description = document.querySelector('meta[name="description"]');
-    if (description) description.setAttribute('content', item.description);
-    var canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.setAttribute('href', 'https://fabricconsumption.vercel.app' + item.route);
-    var ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', item.title);
-    var ogDescription = document.querySelector('meta[property="og:description"]');
-    if (ogDescription) ogDescription.setAttribute('content', item.description);
-    var ogUrl = document.querySelector('meta[property="og:url"]');
-    if (ogUrl) ogUrl.setAttribute('content', 'https://fabricconsumption.vercel.app' + item.route);
-  }
-
-  function loadPage(pageId, pushState) {
-    var item = routes[pageId];
-    if (!item) return;
-    currentId = pageId;
-    if (pushState && window.location.pathname !== item.route) {
-      window.history.pushState({ workspacePage: pageId }, '', item.route);
-    }
-    setActive(pageId);
-    updateMetadata(item);
-    frame.src = '/pages/' + item.file + '?embed=1&page=' + encodeURIComponent(item.pageId);
-  }
-
-  tabs.forEach(function (tab) {
-    tab.addEventListener('click', function () {
-      var pageId = this.getAttribute('data-page');
-      if (pageId && routes[pageId]) loadPage(pageId, true);
-    });
-  });
-
-  window.addEventListener('popstate', function () {
-    var match = Object.keys(routes).find(function (key) { return routes[key].route === window.location.pathname; });
-    if (match) loadPage(match, false);
-  });
-
-  window.addEventListener('message', function (event) {
-    if (event.origin !== window.location.origin || !event.data || event.data.type !== 'fc-workspace-route') return;
-    var pageId = event.data.pageId;
-    var item = routes[pageId];
-    if (!item) return;
-    loadPage(pageId, true);
-  });
-
-  if (themeButton) themeButton.addEventListener('click', function () {
-    applyTheme(!document.documentElement.classList.contains('dark-mode'), true);
-  });
-  frame.addEventListener('load', function () {
-    applyTheme(document.documentElement.classList.contains('dark-mode'), true);
-  });
-
-  var savedTheme = null;
-  try { savedTheme = localStorage.getItem('fc-theme'); } catch (error) {}
-  var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-  applyTheme(savedTheme ? savedTheme === 'dark' : prefersDark, false);
-  setActive(currentId);
-  frame.src = '/pages/' + routes[currentId].file + '?embed=1&page=' + encodeURIComponent(routes[currentId].pageId);
-})();
-</script>`;
-    const shellCss = `<style id="fc-workspace-shell-style">
-html, body { width:100%; height:100%; min-height:100%; margin:0; overflow:hidden; }
-body.fc-workspace-shell { display:flex; flex-direction:column; }
-body.fc-workspace-shell > header { flex:0 0 68px; position:relative; top:auto; }
-body.fc-workspace-shell > .tab-bar { flex:0 0 auto; position:relative; top:auto; z-index:10; }
-.fc-workspace-frame { flex:1 1 auto; min-height:0; width:100%; overflow:hidden; }
-.fc-workspace-frame iframe { display:block; width:100%; height:100%; min-height:0; border:0; background:transparent; }
-@media (max-width:600px) {
-  body.fc-workspace-shell > header { flex-basis:60px; }
-}
-</style>`;
-    const shell = '<!DOCTYPE html>\n<html lang="en">\n<head>' + head + shellCss + '</head>\n<body class="fc-workspace-shell">' +
-      header + nav + '<div class="fc-workspace-frame"><iframe id="workspace-content" title="Garment calculator workspace" loading="eager"></iframe></div>' +
-      shellScript + '</body>\n</html>';
-    const slug = route.replace(/^\//, '').replace(/[^a-z0-9]+/gi, '-') || 'home';
-    fs.writeFileSync(path.join(workspaceDir, slug + '.html'), shell, 'utf8');
-  }
-  return routeDefinitions.length;
 }
 
 function injectPageTransition(html) {
@@ -394,6 +173,99 @@ function ensureSiteFavicon(html) {
   return html.replace(headMatch[0], headMatch[0] + "\n  " + faviconTag);
 }
 
+
+function ensureStaticWebPageSchema(html, sourceFile) {
+  const title = extractMeta(html, /<title[^>]*>([\s\S]*?)<\/title>/i);
+  const description = extractMeta(html, /<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i);
+  const canonicalMatch = html.match(/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*\bhref=["']([^"']+)["'][^>]*>/i);
+  const canonical = canonicalMatch ? canonicalMatch[1] : "";
+  if (!title || !description || !canonical) {
+    throw new Error("Missing title, description or canonical URL in " + sourceFile);
+  }
+
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": title,
+    "description": description,
+    "url": canonical,
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Fabric Consumption",
+      "url": "https://fabricconsumption.vercel.app/"
+    }
+  };
+  const script = '<script type="application/ld+json" id="fc-static-page-schema">' +
+    JSON.stringify(schema) + '</script>';
+  const existing = /<script\b(?=[^>]*\bid=["']fc-static-page-schema["'])[^>]*>[\s\S]*?<\/script>/i;
+  if (existing.test(html)) return html.replace(existing, script);
+
+  const headClose = html.toLowerCase().indexOf("</head>");
+  if (headClose < 0) throw new Error("Head close tag not found in " + sourceFile);
+  return html.slice(0, headClose) + script + "\n" + html.slice(headClose);
+}
+
+function validateSeoDocument(html, sourceFile) {
+  const head = (html.match(/<head\b[\s\S]*?<\/head>/i) || [""])[0];
+  const titleCount = (head.match(/<title\b/gi) || []).length;
+  const canonicalCount = (html.match(/<link\b(?=[^>]*\brel=["']canonical["'])/gi) || []).length;
+  const h1Count = (html.match(/<h1\b/gi) || []).length;
+  const description = html.match(/<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i);
+  const canonical = html.match(/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*\bhref=["']([^"']+)["'][^>]*>/i);
+  if (titleCount !== 1 || canonicalCount !== 1 || h1Count !== 1 || !description || !description[1].trim() || !canonical) {
+    throw new Error("SEO HTML validation failed in " + sourceFile +
+      " (title=" + titleCount + ", description=" + Boolean(description) +
+      ", canonical=" + canonicalCount + ", h1=" + h1Count + ")");
+  }
+  if (!canonical[1].startsWith("https://")) {
+    throw new Error("Canonical URL must be absolute HTTPS in " + sourceFile);
+  }
+  if (canonical[1].includes("/Marker-Consumption")) {
+    throw new Error("Legacy uppercase marker canonical found in " + sourceFile);
+  }
+
+  const jsonLd = [...html.matchAll(/<script\b(?=[^>]*\btype=["']application\/ld\+json["'])[^>]*>([\s\S]*?)<\/script>/gi)];
+  for (const match of jsonLd) {
+    try { JSON.parse(match[1]); }
+    catch (error) { throw new Error("Invalid JSON-LD in " + sourceFile + ": " + error.message); }
+  }
+  if (!jsonLd.length) throw new Error("Missing structured data in " + sourceFile);
+}
+
+function validateSitemapAgainstCanonicalPages() {
+  const sitemapPath = path.join(output, "sitemap.xml");
+  const sitemap = fs.readFileSync(sitemapPath, "utf8");
+  const sitemapUrls = [...sitemap.matchAll(/<loc>\s*([^<]+)\s*<\/loc>/gi)]
+    .map(match => match[1].trim()).sort();
+  const documents = [path.join(output, "home.html")];
+  for (const folder of ["pages", "information"]) {
+    const directory = path.join(output, folder);
+    for (const name of fs.readdirSync(directory)) {
+      if (name.endsWith(".html")) documents.push(path.join(directory, name));
+    }
+  }
+
+  const canonicalUrls = [];
+  for (const file of documents) {
+    const html = fs.readFileSync(file, "utf8");
+    const robots = (html.match(/<meta\s+name=["']robots["']\s+content=["']([^"']*)["']/i) || [])[1] || "";
+    if (/noindex/i.test(robots)) continue;
+    const canonical = html.match(/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*\bhref=["']([^"']+)["'][^>]*>/i);
+    if (!canonical) throw new Error("Canonical missing while validating sitemap: " + file);
+    canonicalUrls.push(canonical[1]);
+  }
+
+  const expected = [...new Set(canonicalUrls)].sort();
+  if (JSON.stringify(sitemapUrls) !== JSON.stringify(expected)) {
+    throw new Error("Sitemap and indexable canonical URLs are out of sync. Sitemap=" +
+      sitemapUrls.length + ", canonical pages=" + expected.length);
+  }
+  const robotsTxt = fs.readFileSync(path.join(output, "robots.txt"), "utf8");
+  if (!robotsTxt.includes("https://fabricconsumption.vercel.app/sitemap.xml")) {
+    throw new Error("robots.txt does not reference the canonical sitemap URL");
+  }
+}
+
 const folders = ["pages", "information"];
 let processed = 0;
 for (const folder of folders) {
@@ -439,20 +311,26 @@ for (const folder of folders) {
 
     html = html.replace(/\/css\/style\.css\?v=[^"' ]+/g, "/css/style.css?v=20261130-booking-svg-visible-v8");
     html = ensureSiteFavicon(html);
+    html = ensureStaticWebPageSchema(html, `${folder}/${name}`);
+    validateSeoDocument(html, `${folder}/${name}`);
     html = injectPageTransition(html);
-    if (folder === "pages" && expectedWorkspacePages[name]) html = injectEmbeddedWorkspace(html);
     fs.writeFileSync(outputFile, html, "utf8");
     processed++;
   }
 }
 const homeFile = path.join(output, "home.html");
 if (fs.existsSync(homeFile)) {
-  const homeHtml = injectPageTransition(ensureSiteFavicon(fs.readFileSync(homeFile, "utf8")));
+  let homeHtml = ensureSiteFavicon(fs.readFileSync(homeFile, "utf8"));
+  homeHtml = ensureStaticWebPageSchema(homeHtml, "home.html");
+  validateSeoDocument(homeHtml, "home.html");
+  homeHtml = injectPageTransition(homeHtml);
   fs.writeFileSync(homeFile, homeHtml, "utf8");
 }
 
-const workspaceShellCount = buildWorkspaceShells();
+// Public calculator routes now rewrite directly to these complete HTML documents.
+// This keeps page content, headings, metadata and structured data in the initial response.
 if (processed !== 19) {
   throw new Error(`Expected 19 workspace/information pages; built ${processed}`);
 }
-console.log(`Built ${processed} pages and ${workspaceShellCount} persistent workspace shells.`);
+validateSitemapAgainstCanonicalPages();
+console.log(`Built ${processed} workspace/information pages with SEO HTML validation.`);
