@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FabricConsumption.vercel.app - Promo Video Generator</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    body {
+      background: #090d16;
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .header h1 { font-size: 1.4rem; color: #38bdf8; }
+    .header p { font-size: 0.9rem; color: #94a3b8; margin-top: 4px; }
+    .canvas-wrapper {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(56, 189, 248, 0.25);
+      background: #0f172a;
+      max-width: 100%;
+    }
+    canvas {
+      display: block;
+      width: 960px;
+      max-width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+      justify-content: center;
+      align-items: center;
+    }
+    button {
+      padding: 12px 22px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-play { background: #0284c7; color: #fff; }
+    .btn-play:hover { background: #0369a1; }
+    .btn-record { background: #10b981; color: #06281e; }
+    .btn-record:hover { background: #059669; color: #fff; }
+    .btn-record:disabled, .btn-play:disabled { opacity: 0.5; cursor: not-allowed; }
+    .status {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: #fbbf24;
+      min-height: 22px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>FabricConsumption.vercel.app — Promo Video Studio</h1>
+    <p>1920x1080 Full HD • Pure Sound Effects (No Voice) • ~28 Seconds Commercial Ad</p>
+  </div>
+
+  <div class="canvas-wrapper">
+    <canvas id="promoCanvas" width="1920" height="1080"></canvas>
+  </div>
+
+  <div class="controls">
+    <button id="playBtn" class="btn-play">▶ Play Preview (With Sound)</button>
+    <button id="recordBtn" class="btn-record">⬇ Record & Download Video (.webm)</button>
+  </div>
+  <div id="statusText" class="status">Ready. Click "Play Preview" to watch or "Record & Download" to save video.</div>
+
+<script>
+const canvas = document.getElementById('promoCanvas');
+const ctx = canvas.getContext('2d');
+const playBtn = document.getElementById('playBtn');
+const recordBtn = document.getElementById('recordBtn');
+const statusText = document.getElementById('statusText');
+
+const W = 1920;
+const H = 1080;
+const TOTAL_DURATION = 28000; // 28 seconds
+
+let animId = null;
+let startTime = null;
+let isRecording = false;
+let mediaRecorder = null;
+let recordedChunks = [];
+
+// Audio Engine (Synthesized Sound Effects + Ambient Tech Pulse)
+let audioCtx = null;
+let destNode = null;
+let triggeredCues = new Set();
+
+function initAudio() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (audioCtx.state === 'suspended') {
+    audioCtx.resume();
+  }
+  destNode = audioCtx.createMediaStreamDestination();
+}
+
+function connectOut(node) {
+  node.connect(audioCtx.destination);
+  if (destNode) node.connect(destNode);
+}
+
+// SFX 1: Modern Swoosh
+function playSwoosh() {
+  if (!audioCtx) return;
+  const now = audioCtx.currentTime;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = 'sine';
+  osc.frequency.setValueAtTime(140, now);
+  osc.frequency.exponentialRampToValueAtTime(620, now + 0.25);
+  osc.frequency.exponentialRampToValueAtTime(180, now + 0.45);
+
+  gain.gain.setValueAtTime(0.001, now);
+  gain.gain.linearRampToValueAtTime(0.18, now + 0.15);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+
+  osc.connect(gain);
+  connectOut(gain);
+  osc.start(now);
+  osc.stop(now + 0.46);
+}
+
+// SFX 2: Crisp UI Pop / Card Appear
+function playPop(pitch = 520) {
+  if (!audioCtx) return;
+  const now = audioCtx.currentTime;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = 'triangle';
+  osc.frequency.setValueAtTime(pitch, now);
+  osc.frequency.exponentialRampToValueAtTime(pitch * 1.45, now + 0.11);
+
+  gain.gain.setValueAtTime(0.001, now);
+  gain.gain.linearRampToValueAtTime(0.16, now + 0.02);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+
+  osc.connect(gain);
+  connectOut(gain);
+  osc.start(now);
+  osc.stop(now + 0.15);
+}
+
+// SFX 3: Digital Data Tick
+function playTick() {
+  if (!audioCtx) return;
+  const now = audioCtx.currentTime;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = 'sine';
+  osc.frequency.setValueAtTime(980, now);
+  gain.gain.setValueAtTime(0.08, now);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+  osc.connect(gain);
+  connectOut(gain);
+  osc.start(now);
+  osc.stop(now + 0.06);
+}
+
+// SFX 4: Success Chord Chime
+function playSuccessChord() {
+  if (!audioCtx) return;
+  const freqs = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+  const now = audioCtx.currentTime;
+  freqs.forEach((f, idx) => {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(f, now + idx * 0.06);
+    gain.gain.setValueAtTime(0.001, now + idx * 0.06);
+    gain.gain.linearRampToValueAtTime(0.12, now + idx * 0.06 + 0.05);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.06 + 0.9);
+    osc.connect(gain);
+    connectOut(gain);
+    osc.start(now + idx * 0.06);
+    osc.stop(now + idx * 0.06 + 0.95);
+  });
+}
+
+function triggerCue(id, fn) {
+  if (!triggeredCues.has(id)) {
+    triggeredCues.add(id);
+    fn();
+  }
+}
+
+// Helper drawing functions
+function easeOutCubic(t) {
+  return 1 - Math.pow(1 - Math.min(Math.max(t, 0), 1), 3);
+}
+
+function roundRect(x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function drawGridBackground(elapsed) {
+  ctx.fillStyle = '#070b14';
+  ctx.fillRect(0, 0, W, H);
+
+  // Subtle ambient glow
+  const grad = ctx.createRadialGradient(W * 0.5, H * 0.45, 80, W * 0.5, H * 0.5, 950);
+  grad.addColorStop(0, 'rgba(14, 165, 233, 0.14)');
+  grad.addColorStop(1, 'rgba(7, 11, 20, 0)');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, H);
+
+  // Moving blueprint grid
+  ctx.strokeStyle = 'rgba(56, 189, 248, 0.06)';
+  ctx.lineWidth = 1.5;
+  const gridSize = 60;
+  const offset = (elapsed * 0.02) % gridSize;
+  for (let x = offset; x < W; x += gridSize) {
+    ctx.beginPath();
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x, H);
+    ctx.stroke();
+  }
+  for (let y = offset; y < H; y += gridSize) {
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.lineTo(W, y);
+    ctx.stroke();
+  }
+}
+
+function drawTopBar(elapsed) {
+  ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+  ctx.fillRect(0, 0, W, 72);
+  ctx.strokeStyle = 'rgba(56, 189, 248, 0.2)';
+  ctx.beginPath();
+  ctx.moveTo(0, 72);
+  ctx.lineTo(W, 72);
+  ctx.stroke();
+
+  // Brand dot + name
+  ctx.fillStyle = '#38bdf8';
+  ctx.beginPath();
+  ctx.arc(60, 36, 10, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = '#f8fafc';
+  ctx.font = 'bold 26px Segoe UI, sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText('fabricconsumption.vercel.app', 85, 45);
+
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '20px Segoe UI, sans-serif';
+  ctx.textAlign = 'right';
+  ctx.fillText('GARMENT ENGINEERING & COSTING SUITE', W - 60, 44);
+
+  // Progress bar at bottom
+  const progress = Math.min(elapsed / TOTAL_DURATION, 1);
+  ctx.fillStyle = '#1e293b';
+  ctx.fillRect(0, H - 8, W, 8);
+  ctx.fillStyle = '#38bdf8';
+  ctx.fillRect(0, H - 8, W * progress, 8);
+}
+
+// SCENE 1 (0 - 5.5s): The Hook / Problem vs Solution
+function drawScene1(t) {
+  triggerCue('s1_start', playSwoosh);
+  const p1 = easeOutCubic(t / 900);
+  const p2 = easeOutCubic((t - 1100) / 900);
+  const p3 = easeOutCubic((t - 2400) / 900);
+
+  if (t > 1100) triggerCue('s1_p2', () => playPop(420));
+  if (t > 2400) triggerCue('s1_p3', playSuccessChord);
+
+  ctx.textAlign = 'center';
+
+  // Tagline pill
+  ctx.save();
+  ctx.globalAlpha = p1;
+  roundRect(W / 2 - 260, 220 - (1 - p1) * 30, 520, 52, 26);
+  ctx.fillStyle = 'rgba(239, 68, 68, 0.16)';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(239, 68, 68, 0.5)';
+  ctx.stroke();
+  ctx.fillStyle = '#fca5a5';
+  ctx.font = 'bold 22px Segoe UI, sans-serif';
+  ctx.fillText('TIRED OF MANUAL EXCEL ERRORS?', W / 2, 254 - (1 - p1) * 30);
+  ctx.restore();
+
+  // Main Headline
+  ctx.save();
+  ctx.globalAlpha = p2;
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '800 76px Segoe UI, sans-serif';
+  ctx.fillText('Calculate Garment Fabric', W / 2, 385 + (1 - p2) * 40);
+  ctx.fillStyle = '#38bdf8';
+  ctx.fillText('& FOB Costing in Seconds.', W / 2, 475 + (1 - p2) * 40);
+  ctx.restore();
+
+  // Subtext Card
+  ctx.save();
+  ctx.globalAlpha = p3;
+  roundRect(W / 2 - 520, 560, 1040, 190, 20);
+  ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  ctx.fillStyle = '#e2e8f0';
+  ctx.font = '32px Segoe UI, sans-serif';
+  ctx.fillText('Built specifically for Apparel Merchandisers, Costing Teams,', W / 2, 635);
+  ctx.fillText('and Pattern Technicians — 100% Free & Instant.', W / 2, 688);
+  ctx.restore();
+}
+
+// SCENE 2 (5.5s - 14.5s): 9 Tools Showcase Grid
+function drawScene2(t) {
+  triggerCue('s2_start', playSwoosh);
+  const titleP = easeOutCubic(t / 700);
+
+  ctx.textAlign = 'center';
+  ctx.save();
+  ctx.globalAlpha = titleP;
+  ctx.fillStyle = '#38bdf8';
+  ctx.font = 'bold 26px Segoe UI, sans-serif';
+  ctx.fillText('ALL-IN-ONE GARMENT CALCULATOR SUITE', W / 2, 165);
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '800 58px Segoe UI, sans-serif';
+  ctx.fillText('9 Specialized Modules in One Place', W / 2, 232);
+  ctx.restore();
+
+  const tools = [
+    { name: 'Marker Consumption', desc: 'Length, Width & GSM yield', color: '#38bdf8' },
+    { name: 'Knit Garments', desc: 'T-Shirt, Polo & Hoodie body/rib', color: '#34d399' },
+    { name: 'Knit Pant', desc: 'Trouser, Jogger & Leg panel', color: '#a78bfa' },
+    { name: 'Woven Shirt', desc: 'Body, Collar, Cuff & Placket', color: '#fbbf24' },
+    { name: 'Fabric Booking Sheet', desc: 'Ready-to-export mill booking', color: '#f472b6' },
+    { name: 'Pricing / FOB', desc: 'CM, Trims & Margin costing', color: '#22d3ee' },
+    { name: 'Zipper / Trims', desc: 'Button, Thread & Zipper BOM', color: '#fb923c' },
+    { name: 'Size Ratio Converter', desc: 'S-M-L-XL breakdown matrix', color: '#4ade80' },
+    { name: 'My Formulas', desc: 'Save custom factory formulas', color: '#818cf8' }
+  ];
+
+  const cols = 3;
+  const cardW = 520;
+  const cardH = 195;
+  const gapX = 45;
+  const gapY = 35;
+  const startX = (W - (cols * cardW + (cols - 1) * gapX)) / 2;
+  const startY = 295;
+
+  tools.forEach((tool, i) => {
+    const delay = 400 + i * 550;
+    if (t > delay) {
+      triggerCue(`tool_${i}`, () => playPop(440 + i * 35));
+    }
+    const p = easeOutCubic((t - delay) / 500);
+    if (p <= 0) return;
+
+    const col = i % cols;
+    const row = Math.floor(i / cols);
+    const x = startX + col * (cardW + gapX);
+    const y = startY + row * (cardH + gapY) + (1 - p) * 35;
+
+    ctx.save();
+    ctx.globalAlpha = p;
+    roundRect(x, y, cardW, cardH, 18);
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
+    ctx.fill();
+    ctx.strokeStyle = tool.color;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Accent bar
+    roundRect(x + 24, y + 28, 12, 52, 6);
+    ctx.fillStyle = tool.color;
+    ctx.fill();
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 30px Segoe UI, sans-serif';
+    ctx.fillText(tool.name, x + 54, y + 63);
+
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '24px Segoe UI, sans-serif';
+    ctx.fillText(tool.desc, x + 54, y + 115);
+
+    ctx.fillStyle = tool.color;
+    ctx.font = 'bold 20px Segoe UI, sans-serif';
+    ctx.fillText('● Instant Output', x + 54, y + 160);
+    ctx.restore();
+  });
+}
+
+// SCENE 3 (14.5s - 22.0s): Live Interactive Calculation Demo
+function drawScene3(t) {
+  triggerCue('s3_start', playSwoosh);
+  const p = easeOutCubic(t / 700);
+
+  ctx.textAlign = 'center';
+  ctx.save();
+  ctx.globalAlpha = p;
+  ctx.fillStyle = '#34d399';
+  ctx.font = 'bold 26px Segoe UI, sans-serif';
+  ctx.fillText('LIVE WORKFLOW SIMULATION', W / 2, 165);
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '800 56px Segoe UI, sans-serif';
+  ctx.fillText('Fast Input. Accurate Kg/Doz & FOB.', W / 2, 230);
+  ctx.restore();
+
+  // Left Panel: Inputs
+  const leftX = 180;
+  const panelY = 290;
+  const panelW = 720;
+  const panelH = 620;
+
+  roundRect(leftX, panelY, panelW, panelH, 24);
+  ctx.fillStyle = 'rgba(15, 23, 42, 0.95)';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(56, 189, 248, 0.4)';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#38bdf8';
+  ctx.font = 'bold 30px Segoe UI, sans-serif';
+  ctx.fillText('1. Enter Garment Specs', leftX + 45, panelY + 65);
+
+  const inputs = [
+    { label: 'Style Type', val: 'Men\'s Crew Neck Knit T-Shirt', time: 600 },
+    { label: 'Body Length + Sleeve', val: '74 cm + 24 cm (Allowance: 4 cm)', time: 1400 },
+    { label: 'Half Chest Width', val: '54 cm (Allowance: 3 cm)', time: 2200 },
+    { label: 'Fabric GSM & Wastage', val: '180 GSM  |  Wastage: 8%', time: 3000 }
+  ];
+
+  inputs.forEach((item, idx) => {
+    const ip = easeOutCubic((t - item.time) / 500);
+    if (t > item.time) triggerCue(`inp_${idx}`, playTick);
+    const iy = panelY + 115 + idx * 115;
+
+    ctx.save();
+    ctx.globalAlpha = Math.max(0.15, ip);
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '22px Segoe UI, sans-serif';
+    ctx.fillText(item.label, leftX + 45, iy);
+
+    roundRect(leftX + 45, iy + 14, panelW - 90, 58, 12);
+    ctx.fillStyle = '#1e293b';
+    ctx.fill();
+    ctx.strokeStyle = ip > 0.8 ? '#38bdf8' : '#334155';
+    ctx.stroke();
+
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = 'bold 25px Segoe UI, sans-serif';
+    if (ip > 0) {
+      ctx.fillText(item.val, leftX + 68, iy + 52);
+    }
+    ctx.restore();
+  });
+
+  // Right Panel: Live Calculated Results
+  const rightX = 1020;
+  roundRect(rightX, panelY, panelW, panelH, 24);
+  ctx.fillStyle = 'rgba(15, 23, 42, 0.95)';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(52, 211, 153, 0.5)';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  ctx.fillStyle = '#34d399';
+  ctx.font = 'bold 30px Segoe UI, sans-serif';
+  ctx.fillText('2. Instant Costing & Booking Output', rightX + 45, panelY + 65);
+
+  const calcP = easeOutCubic((t - 3800) / 900);
+  if (t > 3800) triggerCue('s3_result', playSuccessChord);
+
+  const countFactor = Math.min(Math.max((t - 3800) / 1200, 0), 1);
+  const kgDoz = (2.48 * countFactor).toFixed(2);
+  const fobPrice = (3.85 * countFactor).toFixed(2);
+  const totalFabric = Math.round(12400 * countFactor);
+
+  // Result Box 1
+  roundRect(rightX + 45, panelY + 115, panelW - 90, 140, 16);
+  ctx.fillStyle = 'rgba(16, 185, 129, 0.14)';
+  ctx.fill();
+  ctx.strokeStyle = '#10b981';
+  ctx.stroke();
+  ctx.fillStyle = '#a7f3d0';
+  ctx.font = '24px Segoe UI, sans-serif';
+  ctx.fillText('Net + Wastage Consumption', rightX + 75, panelY + 165);
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '800 54px Segoe UI, sans-serif';
+  ctx.fillText(`${kgDoz} Kg / Dozen`, rightX + 75, panelY + 230);
+
+  // Result Box 2
+  roundRect(rightX + 45, panelY + 285, panelW - 90, 140, 16);
+  ctx.fillStyle = 'rgba(56, 189, 248, 0.14)';
+  ctx.fill();
+  ctx.strokeStyle = '#38bdf8';
+  ctx.stroke();
+  ctx.fillStyle = '#bae6fd';
+  ctx.font = '24px Segoe UI, sans-serif';
+  ctx.fillText('Estimated Garment FOB Price', rightX + 75, panelY + 335);
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '800 54px Segoe UI, sans-serif';
+  ctx.fillText(`$${fobPrice} / Pc`, rightX + 75, panelY + 400);
+
+  // Result Box 3
+  roundRect(rightX + 45, panelY + 455, panelW - 90, 120, 16);
+  ctx.fillStyle = '#1e293b';
+  ctx.fill();
+  ctx.fillStyle = '#fbbf24';
+  ctx.font = 'bold 26px Segoe UI, sans-serif';
+  ctx.fillText(`✓ Booking Ready (5,000 Pcs): ${totalFabric.toLocaleString()} Kg`, rightX + 75, panelY + 525);
+}
+
+// SCENE 4 (22.0s - 28.0s): Strong Call To Action
+function drawScene4(t) {
+  triggerCue('s4_start', playSuccessChord);
+  const p = easeOutCubic(t / 800);
+  const pulse = 1 + Math.sin(t * 0.006) * 0.025;
+
+  ctx.textAlign = 'center';
+  ctx.save();
+  ctx.globalAlpha = p;
+
+  ctx.fillStyle = '#38bdf8';
+  ctx.font = 'bold 30px Segoe UI, sans-serif';
+  ctx.fillText('SPEED UP YOUR MERCHANDISING WORKFLOW', W / 2, 270);
+
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '800 84px Segoe UI, sans-serif';
+  ctx.fillText('Try It Free Today!', W / 2, 385);
+
+  // URL Button Box
+  ctx.save();
+  ctx.translate(W / 2, 535);
+  ctx.scale(pulse, pulse);
+  roundRect(-470, -65, 940, 130, 65);
+  const btnGrad = ctx.createLinearGradient(-470, 0, 470, 0);
+  btnGrad.addColorStop(0, '#0284c7');
+  btnGrad.addColorStop(1, '#10b981');
+  ctx.fillStyle = btnGrad;
+  ctx.fill();
+
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '800 52px Segoe UI, sans-serif';
+  ctx.fillText('fabricconsumption.vercel.app', 0, 18);
+  ctx.restore();
+
+  // Bottom badges
+  ctx.fillStyle = '#cbd5e1';
+  ctx.font = '28px Segoe UI, sans-serif';
+  ctx.fillText('✓ No Login Required    ✓ Mobile & Desktop Friendly    ✓ Instant Booking Sheet', W / 2, 725);
+  ctx.restore();
+}
+
+function renderFrame(timestamp) {
+  if (!startTime) startTime = timestamp;
+  const elapsed = timestamp - startTime;
+
+  drawGridBackground(elapsed);
+
+  if (elapsed < 5500) {
+    drawScene1(elapsed);
+  } else if (elapsed < 14500) {
+    drawScene2(elapsed - 5500);
+  } else if (elapsed < 22000) {
+    drawScene3(elapsed - 14500);
+  } else {
+    drawScene4(elapsed - 22000);
+  }
+
+  drawTopBar(elapsed);
+
+  if (elapsed < TOTAL_DURATION) {
+    animId = requestAnimationFrame(renderFrame);
+  } else {
+    finishPlayback();
+  }
+}
+
+function finishPlayback() {
+  cancelAnimationFrame(animId);
+  playBtn.disabled = false;
+  recordBtn.disabled = false;
+
+  if (isRecording && mediaRecorder && mediaRecorder.state !== 'inactive') {
+    mediaRecorder.stop();
+    isRecording = false;
+    statusText.textContent = 'Video recorded! Preparing download...';
+  } else {
+    statusText.textContent = 'Preview finished. Click "Record & Download Video" to save as a video file.';
+  }
+}
+
+function startAnimation(recordMode = false) {
+  cancelAnimationFrame(animId);
+  triggeredCues.clear();
+  startTime = null;
+  initAudio();
+
+  playBtn.disabled = true;
+  recordBtn.disabled = true;
+
+  if (recordMode) {
+    isRecording = true;
+    recordedChunks = [];
+    const canvasStream = canvas.captureStream(60); // 60 FPS
+    const audioTracks = destNode ? destNode.stream.getAudioTracks() : [];
+    const combinedStream = new MediaStream([
+      ...canvasStream.getVideoTracks(),
+      ...audioTracks
+    ]);
+
+    const options = MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus')
+      ? { mimeType: 'video/webm;codecs=vp9,opus', videoBitsPerSecond: 6000000 }
+      : { mimeType: 'video/webm' };
+
+    mediaRecorder = new MediaRecorder(combinedStream, options);
+    mediaRecorder.ondataavailable = (e) => {
+      if (e.data.size > 0) recordedChunks.push(e.data);
+    };
+    mediaRecorder.onstop = () => {
+      const blob = new Blob(recordedChunks, { type: 'video/webm' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'fabricconsumption-promo-ad.webm';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      statusText.textContent = 'Downloaded: fabricconsumption-promo-ad.webm (Ready for YouTube/LinkedIn/Facebook)';
+    };
+
+    mediaRecorder.start();
+    statusText.textContent = 'Recording Full HD Promo Video (28s)... Please wait until it finishes.';
+  } else {
+    statusText.textContent = 'Playing Live Preview with Sound Effects...';
+  }
+
+  animId = requestAnimationFrame(renderFrame);
+}
+
+playBtn.addEventListener('click', () => startAnimation(false));
+recordBtn.addEventListener('click', () => startAnimation(true));
+
+// Draw initial poster frame
+drawGridBackground(0);
+drawScene1(3200);
+drawTopBar(0);
+</script>
+</body>
+</html>
